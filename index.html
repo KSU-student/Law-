@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رفيق ليلة الاختبار | القانون التجاري السعودي (د. الشريف)</title>
+    <!-- تحميل خط تجوال وكايرو العربي الأنيق -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'Cairo', 'sans-serif'],
+                        heading: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        royal: {
+                            800: '#581c2c',
+                            900: '#3f111d',
+                            950: '#290911',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        },
+                        navy: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* تنسيقات مخصصة للحركات والبطاقات التفاعلية */
+        body {
+            background-color: #f8fafc;
+            scroll-behavior: smooth;
+        }
+        
+        /* تأثير قلب البطاقة (Flip Card) */
+        .flip-card {
+            perspective: 1000px;
+            min-height: 240px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            min-height: 240px;
+            transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* تأثير إخفاء الأرقام للاختبار الذاتي */
+        .blur-number {
+            filter: blur(8px);
+            user-select: none;
+            cursor: pointer;
+            transition: filter 0.3s ease;
+        }
+        .blur-number:hover, .blur-number.revealed {
+            filter: blur(0);
+        }
+
+        /* شريط تمرير أنيق */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-amber-200 selection:text-royal-900">
+
+    <!-- الهيدر العلوي الملكي + شريط التقدم الثابت -->
+    <header class="sticky top-0 z-50 bg-gradient-to-l from-royal-950 via-royal-900 to-navy-900 text-white shadow-xl border-b border-amber-500/30">
+        <div class="max-w-6xl mx-auto px-4 py-3 sm:py-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="bg-amber-500/20 text-amber-300 border border-amber-400/40 text-xs font-bold px-2.5 py-0.5 rounded-full">
+                            ⚖️ القانون التجاري السعودي • د. الشريف
+                        </span>
+                        <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-xs font-bold px-2.5 py-0.5 rounded-full">
+                            محاضرات 10 – 26 (عدا 20 و 21)
+                        </span>
+                    </div>
+                    <h1 class="font-heading text-xl sm:text-2xl font-extrabold mt-1 tracking-tight text-white">
+                        خريطة الكنز التفاعلية لليلة الاختبار 🎯
+                    </h1>
+                </div>
+
+                <!-- مؤشر التقدم في الحفظ -->
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-xl p-2.5 sm:px-4 min-w-[240px]">
+                    <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+                        <span class="text-amber-300">نسبة إنجاز الحفظ:</span>
+                        <span id="progress-text" class="text-white font-heading text-sm">0% (0 / 0)</span>
+                    </div>
+                    <div class="w-full bg-slate-800/80 rounded-full h-2.5 overflow-hidden p-0.5">
+                        <div id="progress-bar" class="bg-gradient-to-l from-amber-400 to-emerald-400 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شريط التنقل بين الأقسام (Tabs) -->
+            <nav class="flex items-center gap-2 overflow-x-auto pt-3 pb-1 mt-2 border-t border-white/10 no-scrollbar">
+                <button onclick="switchTab('lectures')" id="tab-lectures" class="tab-btn active flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all bg-amber-500 text-royal-950 shadow-md">
+                    <span>📚 خريطة المحاضرات</span>
+                </button>
+                <button onclick="switchTab('traps')" id="tab-traps" class="tab-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all bg-white/10 text-white hover:bg-white/20">
+                    <span>🔥 التركات والفخاخ (بطاقات قلب)</span>
+                </button>
+                <button onclick="switchTab('numbers')" id="tab-numbers" class="tab-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all bg-white/10 text-white hover:bg-white/20">
+                    <span>🔢 بنك الأرقام والمدد</span>
+                </button>
+                <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all bg-white/10 text-white hover:bg-white/20">
+                    <span>⚡ اختبار قضايا د. الشريف (15 سؤال)</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="max-w-6xl mx-auto px-4 py-6">
+
+        <!-- دليل الألوان السريع -->
+        <div class="bg-white rounded-2xl p-3.5 mb-6 shadow-sm border border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+            <span class="text-xs font-extrabold text-slate-500 uppercase tracking-wider">دليل الألوان الذكي:</span>
+            <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+                <span class="px-3 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200">🔥 تركات وفخاخ متوقعة</span>
+                <span class="px-3 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-300">⭐ مهم ومتوقع بقوة</span>
+                <span class="px-3 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">🛡️ استثناءات وتعاميم</span>
+                <span class="px-3 py-1 rounded-lg bg-sky-50 text-sky-700 border border-sky-200">🔢 أرقام ومدد نظامية</span>
+            </div>
+        </div>
+
+        <!-- ==================== القسم الأول: خريطة المحاضرات ==================== -->
+        <section id="section-lectures" class="tab-section space-y-5">
+            
+            <!-- شريط البحث والفلترة -->
+            <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+                <div class="relative flex-1">
+                    <span class="absolute inset-y-0 right-3.5 flex items-center text-slate-400">🔍</span>
+                    <input type="text" id="search-input" onkeyup="filterLectures()" placeholder="ابحثي عن أي مصطلح (شيك، عقار، مقاول، 100 ألف، سمسار، محل تجاري...)" 
+                           class="w-full pr-10 pl-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-royal-800 focus:bg-white transition">
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="setFilter('all')" id="filter-all" class="filter-chip active px-3.5 py-2 rounded-xl text-xs font-bold bg-navy-900 text-white transition">الكل</button>
+                    <button onclick="setFilter('expected')" id="filter-expected" class="filter-chip px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-100 text-amber-900 hover:bg-amber-200 transition">⭐ المتوقع جداً</button>
+                    <button onclick="setFilter('trap')" id="filter-trap" class="filter-chip px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-100 text-rose-800 hover:bg-rose-200 transition">🔥 التركات فقط</button>
+                    <button onclick="setFilter('unmemorized')" id="filter-unmemorized" class="filter-chip px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">⏳ غير المحفوظ</button>
+                </div>
+            </div>
+
+            <!-- أزرار فتح/طي الكل -->
+            <div class="flex justify-end gap-2">
+                <button onclick="toggleAllAccordions(true)" class="text-xs font-bold text-royal-800 hover:underline px-2 py-1">فتح جميع المحاضرات ▾</button>
+                <span class="text-slate-300">|</span>
+                <button onclick="toggleAllAccordions(false)" class="text-xs font-bold text-slate-500 hover:underline px-2 py-1">طي الجميع ▴</button>
+            </div>
+
+            <!-- حاوية بطاقات المحاضرات -->
+            <div id="lectures-container" class="space-y-4">
+                <!-- يتم توليد البطاقات عبر JavaScript -->
+            </div>
+        </section>
+
+        <!-- ==================== القسم الثاني: التركات والفخاخ (بطاقات قلب) ==================== -->
+        <section id="section-traps" class="tab-section hidden space-y-5">
+            <div class="bg-gradient-to-l from-rose-900 to-royal-900 text-white rounded-2xl p-5 shadow-md">
+                <h2 class="font-heading text-xl font-extrabold flex items-center gap-2">
+                    <span>🔥 مصيدة الفخاخ والتركات (أسلوب د. الشريف)</span>
+                </h2>
+                <p class="text-rose-100 text-sm mt-1">
+                    اضغطي على أي بطاقة لقراءة السؤال التطبيقي ثم اقلبيها للتأكد من إجابتك ومعرفة التريك النظامي!
+                </p>
+            </div>
+
+            <div id="traps-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- يتم توليد بطاقات القلب عبر JavaScript -->
+            </div>
+        </section>
+
+        <!-- ==================== القسم الثالث: بنك الأرقام والمدد والتواريخ ==================== -->
+        <section id="section-numbers" class="tab-section hidden space-y-5">
+            <div class="bg-gradient-to-l from-sky-900 to-navy-900 text-white rounded-2xl p-5 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="font-heading text-xl font-extrabold flex items-center gap-2">
+                        <span>🔢 بنك الأرقام والمدد والأنظمة</span>
+                    </h2>
+                    <p class="text-sky-100 text-sm mt-1">
+                        فعّلي وضع الاختبار الذاتي لإخفاء الأرقام، ثم مرري الماوس أو اضغطي على الرقم لإظهاره!
+                    </p>
+                </div>
+                <button onclick="toggleBlurNumbers()" id="blur-toggle-btn" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-navy-900 font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2 shrink-0">
+                    <span>👁️ إخفاء الأرقام للاختبار الذاتي</span>
+                </button>
+            </div>
+
+            <div id="numbers-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- يتم توليد بطاقات الأرقام عبر JavaScript -->
+            </div>
+        </section>
+
+        <!-- ==================== القسم الرابع: اختبار سريع (Mini Quiz) ==================== -->
+        <section id="section-quiz" class="tab-section hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+                    <div>
+                        <span class="bg-amber-100 text-amber-900 text-xs font-extrabold px-3 py-1 rounded-full">محاكاة الاختبار النهائي</span>
+                        <h2 class="font-heading text-xl font-extrabold text-navy-900 mt-2">
+                            ⚡ اختبار قضايا وتطبيقات د. الشريف (15 سؤالاً)
+                        </h2>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="bg-slate-100 px-4 py-2 rounded-xl text-center">
+                            <span class="text-xs text-slate-500 block font-bold">النتيجة الحالية</span>
+                            <span id="quiz-score" class="font-heading text-lg font-black text-royal-800">0 / 15</span>
+                        </div>
+                        <button onclick="resetQuiz()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition">
+                            إعادة الاختبار 🔄
+                        </button>
+                    </div>
+                </div>
+
+                <div id="quiz-container" class="space-y-6 mt-6">
+                    <!-- يتم توليد الأسئلة عبر JavaScript -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- فوتر لطيف -->
+    <footer class="max-w-6xl mx-auto px-4 py-8 text-center text-slate-500 text-xs border-t border-slate-200 mt-10">
+        <p class="font-bold text-slate-600">دعواتنا لكِ بالتوفيق والسداد والدرجة الكاملة في اختبار الغد 🤲✨</p>
+        <p class="mt-1">تم تصميم هذه المنصة التفاعلية خصيصاً لتلخيص محاضرات د. الشريف (10 - 26 عدا 20 و 21)</p>
+    </footer>
+
+    <!-- ==================== البيانات والمنطق التفاعلي (JavaScript) ==================== -->
+    <script>
+        // 1. بيانات خريطة المحاضرات الشاملة
+        const lecturesData = [
+            {
+                id: "lec-10-11",
+                badge: "المحاضرات 10 – 11",
+                title: "الأعمال التجارية المنفردة (الشراء لأجل البيع أو التأجير)",
+                subtitle: "شروط الشراء التجاري، أثر تغير النية، والاستثناءات المدنية",
+                cards: [
+                    {
+                        id: "c1",
+                        type: "expected",
+                        tag: "⭐ مهم ومتوقع جداً",
+                        title: "الشروط الأربعة لاعتبار الشراء عملاً تجارياً منفرداً",
+                        content: `
+                            <ul class="list-disc pr-5 space-y-1.5 text-sm leading-relaxed">
+                                <li><strong>1. سبق الشراء:</strong> التملك بمقابل (نقود أو مقايضة). فإذا حصل عليه بـ <em>ميراث أو هبة أو وصية</em> ثم باعه بربح ← <strong>عمل مدني</strong>.</li>
+                                <li><strong>2. أن يرد على منقول:</strong> مادي (سيارات، بضائع) أو معنوي (أسهم، علامات تجارية). شراء <strong>العقار</strong> لبيعه كعمل منفرد ← <strong>مدني</strong>.</li>
+                                <li><strong>3. نية البيع أو التأجير وقت الشراء:</strong> العبرة بلحظة الشراء فقط.</li>
+                                <li><strong>4. قصد تحقيق الربح:</strong> العبرة بقصد الربح وقت الشراء، فلو باع بخسارة يظل العمل تجارياً.</li>
+                            </ul>
+                        `
+                    },
+                    {
+                        id: "c2",
+                        type: "trap",
+                        tag: "🔥 تريك يحبه الدكتور",
+                        title: "فخ تغيّر النية بعد الشراء (العدول vs الاستعمال الشخصي)",
+                        content: `
+                            <div class="space-y-2 text-sm leading-relaxed">
+                                <p class="bg-white/80 p-2.5 rounded-lg border border-rose-200">
+                                    <strong>الحالة الأولى:</strong> اشترى سيارة <u>بنية بيعها</u> بربح، ثم عدل واستعملها لنفسه ← يظل العمل <strong>تجارياً</strong> (لتوافر النية وقت الشراء).
+                                </p>
+                                <p class="bg-white/80 p-2.5 rounded-lg border border-rose-200">
+                                    <strong>الحالة الثانية:</strong> اشترى سيارة <u>لاستعماله الشخصي</u>، ثم احتاج مالاً وباعها بربح ← العمل <strong>مدني</strong> (لانتفاء نية البيع وقت الشراء).
+                                </p>
+                            </div>
+                        `
+                    },
+                    {
+                        id: "c3",
+                        type: "exception",
+                        tag: "🛡️ استثناءات مدنية هامة",
+                        title: "الزراعة، الإنتاج الذهني، والمهن الحرة",
+                        content: `
+                            <ul class="list-disc pr-5 space-y-1.5 text-sm leading-relaxed">
+                                <li><strong>النشاط الزراعي:</strong> بيع المزارع لمحصول أرضه (مملوكة أو مستأجرة) ← <strong>مدني</strong>. (أما إذا اشترى محاصيل غيره ليبيعها مع محصوله ← <strong>تجاري</strong>).</li>
+                                <li><strong>الإنتاج الذهني والفني:</strong> المؤلف والرسام والملحن عندما يبيع إنتاجه لأول مرة ← <strong>مدني</strong>. أما <strong>الناشر</strong> الذي يشتري حق التأليف ليطبعه ويبيعه ← <strong>تجاري</strong>.</li>
+                                <li><strong>المهن الحرة:</strong> الطبيب، المحامي، المهندس، المحاسب ← <strong>أعمال مدنية</strong> (تعتمد على الجهد الذهني والخبرة لا المضاربة).</li>
+                            </ul>
+                        `
+                    }
+                ]
+            },
+            {
+                id: "lec-12-13",
+                badge: "المحاضرات 12 – 13",
+                title: "الأوراق التجارية والعمليات المصرفية",
+                subtitle: "الكمبيالة، السند لأمر، الشيك المؤجل، واختصاص اللجان المصرفية",
+                cards: [
+                    {
+                        id: "c4",
+                        type: "expected",
+                        tag: "⭐ مقارنة ذهبية متوقعة",
+                        title: "الفرق الجوهري بين الأوراق التجارية الثلاث",
+                        content: `
+                            <div class="overflow-x-auto text-xs sm:text-sm">
+                                <table class="w-full text-right border-collapse bg-white rounded-lg overflow-hidden">
+                                    <thead class="bg-amber-100 text-amber-950 font-bold">
+                                        <tr>
+                                            <th class="p-2 border">الورقة</th>
+                                            <th class="p-2 border">الأطراف</th>
+                                            <th class="p-2 border">الطبيعة</th>
+                                            <th class="p-2 border">الوظيفة والاستحقاق</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="p-2 border font-bold">الكمبيالة</td>
+                                            <td class="p-2 border">3 أطراف</td>
+                                            <td class="p-2 border">أمر بالدفع</td>
+                                            <td class="p-2 border">وفاء وائتمان (مؤجل أو لدى الاطلاع)</td>
+                                        </tr>
+                                        <tr class="bg-slate-50">
+                                            <td class="p-2 border font-bold">السند لأمر</td>
+                                            <td class="p-2 border">طرفان فقط</td>
+                                            <td class="p-2 border">تعهد بالدفع</td>
+                                            <td class="p-2 border">وفاء وائتمان</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-2 border font-bold text-rose-700">الشيك</td>
+                                            <td class="p-2 border">3 (المسحوب عليه <strong>بنك</strong>)</td>
+                                            <td class="p-2 border">أمر بالدفع</td>
+                                            <td class="p-2 border"><strong>أداة وفاء فقط</strong> (مستحق لدى الاطلاع دائماً)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        `
+                    },
+                    {
+                        id: "c5",
+                        type: "trap",
+                        tag: "🔥 تريك الشيك المؤجل (من الشرائح)",
+                        title: "عبارة «لا يُصرف إلا في تاريخه» على الشيك",
+                        content: `
+                            <p class="text-sm leading-relaxed">
+                                الشيك أداة وفاء تقوم مقام النقود ومستحق بمجرد الاطلاع. إذا كتب الساحب تاريخاً مستقبلياً أو عبارة <strong>«لا يصرف إلا في تاريخه»</strong> ← <strong>تُعتبر العبارة كأن لم تكن ولا أثر لها</strong>، ويحق للمستفيد صرفه فوراً، وإذا لم يوجد رصيد يُعاقب الساحب جنائياً بإصدار شيك بدون رصيد!
+                            </p>
+                        `
+                    },
+                    {
+                        id: "c6",
+                        type: "exception",
+                        tag: "🛡️ اختصاص قضائي دقيق",
+                        title: "العمليات المصرفية والصرافة والجهات المختصة",
+                        content: `
+                            <ul class="list-disc pr-5 space-y-1.5 text-sm leading-relaxed">
+                                <li><strong>الصرافة:</strong> تجارية مطلقة دائماً.</li>
+                                <li><strong>عمليات البنوك:</strong> تجارية دائماً للبنك، وتكون تجارية للعميل فقط إذا كان تاجراً ولشؤون تجارته (وإلا فمدنية).</li>
+                                <li><strong>الاختصاص:</strong> منازعات الأوراق التجارية تختص بها <strong>المحكمة التجارية</strong>، أما المنازعات البنكية والتمويلية فتختص بها <strong>لجنة المنازعات المصرفية</strong> ولجنة الفصل في المنازعات التمويلية.</li>
+                            </ul>
+                        `
+                    }
+                ]
+            },
+            {
+                id: "lec-14-16",
+                badge: "المحاضرات 14 – 16",
+                title: "الأعمال التجارية بطريق المقاولة (المشروع)",
+                subtitle: "التوريد، الصناعة، النقل، الوكالة بالعمولة، مكاتب الخدمات، وإنشاء المباني",
+                cards: [
+                    {
+                        id: "c7",
+                        type: "trap",
+                        tag: "🔥 تريك نظامي خطير (تعديل 1435هـ)",
+                        title: "مقاولة إنشاء المباني: هل يُشترط توريد المؤن والأدوات؟",
+                        content: `
+                            <p class="text-sm leading-relaxed">
+                                <strong>انتبهي لهذا الفخ!</strong> ألغى نظام المرافعات الشرعية (1435هـ) عبارة <em>«متى كان المقاول متعهداً بتوريد المؤن والأدوات اللازمة لها»</em> من نظام المحكمة التجارية.<br>
+                                <strong>النتيجة:</strong> مقاولة إنشاء المباني وترميمها تُعد <strong>عملاً تجارياً مطلقاً</strong> سواء قدم المقاول <strong>العمال فقط</strong>، أو <strong>المواد فقط</strong>، أو <strong>كليهما معاً</strong>!
+                            </p>
+                        `
+                    },
+                    {
+                        id: "c8",
+                        type: "trap",
+                        tag: "🔥 فخ مكاتب الخدمات والتعقيب (تعميم)",
+                        title: "مكاتب الخدمات العامة والاستقدام وخدمات الحجاج",
+                        content: `
+                            <p class="text-sm leading-relaxed">
+                                وفقاً للتعاميم القضائية المرفقة في شرائح الدكتور: <strong>مكاتب الخدمات العامة (التعقيب)، ومكاتب الاستقدام، وخدمات الحجاج</strong> لا تدخل ضمن المكاتب التجارية المنصوص عليها في المادة الثانية، وتُعد <strong>أعمالاً مدنية</strong> لصاحب المكتب (تختص بها المحكمة العامة)، <strong>إلا</strong> إذا تعاقد معها تاجر لخدمة تجارته فتكون <strong>تجارية بالتبعية للتاجر فقط</strong>!
+                            </p>
+                        `
+                    },
+                    {
+                        id: "c9",
+                        type: "expected",
+                        tag: "⭐ فروقات مهمة",
+                        title: "الوكيل بالعمولة vs الوكيل العادي vs السمسار",
+                        content: `
+                            <ul class="list-disc pr-5 space-y-1.5 text-sm leading-relaxed">
+                                <li><strong>الوكيل بالعمولة:</strong> يتعاقد <strong>باسمه الشخصي</strong> لحساب الموكل مقابل عمولة ← <strong>عمل تجاري (تاجر)</strong>.</li>
+                                <li><strong>الوكيل العادي:</strong> يتعاقد <strong>باسم الموكل</strong> ولحسابه ← عمل مدني.</li>
+                                <li><strong>السمسار (الدلال):</strong> يقرّب بين طرفين لإبرام عقد دون أن يكون طرفاً فيه ← <strong>عمل تجاري</strong> متى احترفه (ولو كانت الصفقة الأصلية مدنية كبيع عقار).</li>
+                            </ul>
+                        `
+                    }
+                ]
+            },
+            {
+                id: "lec-17-18",
+                badge: "المحاضرات 17 – 18",
+                title: "الأعمال البحرية، التجارية بالتبعية، والمختلطة",
+                subtitle: "المسؤولية التقصيرية للتاجر، حوادث السير، وتحديد المحكمة المختصة",
+                cards: [
+                    {
+                        id: "c10",
+                        type: "expected",
+                        tag: "⭐ قاعدة جوهرية",
+                        title: "الأعمال التجارية بالتبعية وشروطها",
+                        content: `
+                            <p class="text-sm leading-relaxed mb-2">
+                                هي أعمال <strong>مدنية بطبيعتها</strong> تكتسب الصفة التجارية لصدورها من تاجر لحاجات تجارته. شروطها: <strong>(1) صفة التاجر + (2) الارتباط بالتجارة</strong>.
+                            </p>
+                            <div class="bg-amber-50 p-2.5 rounded-lg border border-amber-200 text-xs sm:text-sm">
+                                <strong>تشمل الالتزامات غير التعاقدية:</strong> مثل التعويض عن تقليد علامة تجارية أو منافسة غير مشروعة. <br>
+                                <span class="text-rose-700 font-bold">⚠️ استثناء:</span> <strong>حوادث السير</strong> تختص بها <strong>المحكمة العامة</strong> دائماً ولو وقعت من شاحنة شركة تجارية أثناء العمل!
+                            </div>
+                        `
+                    },
+                    {
+                        id: "c11",
+                        type: "expected",
+                        tag: "⭐ مهم جداً",
+                        title: "الأعمال المختلطة (الاختصاص والإثبات)",
+                        content: `
+                            <ul class="list-disc pr-5 space-y-1.5 text-sm leading-relaxed">
+                                <li><strong>تعريفها:</strong> عمل تجاري لطرف ومدني للطرف الآخر (مثل شراء مستهلك ثلاجة من معرض).</li>
+                                <li><strong>الاختصاص القضائي:</strong> العبرة بصفة <strong>المدعى عليه</strong> (إذا رُفعت ضد التاجر ← المحكمة التجارية وفق ضوابط القيمة؛ وإذا رُفعت ضد المدني ← المحكمة العامة).</li>
+                                <li><strong>الإثبات:</strong> تُطبق قواعد الإثبات <strong>التجارية</strong> ضد التاجر، و<strong>المدنية</strong> ضد الطرف المدني.</li>
+                            </ul>
+                        `
+                    }
+                ]
+            },
+            {
+                id: "lec-19",
+                badge: "المحاضرة 19",
+                title: "نظام المحاكم التجارية والاختصاص القضائي",
+                subtitle: "نصاب الـ 500 ألف ريال، والدعاوى المستبعدة التي تذهب للمحكمة العامة",
+                cards: [
+                    {
+                        id: "c12",
+                        type: "number",
+                        tag: "🔢 نصاب قضائي مهم",
+                        title: "متى تختص المحكمة التجارية بدعاوى العقود التجارية؟",
+                        content: `
+                            <p class="text-sm leading-relaxed">
+                                تختص المحكمة التجارية بالمنازعات بين التجار، وكذلك بالدعاوى المقامة على التاجر في منازعات العقود التجارية <strong>متى كانت قيمة المطالبة الأصلية تزيد على (500,000) خمسمائة ألف ريال</strong>. كما تختص بمنازعات الشركاء في شركة المضاربة ونظام الشركات والإفلاس والملكية الفكرية.
+                            </p>
+                        `
+                    },
+                    {
+                        id: "c13",
+                        type: "trap",
+                        tag: "🔥 كنز الأسئلة والتعاميم",
+                        title: "قضايا تخرج من المحكمة التجارية للمحكمة العامة (حتى بين تاجرين!)",
+                        content: `
+                            <ul class="list-disc pr-5 space-y-1.5 text-sm leading-relaxed">
+                                <li><strong>الدعاوى العقارية الأصلية:</strong> الملكية، الإخلاء، دفع الأجرة، المساهمة في عقار معين، الحيازة ← <strong>المحكمة العامة</strong> (م/31 مرافعات).</li>
+                                <li><strong>حوادث السير:</strong> ← <strong>المحكمة العامة</strong> دائماً.</li>
+                                <li><strong>الدعاوى العمالية:</strong> ← <strong>المحكمة العمالية</strong>.</li>
+                            </ul>
+                        `
+                    }
+                ]
+            },
+            {
+                id: "lec-22-23",
+                badge: "المحاضرات 22 – 23 (عدا 20 و 21)",
+                title: "التاجر، الأهلية التجارية، والالتزامات (الدفاتر والسجل)",
+                subtitle: "شروط التاجر، التاجر الفعلي، شرط الـ 100 ألف ريال، وحجية الدفاتر",
+                cards: [
+                    {
+                        id: "c14",
+                        type: "trap",
+                        tag: "🔥 فخ الموظف الحكومي ومدير الشركة",
+                        title: "من يكتسب صفة التاجر ومن لا يكتسبها؟",
+                        content: `
+                            <ul class="list-disc pr-5 space-y-1.5 text-sm leading-relaxed">
+                                <li><strong>الشريك المتضامن</strong> في شركة التضامن ← يكتسب صفة التاجر.</li>
+                                <li><strong>مدير الشركة، عضو مجلس الإدارة، والمساهم</strong> ← <strong>لا</strong> يكتسبون صفة التاجر (يعملون باسم الشركة).</li>
+                                <li><strong>الممنوع نظاماً (الموظف العام، القاضي، المحامي):</strong> إذا خالف النظام واحترف التجارة ← <strong>يكتسب صفة التاجر</strong> وتطبق عليه التزامات التاجر وإفلاسه حمايةً للغير، مع معاقبته تأديبياً!</li>
+                                <li><strong>المرأة المتزوجة:</strong> أهليتها التجارية كاملة ومستقلة ولا تحتاج لإذن زوجها.</li>
+                            </ul>
+                        `
+                    },
+                    {
+                        id: "c15",
+                        type: "number",
+                        tag: "🔢 شرط الـ 100,000 ريال",
+                        title: "الالتزام بمسك الدفاتر التجارية وأنواعها",
+                        content: `
+                            <ul class="list-disc pr-5 space-y-1.5 text-sm leading-relaxed">
+                                <li><strong>نصاب الإلزام:</strong> كل تاجر <strong>يزيد رأس ماله على 100,000 ريال</strong>. (إذا كان 100 ألف بالضبط أو أقل ← <strong>معفى</strong>).</li>
+                                <li><strong>تريك مهم:</strong> عدم مسك الدفاتر أو عدم القيد في السجل التجاري <strong>لا ينفي صفة التاجر</strong>.</li>
+                                <li><strong>الدفاتر الإلزامية (3):</strong> دفتر اليومية الأصلي (تقيد فيه المسحوبات الشخصية <em>شهراً بشهر</em>)، دفتر الجرد، دفتر الأستاذ العام.</li>
+                                <li><strong>مدة الحفظ:</strong> <strong>10 سنوات</strong> من تاريخ <em>إقفال</em> الدفتر (وليس فتحه). والغرامة من 5,000 إلى 50,000 ريال.</li>
+                            </ul>
+                        `
+                    },
+                    {
+                        id: "c16",
+                        type: "expected",
+                        tag: "⭐ مهم جداً في الإثبات",
+                        title: "حجية الدفاتر التجارية والفرق بين التقديم والاطلاع",
+                        content: `
+                            <ul class="list-disc pr-5 space-y-1.5 text-sm leading-relaxed">
+                                <li><strong>لمصلحة التاجر:</strong> تُقبل بـ 3 شروط (النزاع بين تاجرين + عمل تجاري لكليهما + دفاتر منتظمة)، والأخذ بها <strong>جوازي للقاضي</strong>.</li>
+                                <li><strong>ضد التاجر:</strong> حجة كاملة حتى لو كان الخصم <strong>مدنياً</strong> أو الدفاتر غير منتظمة (إقرار)، و<strong>لا يجوز تجزئة الإقرار</strong>.</li>
+                                <li><strong>التقديم (جزئي):</strong> استخراج ما يخص النزاع فقط ← جائز في <strong>جميع المنازعات</strong>.</li>
+                                <li><strong>الاطلاع (كلي):</strong> تسليم الدفاتر للخصم ← لا يجوز إلا في <strong>4 حالات حصرية</strong>: (التركات، قسمة الأموال المشتركة، الشركات، الإفلاس).</li>
+                            </ul>
+                        `
+                    }
+                ]
+            },
+            {
+                id: "lec-24-26",
+                badge: "المحاضرات 24 – 26",
+                title: "المحل التجاري (المتجر) وعناصره وحمايته",
+                subtitle: "طبيعته المنقولة، استبعاد العقار، الحق في الإيجار، والملكية الصناعية",
+                cards: [
+                    {
+                        id: "c17",
+                        type: "trap",
+                        tag: "🔥 سؤال متوقع 100%",
+                        title: "هل يدخل العقار المملوك للتاجر ضمن عناصر المحل التجاري؟",
+                        content: `
+                            <p class="text-sm leading-relaxed">
+                                <strong>لا! العقار يخرج تماماً من عناصر المحل التجاري</strong> حتى لو كان مملوكاً للتاجر؛ لأن المحل التجاري <strong>مال منقول معنوي</strong>.<br>
+                                <span class="text-emerald-700 font-bold">✅ انتبهي للفرق:</span> <strong>الحق في الإيجار</strong> (إذا كان المحل مستأجراً) <strong>يدخل</strong> كعنصر معنوي في المحل التجاري!
+                            </p>
+                        `
+                    },
+                    {
+                        id: "c18",
+                        type: "expected",
+                        tag: "⭐ عناصر المتجر والتصرف فيه",
+                        title: "العناصر المادية والمعنوية وأحكام البيع والرهن",
+                        content: `
+                            <ul class="list-disc pr-5 space-y-1.5 text-sm leading-relaxed">
+                                <li><strong>العناصر المادية:</strong> البضائع (متغيرة) + المهمات/الأثاث والآلات.</li>
+                                <li><strong>العناصر المعنوية:</strong> <strong>الاتصال بالعملاء</strong> (أهم عنصر على الإطلاق وبدونه لا ينعقد بيع المحل التجاري)، السمعة التجارية، الاسم التجاري، الحق في الإيجار، وحقوق الملكية الصناعية.</li>
+                                <li><strong>التزام عدم المنافسة:</strong> يلتزم بائع المحل التجاري بعدم فتح محل منافس للمشتري (مقيد بالزمان والمكان والنشاط) ولو لم يُنص عليه في العقد.</li>
+                                <li><strong>رهن المحل التجاري:</strong> رهن <strong>بدون حيازة</strong>، وإذا احترق المحل ينتقل حق الدائن المرتهن إلى <strong>مبلغ التأمين</strong> (حلول عيني).</li>
+                            </ul>
+                        `
+                    }
+                ]
+            }
+        ];
+
+        // 2. بيانات بطاقات القلب للتركات والفخاخ
+        const trapsData = [
+            {
+                id: "t1",
+                category: "الأعمال المنفردة",
+                question: "اشترى شخص سيارة لاستعماله الشخصي، وبعد شهر باعها بربح كبير. هل يُعد عمله تجارياً؟",
+                answer: "عمل مدني ❌",
+                explanation: "العبرة بتوافر نية البيع وتحقيق الربح وقت الشراء نفسه، وتغيّر النية لاحقاً لا يقلب العمل المدني إلى تجاري."
+            },
+            {
+                id: "t2",
+                category: "المقاولات",
+                question: "تعاقد مقاول على بناء عمارة على أن يقدم العمال فقط دون مواد البناء، فهل عمله تجاري؟",
+                answer: "نعم، عمل تجاري ✅",
+                explanation: "ألغى نظام المرافعات (1435هـ) شرط توريد المؤن والأدوات، فأصبحت مقاولة إنشاء المباني تجارية مطلقاً."
+            },
+            {
+                id: "t3",
+                category: "الأوراق التجارية",
+                question: "حرر تاجر شيكاً وكتب عليه عبارة «لا يُصرف إلا في تاريخه» بعد شهر، فذهب المستفيد للبنك فوراً. ما الحكم؟",
+                answer: "العبارة كأن لم تكن 🚫",
+                explanation: "الشيك أداة وفاء مستحق بمجرد الاطلاع دائماً، ويُعاقب الساحب إذا لم يوجد رصيد وقت التقديم."
+            },
+            {
+                id: "t4",
+                category: "التعاميم والاختصاص",
+                question: "ما تكييف عمل مكاتب الخدمات العامة (التعقيب) ومكاتب الاستقدام؟",
+                answer: "عمل مدني لصاحب المكتب ⚖️",
+                explanation: "وفقاً للتعاميم في شرائح الدكتور: لا تُعد من المكاتب التجارية، وتكون تجارية بالتبعية فقط للطرف المتعاقد معها إذا كان تاجراً لخدمة تجارته."
+            },
+            {
+                id: "t5",
+                category: "الاختصاص القضائي",
+                question: "نشب نزاع بين شركتين تجاريتين حول إخلاء مستودع مؤجر أو حادث سير بين شاحنتيهما. أين تُرفع الدعوى؟",
+                answer: "المحكمة العامة 🏛️",
+                explanation: "الدعاوى العقارية الأصلية (الإخلاء والأجرة والملكية) ودعاوى حوادث السير من اختصاص المحكمة العامة ولو كان الطرفان تاجرين."
+            },
+            {
+                id: "t6",
+                category: "صفة التاجر",
+                question: "موظف حكومي ممنوع نظاماً من التجارة، مارس التجارة سراً باحتراف ثم تعثر. هل يُشهر إفلاسه؟",
+                answer: "نعم، يُعد تاجراً ويُفلس ⚠️",
+                explanation: "يكتسب صفة التاجر الفعلي وتُطبق عليه أحكام الإفلاس والدفاتر حمايةً للغير المتعامل معه، مع معاقبته تأديبياً."
+            },
+            {
+                id: "t7",
+                category: "الدفاتر التجارية",
+                question: "تاجر رأس ماله 100,000 ريال بالضبط، هل يُلزم بمسك الدفاتر التجارية؟",
+                answer: "معفى من المسك ✅",
+                explanation: "النظام يُلزم التاجر الذي (يزيد) رأس ماله على 100,000 ريال؛ فإذا كان 100 ألف أو أقل فهو معفى، لكنه يظل تاجراً."
+            },
+            {
+                id: "t8",
+                category: "المحل التجاري",
+                question: "باع تاجر محله التجاري دون أن يشمل العقد الاتصال بالعملاء والسمعة التجارية. ما تكييف العقد؟",
+                answer: "بيع منقولات عادية 📦",
+                explanation: "الاتصال بالعملاء هو العنصر الجوهري للمحل التجاري، وبدونه لا يُعد العقد بيعاً لمحل تجاري بل بيع بضائع وأثاث فقط."
+            },
+            {
+                id: "t9",
+                category: "المحل التجاري",
+                question: "ما الفرق بين العقار المملوك للتاجر والحق في الإيجار بالنسبة لعناصر المحل التجاري؟",
+                answer: "العقار يخرج / الإيجار يدخل 🔄",
+                explanation: "المحل التجاري مال منقول معنوي فلا يدخل فيه العقار المملوك، بينما يدخل الحق في الإيجار كعنصر معنوي."
+            }
+        ];
+
+        // 3. بيانات بنك الأرقام والمدد والتواريخ
+        const numbersData = [
+            { num: "15 سنة", label: "سن القاصر المأذون له بممارسة التجارة (في حدود الإذن فقط)", category: "الأهلية" },
+            { num: "18 سنة", label: "سن الرشد التجاري الكامل في المملكة العربية السعودية", category: "الأهلية" },
+            { num: "100,000 ريال", label: "الحد الأقصى لرأس المال المعفى من مسك الدفاتر (ما زاد عنه يلزم)", category: "الدفاتر" },
+            { num: "500,000 ريال", label: "نصاب اختصاص المحكمة التجارية في الدعاوى المقامة على التاجر بالعقود التجارية", category: "الاختصاص" },
+            { num: "30 يوماً", label: "مهلة القيد في السجل التجاري من افتتاح المحل، ومهلة قيد التعديلات", category: "السجل التجاري" },
+            { num: "90 يوماً", label: "مهلة طلب شطب القيد في السجل التجاري عند اعتزال التجارة", category: "السجل التجاري" },
+            { num: "10 سنوات", label: "مدة حفظ الدفاتر التجارية (تُحسب من تاريخ إقفال الدفتر لا فتحه)", category: "الدفاتر" },
+            { num: "10 سنوات", label: "مدة حماية العلامة التجارية (قابلة للتجديد) وحماية النماذج الصناعية", category: "الملكية الفكرية" },
+            { num: "20 سنة", label: "مدة حماية براءة الاختراع (غير قابلة للتجديد)", category: "الملكية الفكرية" },
+            { num: "6 أشهر", label: "تقادم دعوى حامل الشيك ضد الساحب والمظهرين من انتهاء ميعاد التقديم", category: "الأوراق التجارية" },
+            { num: "3 سنوات", label: "تقادم دعوى ساحب الشيك ضد المسحوب عليه (البنك)", category: "الأوراق التجارية" },
+            { num: "5,000 – 50,000 ريال", label: "الغرامة المالية لمخالفة أحكام نظام الدفاتر التجارية", category: "الجزاءات" },
+            { num: "1350 هـ", label: "سنة صدور نظام المحكمة التجارية السعودي", category: "الأنظمة" },
+            { num: "1383 هـ", label: "سنة صدور نظام الأوراق التجارية السعودي", category: "الأنظمة" },
+            { num: "1441 هـ", label: "سنة صدور نظام المحاكم التجارية السعودي الجديد", category: "الأنظمة" }
+        ];
+
+        // 4. بيانات الاختبار السريع (15 سؤال على طريقة د. الشريف)
+        const quizData = [
+            {
+                q: "1. ورث خالد مجموعة من الساعات الثمينة عن والده، فقام ببيعها وحقق من ورائها أرباحاً كبيرة. ما تكييف هذا العمل؟",
+                options: ["عمل تجاري منفرد لتحقيق الربح", "عمل مدني لانتفاء ركن الشراء السابق", "عمل تجاري بالتبعية", "عمل مختلط"],
+                correct: 1,
+                rationale: "يشترط لاعتبار البيع عملاً تجارياً أن يكون مسبوقاً بشراء بمقابل، أما التملك بالميراث أو الهبة أو الوصية ثم البيع فيُعد عملاً مدنياً."
+            },
+            {
+                q: "2. اشترى فهد شقة سكنية بقصد إعادة بيعها وتحقيق ربح، ولم يمارس ذلك على وجه الاحتراف في شركة عقارية. ما طبيعة عمله؟",
+                options: ["عمل تجاري منفرد", "عمل مدني لأن الشراء لأجل البيع يقتصر على المنقولات", "عمل تجاري بطريق المقاولة", "عمل تجاري مطلق"],
+                correct: 1,
+                rationale: "الشراء لأجل البيع كعمل تجاري منفرد يشترط أن يرد على منقول، أما العقار فيخرج من الأعمال التجارية المنفردة."
+            },
+            {
+                q: "3. اشترى تاجر أقمشة سيارة بقصد بيعها بربح، ثم عدل عن رأيه وقرر استخدامها لنفسه ولعائلته. ما حكم هذا التصرف؟",
+                options: ["ينقلب العمل إلى مدني بسبب العدول", "يظل العمل تجارياً لتوافر نية البيع وقت الشراء", "يُعد عملاً مختلطاً", "يبطل العقد"],
+                correct: 1,
+                rationale: "العبرة بتوافر نية البيع وتحقيق الربح لحظة الشراء، ولا يؤثر العدول اللاحق على الصفة التجارية للعمل."
+            },
+            {
+                q: "4. تعاقد مقاول مع مواطن على بناء فيلا سكنية على أن يقدم المقاول العمال فقط ويتولى المواطن توفير مواد البناء. ما تكييف عمل المقاول؟",
+                options: ["عمل مدني لعدم توريد المؤن", "عمل تجاري مطلق لإلغاء شرط توريد المؤن والأدوات", "عمل مختلط", "مهنة حرة"],
+                correct: 1,
+                rationale: "ألغى نظام المرافعات الشرعية لعام 1435هـ شرط تعهد المقاول بتوريد المؤن والأدوات، فأصبحت مقاولة إنشاء المباني تجارية مطلقاً."
+            },
+            {
+                q: "5. حرر شخص شيكاً لصالح دائن وكتب في متنه عبارة «لا يُصرف إلا بعد شهرين»، فتوجه الدائن للبنك في نفس اليوم ولم يجد رصيداً. ما الحكم؟",
+                options: ["لا تُقبل الدعوى لعدم حلول الأجل", "تُعتبر العبارة كأن لم تكن ويُعاقب الساحب لإصدار شيك بدون رصيد", "يتحول الشيك إلى كمبيالة", "يتحمل البنك المسؤولية"],
+                correct: 1,
+                rationale: "الشيك أداة وفاء مستحق بمجرد الاطلاع دائماً، وأي عبارة تؤجل استحقاقه تُعتبر كأن لم تكن."
+            },
+            {
+                q: "6. ما المحكمة المختصة بنظر نزاع نشب بين شركتين تجاريتين حول إخلاء مستودع مؤجر ودفع الأجرة المتأخرة؟",
+                options: ["المحكمة التجارية لأن الطرفين تاجران", "المحكمة العامة لأن الدعاوى العقارية من اختصاصها مطلقاً", "لجنة المنازعات المصرفية", "المحكمة العمالية"],
+                correct: 1,
+                rationale: "وفقاً للمادة 31 من نظام المرافعات الشرعية والتعاميم، تختص المحكمة العامة بالدعاوى العقارية (الملكية، الإخلاء، الأجرة) ولو كان الطرفان تاجرين."
+            },
+            {
+                q: "7. اصطدمت شاحنة تابعة لشركة ألبان بسيارة نقل تابعة لشركة أخرى أثناء توزيع البضائع. ما المحكمة المختصة بدعوى التعويض عن الحادث؟",
+                options: ["المحكمة التجارية بالتبعية", "المحكمة العامة لاختصاصها بحوادث السير", "ديوان المظالم", "لجنة الأوراق التجارية"],
+                correct: 1,
+                rationale: "رغم أن الفعل الضار للتاجر أثناء تجارته يُعد تجارياً بالتبعية، إلا أن نظام المرافعات استثنى حوادث السير وجعلها من اختصاص المحكمة العامة."
+            },
+            {
+                q: "8. تعاقد تاجر مع مكتب خدمات عامة (تعقيب) لإنجاز معاملات تخص تجارته. ما تكييف هذا العقد وفقاً للتعاميم القضائية؟",
+                options: ["تجاري للطرفين", "مدني لصاحب مكتب الخدمات وتجاري بالتبعية للتاجر", "مدني للطرفين", "تجاري مطلق"],
+                correct: 1,
+                rationale: "مكاتب الخدمات العامة والاستقدام أعمال مدنية لصاحب المكتب وفق التعاميم، وتكون تجارية بالتبعية للتاجر المتعاقد معها لخدمة تجارته."
+            },
+            {
+                q: "9. رفع مقاول دعوى ضد تاجر يطالبه بمبلغ (400,000) ريال قيمة عقد مقاولة تجارية. ما المحكمة المختصة؟",
+                options: ["المحكمة التجارية مطلقاً", "المحكمة العامة لأن المطالبة الأصلية لا تزيد على 500,000 ريال", "لجنة الفصل في المنازعات التمويلية", "محكمة التنفيذ"],
+                correct: 1,
+                rationale: "تختص المحكمة التجارية بالدعاوى المقامة على التاجر في منازعات العقود التجارية متى زادت قيمة المطالبة الأصلية على (500,000) ريال."
+            },
+            {
+                q: "10. موظف حكومي ممنوع من ممارسة التجارة، خالف النظام وفتح محلاً تجارياً واحترف التجارة ثم توقف عن سداد ديونه. ما الحكم؟",
+                options: ["لا يُعد تاجراً لمخالفته النظام", "يكتسب صفة التاجر الفعلي وتُطبق عليه أحكام الإفلاس مع مساءلته تأديبياً", "تُبطل جميع تصرفاته التجارية", "لا يخضع للدفاتر التجارية"],
+                correct: 1,
+                rationale: "حمايةً للغير المتعامل معه، يكتسب الممنوع نظاماً صفة التاجر الفعلي متى احترف التجارة وتُطبق عليه التزامات التاجر وإفلاسه."
+            },
+            {
+                q: "11. تاجر يبلغ رأس ماله (100,000) ريال بالضبط، ما حكم التزامه بمسك الدفاتر التجارية؟",
+                options: ["يلتزم بمسك جميع الدفاتر", "يُعفى من مسك الدفاتر لأن رأس ماله لا يزيد على 100,000 ريال", "يفقد صفة التاجر", "يلتزم بدفتر اليومية فقط"],
+                correct: 1,
+                rationale: "يشترط نظام الدفاتر التجارية لإلزام التاجر أن (يزيد) رأس ماله على 100,000 ريال، فما كان 100 ألف أو أقل فهو معفى."
+            },
+            {
+                q: "12. من أي تاريخ تُحسب مدة الـ (10 سنوات) الإلزامية لحفظ الدفاتر التجارية؟",
+                options: ["من تاريخ افتتاح الدفتر", "من تاريخ إقفال الدفتر", "من تاريخ قيد التاجر في السجل التجاري", "من تاريخ أول عملية مالية"],
+                correct: 1,
+                rationale: "يلتزم التاجر وورثته بالاحتفاظ بالدفاتر التجارية مدة لا تقل عن 10 سنوات من تاريخ إقفالها."
+            },
+            {
+                q: "13. استند خصم مدني إلى قيد وارد في دفاتر التاجر لإثبات دينه، فوجد في نفس القيد ما يثبت وفاء التاجر بجزء من الدين. هل له أخذ ما ينفعه وترك ما يضره؟",
+                options: ["نعم لأن الدفاتر حجة ضد التاجر", "لا، لأن القاعدة عدم جواز تجزئة الإقرار الوارد في الدفتر", "نعم إذا كانت الدفاتر غير منتظمة", "لا يجوز للمدني الاحتجاج بدفاتر التاجر أصلاً"],
+                correct: 1,
+                rationale: "تُعد دفاتر التاجر حجة كاملة ضده حتى من خصم مدني، ولكن لا يجوز تجزئة الإقرار الوارد فيها."
+            },
+            {
+                q: "14. ما الحالات التي يجوز فيها للقضاء الأمر بـ (الاطلاع الكلي) على دفاتر التاجر وتسليمها للخصم؟",
+                options: ["في جميع المنازعات التجارية", "في 4 حالات حصرية: التركات، قسمة الأموال المشتركة، الشركات، والإفلاس", "عندما يطلب الخصم المدني ذلك", "في منازعات العقود التي تزيد على 500 ألف ريال"],
+                correct: 1,
+                rationale: "التقديم (الجزئي) جائز في جميع المنازعات، أما الاطلاع الكلي فمحصور في التركات وقسمة الأموال المشتركة والشركات والإفلاس."
+            },
+            {
+                q: "15. أيٌّ مما يلي يُعد من عناصر المحل التجاري عند بيعه؟",
+                options: ["العقار المملوك للتاجر الذي يُمارس فيه النشاط", "الحق في الإيجار والاتصال بالعملاء", "ديون التاجر الشخصية", "العقار المملوك والسيارات الشخصية"],
+                correct: 1,
+                rationale: "العقار المملوك يخرج من عناصر المحل التجاري لأنه منقول معنوي، بينما يدخل الحق في الإيجار والاتصال بالعملاء كعناصر معنوية جوهرية."
+            }
+        ];
+
+        // ==================== إدارة الحالة والتخزين المحلي ====================
+        let memorizedCards = JSON.parse(localStorage.getItem('commercial_law_memorized') || '[]');
+        let currentFilter = 'all';
+        let isNumbersBlurred = false;
+        let quizAnswers = {};
+
+        // تحديث شريط التقدم
+        function updateProgress() {
+            const totalCards = lecturesData.reduce((sum, lec) => sum + lec.cards.length, 0);
+            const count = memorizedCards.length;
+            const percent = totalCards === 0 ? 0 : Math.round((count / totalCards) * 100);
+            
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+            document.getElementById('progress-text').textContent = `${percent}% (${count} / ${totalCards})`;
+        }
+
+        // تبديل حالة الحفظ للبطاقة
+        function toggleMemorize(cardId) {
+            if (memorizedCards.includes(cardId)) {
+                memorizedCards = memorizedCards.filter(id => id !== cardId);
+            } else {
+                memorizedCards.push(cardId);
+            }
+            localStorage.setItem('commercial_law_memorized', JSON.stringify(memorizedCards));
+            updateProgress();
+            renderLectures();
+        }
+
+        // الحصول على ألوان البطاقة حسب النوع
+        function getCardStyles(type) {
+            switch (type) {
+                case 'trap':
+                    return {
+                        wrapper: 'bg-rose-50/70 border-rose-200 hover:border-rose-300',
+                        badge: 'bg-rose-600 text-white',
+                        title: 'text-rose-950'
+                    };
+                case 'expected':
+                    return {
+                        wrapper: 'bg-amber-50/70 border-amber-300 hover:border-amber-400',
+                        badge: 'bg-amber-500 text-royal-950',
+                        title: 'text-amber-950'
+                    };
+                case 'exception':
+                    return {
+                        wrapper: 'bg-emerald-50/70 border-emerald-200 hover:border-emerald-300',
+                        badge: 'bg-emerald-600 text-white',
+                        title: 'text-emerald-950'
+                    };
+                case 'number':
+                    return {
+                        wrapper: 'bg-sky-50/70 border-sky-200 hover:border-sky-300',
+                        badge: 'bg-sky-600 text-white',
+                        title: 'text-sky-950'
+                    };
+                default:
+                    return {
+                        wrapper: 'bg-white border-slate-200',
+                        badge: 'bg-slate-700 text-white',
+                        title: 'text-slate-900'
+                    };
+            }
+        }
+
+        // عرض خريطة المحاضرات
+        function renderLectures() {
+            const container = document.getElementById('lectures-container');
+            const searchQuery = document.getElementById('search-input').value.trim().toLowerCase();
+            container.innerHTML = '';
+
+            let hasAnyMatch = false;
+
+            lecturesData.forEach((lec) => {
+                // فلترة البطاقات داخل المحاضرة
+                const filteredCards = lec.cards.filter(card => {
+                    const isMem = memorizedCards.includes(card.id);
+                    const matchesFilter = 
+                        currentFilter === 'all' ||
+                        (currentFilter === 'expected' && card.type === 'expected') ||
+                        (currentFilter === 'trap' && card.type === 'trap') ||
+                        (currentFilter === 'unmemorized' && !isMem);
+
+                    const textBlob = `${lec.title} ${lec.subtitle} ${card.title} ${card.content}`.toLowerCase();
+                    const matchesSearch = !searchQuery || textBlob.includes(searchQuery);
+
+                    return matchesFilter && matchesSearch;
+                });
+
+                if (filteredCards.length === 0) return;
+                hasAnyMatch = true;
+
+                const lecMemorizedCount = lec.cards.filter(c => memorizedCards.includes(c.id)).length;
+                const isAllLecDone = lecMemorizedCount === lec.cards.length;
+
+                const cardsHTML = filteredCards.map(card => {
+                    const styles = getCardStyles(card.type);
+                    const isMem = memorizedCards.includes(card.id);
+
+                    return `
+                        <div class="rounded-2xl p-4 sm:p-5 border-2 transition-all ${styles.wrapper} ${isMem ? 'opacity-75 ring-2 ring-emerald-400/50' : ''}">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <span class="text-xs font-extrabold px-3 py-1 rounded-full ${styles.badge}">
+                                    ${card.tag}
+                                </span>
+                                <button onclick="toggleMemorize('${card.id}')" 
+                                        class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 shadow-sm ${isMem ? 'bg-emerald-600 text-white' : 'bg-white text-slate-700 border border-slate-300 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-300'}">
+                                    <span>${isMem ? '✓ تم الحفظ' : '○ تحديد كمحفوظ'}</span>
+                                </button>
+                            </div>
+                            <h4 class="font-heading font-extrabold text-base sm:text-lg mb-2.5 ${styles.title}">
+                                ${card.title}
+                            </h4>
+                            <div class="text-slate-700">
+                                ${card.content}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                const lecHTML = `
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden transition-all">
+                        <button onclick="toggleAccordion('${lec.id}')" class="w-full text-right p-4 sm:p-5 flex items-center justify-between gap-4 hover:bg-slate-50/80 transition">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="bg-royal-900 text-amber-300 text-xs font-extrabold px-3 py-1 rounded-lg">
+                                        ${lec.badge}
+                                    </span>
+                                    <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${isAllLecDone ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}">
+                                        ${isAllLecDone ? '🎉 مكتملة الحفظ' : `محفوظ: ${lecMemorizedCount} من ${lec.cards.length}`}
+                                    </span>
+                                </div>
+                                <h3 class="font-heading text-lg sm:text-xl font-extrabold text-navy-900 mt-2">
+                                    ${lec.title}
+                                </h3>
+                                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">${lec.subtitle}</p>
+                            </div>
+                            <span id="icon-${lec.id}" class="text-slate-400 text-xl font-bold transform transition-transform duration-300 rotate-180">▾</span>
+                        </button>
+                        <div id="body-${lec.id}" class="p-4 sm:p-5 pt-0 border-t border-slate-100 space-y-4 bg-slate-50/40">
+                            ${cardsHTML}
+                        </div>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', lecHTML);
+            });
+
+            if (!hasAnyMatch) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl p-10 text-center border border-slate-200">
+                        <p class="text-3xl mb-2">🔎</p>
+                        <p class="font-heading font-bold text-slate-700">لا توجد نتائج مطابقة لبحثك أو الفلتر المختار</p>
+                        <button onclick="resetFilters()" class="mt-3 px-4 py-2 bg-royal-900 text-white rounded-xl text-xs font-bold">إعادة ضبط الفلتر</button>
+                    </div>
+                `;
+            }
+        }
+
+        // فتح وطي البطاقات
+        function toggleAccordion(lecId) {
+            const body = document.getElementById(`body-${lecId}`);
+            const icon = document.getElementById(`icon-${lecId}`);
+            body.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+        function toggleAllAccordions(open) {
+            lecturesData.forEach(lec => {
+                const body = document.getElementById(`body-${lec.id}`);
+                const icon = document.getElementById(`icon-${lec.id}`);
+                if (body && icon) {
+                    if (open) {
+                        body.classList.remove('hidden');
+                        icon.classList.add('rotate-180');
+                    } else {
+                        body.classList.add('hidden');
+                        icon.classList.remove('rotate-180');
+                    }
+                }
+            });
+        }
+
+        // الفلترة والبحث
+        function setFilter(filterType) {
+            currentFilter = filterType;
+            document.querySelectorAll('.filter-chip').forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-offset-1', 'ring-navy-900');
+            });
+            document.getElementById(`filter-${filterType}`).classList.add('ring-2', 'ring-offset-1', 'ring-navy-900');
+            renderLectures();
+        }
+
+        function filterLectures() {
+            renderLectures();
+        }
+
+        function resetFilters() {
+            document.getElementById('search-input').value = '';
+            setFilter('all');
+        }
+
+        // عرض بطاقات القلب (التركات والفخاخ)
+        function renderTraps() {
+            const container = document.getElementById('traps-container');
+            container.innerHTML = trapsData.map(trap => `
+                <div class="flip-card cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner shadow-md rounded-2xl">
+                        <!-- الوجه الأمامي (السؤال / الفخ) -->
+                        <div class="flip-card-front bg-white border-2 border-rose-200 p-5 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="bg-rose-100 text-rose-800 text-xs font-extrabold px-2.5 py-1 rounded-lg">${trap.category}</span>
+                                    <span class="text-xs font-bold text-slate-400">اضغطي لقلب البطاقة ↻</span>
+                                </div>
+                                <p class="font-heading font-bold text-base text-navy-900 leading-relaxed">
+                                    ${trap.question}
+                                </p>
+                            </div>
+                            <div class="text-center pt-3 border-t border-slate-100">
+                                <span class="text-xs font-extrabold text-rose-600">اختبري نفسك ثم اقلبي البطاقة 🔥</span>
+                            </div>
+                        </div>
+
+                        <!-- الوجه الخلفي (الحكم والتعليل) -->
+                        <div class="flip-card-back bg-gradient-to-br from-royal-900 to-navy-900 text-white p-5 flex flex-col justify-between border-2 border-amber-400">
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="bg-amber-400 text-royal-950 text-xs font-black px-3 py-1 rounded-lg">${trap.answer}</span>
+                                    <span class="text-xs text-amber-200/70">للعودة ↺</span>
+                                </div>
+                                <p class="text-sm text-slate-100 leading-relaxed mt-3">
+                                    ${trap.explanation}
+                                </p>
+                            </div>
+                            <div class="text-left">
+                                <span class="text-[11px] text-amber-300 font-bold">⚖️ قاعدة د. الشريف</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // عرض بنك الأرقام والمدد
+        function renderNumbers() {
+            const container = document.getElementById('numbers-container');
+            container.innerHTML = numbersData.map(item => `
+                <div class="bg-white rounded-2xl p-4 border-2 border-sky-100 hover:border-sky-300 shadow-sm transition flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold bg-sky-100 text-sky-800 px-2.5 py-0.5 rounded-full">${item.category}</span>
+                    </div>
+                    <div onclick="this.classList.toggle('revealed')" class="num-value font-heading text-2xl font-black text-royal-800 my-2 ${isNumbersBlurred ? 'blur-number' : ''}">
+                        ${item.num}
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed">
+                        ${item.label}
+                    </p>
+                </div>
+            `).join('');
+        }
+
+        function toggleBlurNumbers() {
+            isNumbersBlurred = !isNumbersBlurred;
+            const btn = document.getElementById('blur-toggle-btn');
+            if (isNumbersBlurred) {
+                btn.innerHTML = '<span>🔓 إظهار جميع الأرقام</span>';
+                btn.classList.replace('bg-amber-400', 'bg-emerald-400');
+            } else {
+                btn.innerHTML = '<span>👁️ إخفاء الأرقام للاختبار الذاتي</span>';
+                btn.classList.replace('bg-emerald-400', 'bg-amber-400');
+            }
+            renderNumbers();
+        }
+
+        // عرض الاختبار السريع
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = quizData.map((item, qIdx) => {
+                const userChoice = quizAnswers[qIdx];
+                const isAnswered = userChoice !== undefined;
+
+                const optionsHTML = item.options.map((opt, oIdx) => {
+                    let btnStyle = 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-800';
+                    if (isAnswered) {
+                        if (oIdx === item.correct) {
+                            btnStyle = 'bg-emerald-100 border-emerald-500 text-emerald-950 font-bold ring-2 ring-emerald-400/40';
+                        } else if (oIdx === userChoice) {
+                            btnStyle = 'bg-rose-100 border-rose-500 text-rose-950 font-bold';
+                        } else {
+                            btnStyle = 'bg-slate-50 border-slate-200 text-slate-400 opacity-70';
+                        }
+                    }
+
+                    return `
+                        <button onclick="answerQuiz(${qIdx}, ${oIdx})" ${isAnswered ? 'disabled' : ''} 
+                                class="w-full text-right p-3.5 rounded-xl border-2 text-sm transition flex items-center justify-between gap-2 ${btnStyle}">
+                            <span>${opt}</span>
+                            ${isAnswered && oIdx === item.correct ? '<span class="text-emerald-700 font-black">✓</span>' : ''}
+                            ${isAnswered && oIdx === userChoice && oIdx !== item.correct ? '<span class="text-rose-700 font-black">✕</span>' : ''}
+                        </button>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/60 border border-slate-200">
+                        <p class="font-heading font-extrabold text-base text-navy-900 mb-3 leading-relaxed">
+                            ${item.q}
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                            ${optionsHTML}
+                        </div>
+                        ${isAnswered ? `
+                            <div class="mt-3 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed ${userChoice === item.correct ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-amber-50 text-amber-950 border border-amber-300'}">
+                                <strong>💡 التعليل النظامي:</strong> ${item.rationale}
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+
+            // تحديث النتيجة
+            let score = 0;
+            Object.keys(quizAnswers).forEach(k => {
+                if (quizAnswers[k] === quizData[k].correct) score++;
+            });
+            document.getElementById('quiz-score').textContent = `${score} / ${quizData.length}`;
+        }
+
+        function answerQuiz(qIdx, oIdx) {
+            if (quizAnswers[qIdx] !== undefined) return;
+            quizAnswers[qIdx] = oIdx;
+            renderQuiz();
+        }
+
+        function resetQuiz() {
+            quizAnswers = {};
+            renderQuiz();
+        }
+
+        // التنقل بين التبويبات
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(`section-${tabName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-amber-500', 'text-royal-950', 'shadow-md');
+                btn.classList.add('bg-white/10', 'text-white');
+            });
+
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            activeBtn.classList.remove('bg-white/10', 'text-white');
+            activeBtn.classList.add('bg-amber-500', 'text-royal-950', 'shadow-md');
+        }
+
+        // التشغيل الأولي عند تحميل الصفحة
+        window.onload = function() {
+            updateProgress();
+            renderLectures();
+            renderTraps();
+            renderNumbers();
+            renderQuiz();
+        };
+    </script>
+</body>
+</html>
