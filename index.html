@@ -72,17 +72,29 @@
       height: 100%;
       z-index: 25;
       pointer-events: none;
-      touch-action: none;
+      touch-action: pan-y pinch-zoom;
     }
     #drawing-canvas.drawing-active {
       pointer-events: auto;
       cursor: crosshair;
+      touch-action: none;
     }
 
     /* تحسين التحديد عند التظليل */
     .selectable-text {
       user-select: text;
       -webkit-user-select: text;
+      cursor: text;
+    }
+    body.highlighter-mode .selectable-text,
+    body.highlighter-mode .selectable-text * {
+      user-select: text !important;
+      -webkit-user-select: text !important;
+      touch-action: auto !important;
+    }
+    body.reading-mode #lesson-content,
+    body.reading-mode #lesson-content * {
+      touch-action: pan-y pinch-zoom;
     }
   </style>
 </head>
@@ -231,11 +243,22 @@
           type="color"
           id="pen-color-input"
           value="#1f4a3c"
-          onchange="penColor = this.value"
+          onchange="penColor = this.value; if (activeTool !== 'pen') setStudyTool('pen');"
           title="لون القلم العادي"
           aria-label="لون القلم العادي"
           class="w-8 h-8 rounded-lg border border-warm-border bg-white cursor-pointer p-0.5"
         />
+        <select
+          id="pen-size-select"
+          onchange="penWidth = Number(this.value) || 3; if (activeTool !== 'pen') setStudyTool('pen');"
+          title="سماكة القلم"
+          aria-label="سماكة القلم"
+          class="h-8 rounded-lg border border-warm-border bg-white text-[11px] font-bold text-warm-ink px-1.5 cursor-pointer"
+        >
+          <option value="2">رفيع</option>
+          <option value="3.5" selected>متوسط</option>
+          <option value="6">سميك</option>
+        </select>
 
         <!-- الممحاة بأيقونة ممحاة فقط -->
         <button
@@ -1067,8 +1090,11 @@
     let activeTool = 'read'; // 'read' | 'highlighter' | 'pen' | 'eraser'
     let highlighterColor = 'hl-yellow';
     let penColor = '#1f4a3c';
+    let penWidth = 3.5;
     let isDrawing = false;
+    let lastPoint = null;
     let pendingRange = null;
+    let selectionTimer = null;
 
     function loadState() {
       try {
@@ -1209,6 +1235,9 @@
         document.getElementById('hl-color-menu')?.classList.add('hidden');
       }
 
+      document.body.classList.toggle('highlighter-mode', tool === 'highlighter');
+      document.body.classList.toggle('reading-mode', tool === 'read');
+
       const readBtn = document.getElementById('tool-read-btn');
       const hlBtn = document.getElementById('tool-highlighter-btn');
       const penBtn = document.getElementById('tool-pen-btn');
@@ -1232,6 +1261,7 @@
         hlBtn?.classList.remove('bg-warm-soft', 'text-warm-ink', 'border-warm-border');
         hlBtn?.classList.add('bg-warm-accent', 'text-white', 'border-warm-accent');
         canvas?.classList.remove('drawing-active');
+        showToast('ظلّل النص بالماوس أو اللمس لتطبيق اللون');
       } else if (tool === 'pen') {
         if (!appState.currentView.startsWith('lesson-')) {
           switchView(`lesson-${appState.currentLessonId}`);
@@ -1239,6 +1269,7 @@
         penBtn?.classList.remove('bg-warm-soft', 'text-warm-ink', 'border-warm-border');
         penBtn?.classList.add('bg-warm-accent', 'text-white', 'border-warm-accent');
         canvas?.classList.add('drawing-active');
+        setTimeout(resizeAndRestoreCanvas, 40);
       } else if (tool === 'eraser') {
         if (!appState.currentView.startsWith('lesson-')) {
           switchView(`lesson-${appState.currentLessonId}`);
@@ -1246,6 +1277,7 @@
         eraserBtn?.classList.remove('bg-warm-soft', 'text-warm-ink', 'border-warm-border');
         eraserBtn?.classList.add('bg-warm-accent', 'text-white', 'border-warm-accent');
         canvas?.classList.add('drawing-active');
+        setTimeout(resizeAndRestoreCanvas, 40);
       }
     }
 
@@ -1286,31 +1318,63 @@
       renderLesson(appState.currentLessonId);
     }
 
+    function getTextOffsetWithinElement(rootEl, targetNode, targetOffset) {
+      const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, null);
+      let offset = 0;
+      let node;
+      while ((node = walker.nextNode())) {
+        if (node === targetNode) {
+          return offset + Math.min(targetOffset, node.textContent.length);
+        }
+        offset += node.textContent.length;
+      }
+      return offset;
+    }
+
     function handleTextSelectionEnd() {
       if (activeTool !== 'highlighter') return;
       const sel = window.getSelection();
       if (!sel || sel.isCollapsed || sel.rangeCount === 0) return;
 
       const range = sel.getRangeAt(0);
-      const container = range.commonAncestorContainer.nodeType === 1
-        ? range.commonAncestorContainer
-        : range.commonAncestorContainer.parentElement;
-      const pEl = container ? container.closest('p[data-p-key]') : null;
+      const startContainerEl = range.startContainer.nodeType === 1
+        ? range.startContainer
+        : range.startContainer.parentElement;
+      const endContainerEl = range.endContainer.nodeType === 1
+        ? range.endContainer
+        : range.endContainer.parentElement;
+
+      const pStart = startContainerEl ? startContainerEl.closest('p[data-p-key]') : null;
+      const pEnd = endContainerEl ? endContainerEl.closest('p[data-p-key]') : null;
+      const pEl = pStart || pEnd;
       if (!pEl) return;
 
       const selectedStr = sel.toString();
       if (!selectedStr.trim()) return;
 
-      const pre = document.createRange();
-      pre.selectNodeContents(pEl);
-      pre.setEnd(range.startContainer, range.startOffset);
-      const start = pre.toString().length;
-      const end = start + selectedStr.length;
+      const rawStart = pStart
+        ? getTextOffsetWithinElement(pEl, range.startContainer, range.startOffset)
+        : 0;
+      const rawEnd = pEnd
+        ? getTextOffsetWithinElement(pEl, range.endContainer, range.endOffset)
+        : pEl.textContent.length;
+
+      const start = Math.min(rawStart, rawEnd);
+      const end = Math.max(rawStart, rawEnd);
+      if (end <= start) return;
 
       pendingRange = { pKey: pEl.dataset.pKey, start, end };
       applyHighlightSpan(pendingRange, highlighterColor);
       pendingRange = null;
       sel.removeAllRanges();
+    }
+
+    function scheduleSelectionCheck() {
+      if (activeTool !== 'highlighter') return;
+      clearTimeout(selectionTimer);
+      selectionTimer = setTimeout(() => {
+        handleTextSelectionEnd();
+      }, 60);
     }
 
     function clearAllMarksInCurrentView() {
@@ -1347,57 +1411,90 @@
 
       const getPoint = (e) => {
         const rect = canvas.getBoundingClientRect();
-        const touch = e.touches && e.touches[0] ? e.touches[0] : null;
+        const scaleX = rect.width > 0 ? canvas.width / rect.width : 1;
+        const scaleY = rect.height > 0 ? canvas.height / rect.height : 1;
+        const touch = e.touches && e.touches[0] ? e.touches[0] : (e.changedTouches && e.changedTouches[0] ? e.changedTouches[0] : null);
         const clientX = touch ? touch.clientX : e.clientX;
         const clientY = touch ? touch.clientY : e.clientY;
-        return { x: clientX - rect.left, y: clientY - rect.top };
+        return {
+          x: (clientX - rect.left) * scaleX,
+          y: (clientY - rect.top) * scaleY
+        };
       };
 
       const startDraw = (e) => {
         if ((activeTool !== 'pen' && activeTool !== 'eraser') || !appState.currentView.startsWith('lesson-')) return;
-        e.preventDefault();
+        if (e.cancelable) e.preventDefault();
         isDrawing = true;
         const ctx = canvas.getContext('2d');
         const pt = getPoint(e);
+        lastPoint = pt;
+        ctx.save();
+        if (activeTool === 'eraser') {
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.fillStyle = 'rgba(0,0,0,1)';
+        } else {
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.fillStyle = penColor;
+        }
+        const dotRadius = activeTool === 'eraser' ? 14 : Math.max(1.5, penWidth / 2);
         ctx.beginPath();
-        ctx.moveTo(pt.x, pt.y);
+        ctx.arc(pt.x, pt.y, dotRadius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
       };
 
       const moveDraw = (e) => {
         if (!isDrawing || (activeTool !== 'pen' && activeTool !== 'eraser')) return;
-        e.preventDefault();
+        if (e.cancelable) e.preventDefault();
         const ctx = canvas.getContext('2d');
         const pt = getPoint(e);
+        ctx.save();
         if (activeTool === 'eraser') {
           ctx.globalCompositeOperation = 'destination-out';
+          ctx.strokeStyle = 'rgba(0,0,0,1)';
           ctx.lineWidth = 28;
         } else {
           ctx.globalCompositeOperation = 'source-over';
           ctx.strokeStyle = penColor;
-          ctx.lineWidth = 3;
+          ctx.lineWidth = penWidth;
         }
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
+        ctx.beginPath();
+        if (lastPoint) {
+          ctx.moveTo(lastPoint.x, lastPoint.y);
+        } else {
+          ctx.moveTo(pt.x, pt.y);
+        }
         ctx.lineTo(pt.x, pt.y);
         ctx.stroke();
+        ctx.restore();
+        lastPoint = pt;
       };
 
       const stopDraw = () => {
         if (!isDrawing) return;
         isDrawing = false;
-        const ctx = canvas.getContext('2d');
-        ctx.closePath();
-        ctx.globalCompositeOperation = 'source-over';
+        lastPoint = null;
         saveCanvasDrawing();
       };
 
-      canvas.addEventListener('mousedown', startDraw);
-      canvas.addEventListener('mousemove', moveDraw);
-      window.addEventListener('mouseup', stopDraw);
+      if (window.PointerEvent) {
+        canvas.addEventListener('pointerdown', startDraw, { passive: false });
+        canvas.addEventListener('pointermove', moveDraw, { passive: false });
+        window.addEventListener('pointerup', stopDraw);
+        window.addEventListener('pointercancel', stopDraw);
+      } else {
+        canvas.addEventListener('mousedown', startDraw);
+        canvas.addEventListener('mousemove', moveDraw);
+        window.addEventListener('mouseup', stopDraw);
 
-      canvas.addEventListener('touchstart', startDraw, { passive: false });
-      canvas.addEventListener('touchmove', moveDraw, { passive: false });
-      window.addEventListener('touchend', stopDraw);
+        canvas.addEventListener('touchstart', startDraw, { passive: false });
+        canvas.addEventListener('touchmove', moveDraw, { passive: false });
+        window.addEventListener('touchend', stopDraw);
+        window.addEventListener('touchcancel', stopDraw);
+      }
 
       window.addEventListener('resize', () => {
         if (appState.currentView.startsWith('lesson-')) resizeAndRestoreCanvas();
@@ -1749,10 +1846,9 @@
        ========================================================================= */
     document.addEventListener('DOMContentLoaded', () => {
       initDrawingCanvas();
-      document.addEventListener('mouseup', handleTextSelectionEnd);
-      document.addEventListener('touchend', () => {
-        setTimeout(handleTextSelectionEnd, 40);
-      });
+      document.addEventListener('mouseup', scheduleSelectionCheck);
+      document.addEventListener('touchend', scheduleSelectionCheck, { passive: true });
+      document.addEventListener('selectionchange', scheduleSelectionCheck);
 
       updateBadges();
       const initialView = appState.currentView || 'home';
