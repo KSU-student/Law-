@@ -1,1139 +1,1763 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>رفيق ليلة الاختبار | القانون التجاري السعودي (د. الشريف)</title>
-    <!-- تحميل خط تجوال وكايرو العربي الأنيق -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-    <!-- تحميل Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Tajawal', 'Cairo', 'sans-serif'],
-                        heading: ['Cairo', 'sans-serif'],
-                    },
-                    colors: {
-                        royal: {
-                            800: '#581c2c',
-                            900: '#3f111d',
-                            950: '#290911',
-                        },
-                        gold: {
-                            400: '#fbbf24',
-                            500: '#f59e0b',
-                            600: '#d97706',
-                        },
-                        navy: {
-                            800: '#1e293b',
-                            900: '#0f172a',
-                        }
-                    }
-                }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>العقود المدنية — منصة مذاكرة النهائي</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Tajawal', 'Cairo', 'sans-serif'],
+            display: ['Cairo', 'Tajawal', 'sans-serif']
+          },
+          colors: {
+            warm: {
+              bg: '#f7f4ed',
+              card: '#fffdf9',
+              soft: '#efeae0',
+              border: '#dfd7c6',
+              ink: '#1f2421',
+              muted: '#5c645e',
+              accent: '#1f4a3c',
+              accentHover: '#16372c',
+              gold: '#8a5a14',
+              goldBg: '#fdf6e4',
+              goldBorder: '#ebd299'
             }
+          }
         }
-    </script>
-    <style>
-        /* تنسيقات مخصصة للحركات والبطاقات التفاعلية */
-        body {
-            background-color: #f8fafc;
-            scroll-behavior: smooth;
-        }
-        
-        /* تأثير قلب البطاقة (Flip Card) */
-        .flip-card {
-            perspective: 1000px;
-            min-height: 240px;
-        }
-        .flip-card-inner {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            min-height: 240px;
-            transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);
-            transform-style: preserve-3d;
-        }
-        .flip-card.flipped .flip-card-inner {
-            transform: rotateY(180deg);
-        }
-        .flip-card-front, .flip-card-back {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            -webkit-backface-visibility: hidden;
-            backface-visibility: hidden;
-            border-radius: 1rem;
-        }
-        .flip-card-back {
-            transform: rotateY(180deg);
-        }
+      }
+    };
+  </script>
+  <style>
+    /* قاعدة عامة مريحة للعين ومناسبة للآيباد والكمبيوتر */
+    body {
+      background-color: #f7f4ed;
+      color: #1f2421;
+      font-family: 'Tajawal', 'Cairo', sans-serif;
+      overflow-x: hidden;
+    }
 
-        /* تأثير إخفاء الأرقام للاختبار الذاتي */
-        .blur-number {
-            filter: blur(8px);
-            user-select: none;
-            cursor: pointer;
-            transition: filter 0.3s ease;
-        }
-        .blur-number:hover, .blur-number.revealed {
-            filter: blur(0);
-        }
+    /* ألوان التظليل للنصوص */
+    mark.hl-yellow {
+      background-color: rgba(250, 204, 21, 0.55);
+      color: inherit;
+      padding: 1px 3px;
+      border-radius: 4px;
+    }
+    mark.hl-green {
+      background-color: rgba(74, 222, 128, 0.45);
+      color: inherit;
+      padding: 1px 3px;
+      border-radius: 4px;
+    }
+    mark.hl-pink {
+      background-color: rgba(244, 114, 182, 0.45);
+      color: inherit;
+      padding: 1px 3px;
+      border-radius: 4px;
+    }
 
-        /* شريط تمرير أنيق */
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #f1f5f9;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
-        }
-    </style>
+    /* طبقة الرسم الحر والممحاة فوق محتوى الدرس */
+    #drawing-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 25;
+      pointer-events: none;
+      touch-action: none;
+    }
+    #drawing-canvas.drawing-active {
+      pointer-events: auto;
+      cursor: crosshair;
+    }
+
+    /* تحسين التحديد عند التظليل */
+    .selectable-text {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+  </style>
 </head>
-<body class="text-slate-800 antialiased selection:bg-amber-200 selection:text-royal-900">
+<body class="min-h-screen flex flex-col bg-warm-bg text-warm-ink">
 
-    <!-- الهيدر العلوي الملكي + شريط التقدم الثابت -->
-    <header class="sticky top-0 z-50 bg-gradient-to-l from-royal-950 via-royal-900 to-navy-900 text-white shadow-xl border-b border-amber-500/30">
-        <div class="max-w-6xl mx-auto px-4 py-3 sm:py-4">
-            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-                <div>
-                    <div class="flex items-center gap-2">
-                        <span class="bg-amber-500/20 text-amber-300 border border-amber-400/40 text-xs font-bold px-2.5 py-0.5 rounded-full">
-                            ⚖️ القانون التجاري السعودي • د. الشريف
-                        </span>
-                        <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-xs font-bold px-2.5 py-0.5 rounded-full">
-                            محاضرات 10 – 26 (عدا 20 و 21)
-                        </span>
-                    </div>
-                    <h1 class="font-heading text-xl sm:text-2xl font-extrabold mt-1 tracking-tight text-white">
-                        خريطة الكنز التفاعلية لليلة الاختبار 🎯
-                    </h1>
-                </div>
+  <!-- الشريط العلوي الثابت -->
+  <header class="sticky top-0 z-40 bg-warm-card/95 backdrop-blur border-b border-warm-border shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- العنوان والتنقل الأساسي -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <button
+          type="button"
+          onclick="switchView('home')"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer bg-warm-accent text-white hover:bg-warm-accentHover"
+        >
+          الرئيسية
+        </button>
+        <button
+          type="button"
+          onclick="switchView('lesson-sale')"
+          id="nav-lesson-sale"
+          class="nav-pill px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-warm-soft text-warm-ink hover:bg-[#e5dfd2]"
+        >
+          ١. البيع
+        </button>
+        <button
+          type="button"
+          onclick="switchView('lesson-lease')"
+          id="nav-lesson-lease"
+          class="nav-pill px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-warm-soft text-warm-ink hover:bg-[#e5dfd2]"
+        >
+          ٢. الإيجار
+        </button>
+        <button
+          type="button"
+          onclick="switchView('lesson-agency')"
+          id="nav-lesson-agency"
+          class="nav-pill px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-warm-soft text-warm-ink hover:bg-[#e5dfd2]"
+        >
+          ٣. الوكالة
+        </button>
+        <button
+          type="button"
+          onclick="switchView('exam')"
+          id="nav-exam"
+          class="nav-pill px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-amber-100 text-amber-950 hover:bg-amber-200 border border-amber-300"
+        >
+          الاختبار الشامل
+        </button>
+        <button
+          type="button"
+          onclick="switchView('mistakes')"
+          id="nav-mistakes"
+          class="nav-pill px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-rose-100 text-rose-900 hover:bg-rose-200 border border-rose-200 flex items-center gap-1.5"
+        >
+          <span>مراجعة أخطائي</span>
+          <span id="mistakes-badge" class="px-2 py-0.5 rounded-full text-xs font-extrabold bg-rose-700 text-white">0</span>
+        </button>
+      </div>
 
-                <!-- مؤشر التقدم في الحفظ -->
-                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-xl p-2.5 sm:px-4 min-w-[240px]">
-                    <div class="flex items-center justify-between text-xs font-bold mb-1.5">
-                        <span class="text-amber-300">نسبة إنجاز الحفظ:</span>
-                        <span id="progress-text" class="text-white font-heading text-sm">0% (0 / 0)</span>
-                    </div>
-                    <div class="w-full bg-slate-800/80 rounded-full h-2.5 overflow-hidden p-0.5">
-                        <div id="progress-bar" class="bg-gradient-to-l from-amber-400 to-emerald-400 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
-                    </div>
-                </div>
-            </div>
+      <!-- أدوات القراءة والتظليل والقلم والممحاة ومسح الكل -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <!-- زر القراءة المستقل بأيقونة يد فقط -->
+        <button
+          type="button"
+          id="tool-read-btn"
+          onclick="setStudyTool('read')"
+          title="القراءة"
+          aria-label="القراءة"
+          class="w-10 h-10 rounded-xl border transition cursor-pointer flex items-center justify-center bg-warm-accent text-white border-warm-accent"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v5" />
+            <path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v6" />
+            <path d="M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8" />
+            <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+          </svg>
+        </button>
 
-            <!-- شريط التنقل بين الأقسام (Tabs) -->
-            <nav class="flex items-center gap-2 overflow-x-auto pt-3 pb-1 mt-2 border-t border-white/10 no-scrollbar">
-                <button onclick="switchTab('lectures')" id="tab-lectures" class="tab-btn active flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all bg-amber-500 text-royal-950 shadow-md">
-                    <span>📚 خريطة المحاضرات</span>
-                </button>
-                <button onclick="switchTab('traps')" id="tab-traps" class="tab-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all bg-white/10 text-white hover:bg-white/20">
-                    <span>🔥 التركات والفخاخ (بطاقات قلب)</span>
-                </button>
-                <button onclick="switchTab('numbers')" id="tab-numbers" class="tab-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all bg-white/10 text-white hover:bg-white/20">
-                    <span>🔢 بنك الأرقام والمدد</span>
-                </button>
-                <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all bg-white/10 text-white hover:bg-white/20">
-                    <span>⚡ اختبار قضايا د. الشريف (15 سؤال)</span>
-                </button>
-            </nav>
+        <!-- قلم التظليل بأيقونة قلم تظليل واختيار اللون -->
+        <div class="relative flex items-center">
+          <button
+            type="button"
+            id="tool-highlighter-btn"
+            onclick="handleHighlighterClick()"
+            title="قلم التظليل"
+            aria-label="قلم التظليل"
+            class="h-10 px-2.5 rounded-xl border transition cursor-pointer flex items-center gap-1.5 bg-warm-soft text-warm-ink border-warm-border hover:bg-[#e5dfd2]"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m9 11-6 6v3h3l6-6" />
+              <path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4" />
+            </svg>
+            <span id="hl-color-dot" class="w-3.5 h-3.5 rounded-full bg-amber-300 border border-black/20"></span>
+          </button>
+
+          <!-- قائمة ألوان قلم التظليل -->
+          <div id="hl-color-menu" class="hidden absolute top-12 right-0 z-50 bg-warm-card border border-warm-border rounded-2xl shadow-xl p-2 flex items-center gap-1.5">
+            <button
+              type="button"
+              onclick="chooseHighlighterColor('hl-yellow', '#fde047')"
+              title="تظليل أصفر"
+              aria-label="تظليل أصفر"
+              class="w-7 h-7 rounded-full bg-amber-300 border-2 border-amber-500 cursor-pointer"
+            ></button>
+            <button
+              type="button"
+              onclick="chooseHighlighterColor('hl-green', '#86efac')"
+              title="تظليل أخضر"
+              aria-label="تظليل أخضر"
+              class="w-7 h-7 rounded-full bg-emerald-300 border-2 border-emerald-600 cursor-pointer"
+            ></button>
+            <button
+              type="button"
+              onclick="chooseHighlighterColor('hl-pink', '#f9a8d4')"
+              title="تظليل وردي"
+              aria-label="تظليل وردي"
+              class="w-7 h-7 rounded-full bg-pink-300 border-2 border-pink-600 cursor-pointer"
+            ></button>
+            <button
+              type="button"
+              onclick="chooseHighlighterColor('remove', '#e5e7eb')"
+              title="إزالة التظليل"
+              class="px-2 py-1 rounded-lg bg-warm-soft hover:bg-[#e5dfd2] text-[11px] font-extrabold text-warm-ink cursor-pointer"
+            >
+              إزالة
+            </button>
+          </div>
         </div>
-    </header>
 
-    <!-- المحتوى الرئيسي -->
-    <main class="max-w-6xl mx-auto px-4 py-6">
+        <!-- القلم العادي بأيقونة قلم عادي فقط -->
+        <button
+          type="button"
+          id="tool-pen-btn"
+          onclick="setStudyTool('pen')"
+          title="قلم عادي"
+          aria-label="قلم عادي"
+          class="w-10 h-10 rounded-xl border transition cursor-pointer flex items-center justify-center bg-warm-soft text-warm-ink border-warm-border hover:bg-[#e5dfd2]"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
+            <path d="m15 5 4 4" />
+          </svg>
+        </button>
+        <input
+          type="color"
+          id="pen-color-input"
+          value="#1f4a3c"
+          onchange="penColor = this.value"
+          title="لون القلم العادي"
+          aria-label="لون القلم العادي"
+          class="w-8 h-8 rounded-lg border border-warm-border bg-white cursor-pointer p-0.5"
+        />
 
-        <!-- دليل الألوان السريع -->
-        <div class="bg-white rounded-2xl p-3.5 mb-6 shadow-sm border border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
-            <span class="text-xs font-extrabold text-slate-500 uppercase tracking-wider">دليل الألوان الذكي:</span>
-            <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
-                <span class="px-3 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200">🔥 تركات وفخاخ متوقعة</span>
-                <span class="px-3 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-300">⭐ مهم ومتوقع بقوة</span>
-                <span class="px-3 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">🛡️ استثناءات وتعاميم</span>
-                <span class="px-3 py-1 rounded-lg bg-sky-50 text-sky-700 border border-sky-200">🔢 أرقام ومدد نظامية</span>
+        <!-- الممحاة بأيقونة ممحاة فقط -->
+        <button
+          type="button"
+          id="tool-eraser-btn"
+          onclick="setStudyTool('eraser')"
+          title="ممحاة"
+          aria-label="ممحاة"
+          class="w-10 h-10 rounded-xl border transition cursor-pointer flex items-center justify-center bg-warm-soft text-warm-ink border-warm-border hover:bg-[#e5dfd2]"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21" />
+            <path d="M22 21H7" />
+            <path d="m5 11 9 9" />
+          </svg>
+        </button>
+
+        <!-- زر مسح الكل -->
+        <button
+          type="button"
+          onclick="clearAllMarksInCurrentView()"
+          class="px-3 py-2 rounded-xl text-xs font-extrabold border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-800 transition cursor-pointer"
+        >
+          مسح الكل
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- إشعار عائم غير مزعج -->
+  <div id="toast-box" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-warm-ink text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-2xl shadow-lg"></div>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6">
+
+    <!-- الصفحة الرئيسية -->
+    <section id="view-home" class="space-y-6">
+      <div class="bg-warm-card rounded-3xl border border-warm-border p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-3 max-w-3xl">
+            <span class="inline-block px-3.5 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-950">
+              مقرر العقود المدنية — نظام المعاملات المدنية السعودي
+            </span>
+            <h1 class="text-2xl sm:text-4xl font-extrabold text-warm-ink leading-snug">
+              منصة مذاكرة العقود المدنية الشاملة للنهائي
+            </h1>
+            <p class="text-sm sm:text-base text-warm-muted leading-relaxed">
+              شرح مفصل وكامل لكل ما يحتاجه الاختبار النهائي في <strong>عقد البيع</strong> و<strong>عقد الإيجار</strong> و<strong>عقد الوكالة</strong>، مع تضمين تعديلات وتنبيهات <strong>د. ماجد الجطيلي</strong>، وصناديق <strong>«شرح إضافي»</strong> لتفكيك النقاط الدقيقة والتناقضات، وأسئلة ميد ١ وميد ٢ والتدريبات والاختبار الشامل.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 shrink-0">
+            <div class="bg-warm-soft rounded-2xl border border-warm-border p-4 text-center">
+              <div class="text-xl sm:text-2xl font-extrabold text-warm-accent">٣</div>
+              <div class="text-xs font-bold text-warm-muted mt-1">أبواب كاملة</div>
             </div>
+            <div class="bg-warm-soft rounded-2xl border border-warm-border p-4 text-center">
+              <div id="home-total-q" class="text-xl sm:text-2xl font-extrabold text-warm-gold">٣٦</div>
+              <div class="text-xs font-bold text-warm-muted mt-1">سؤال تدريبي</div>
+            </div>
+            <div class="bg-warm-soft rounded-2xl border border-warm-border p-4 text-center">
+              <div id="home-mistakes-count" class="text-xl sm:text-2xl font-extrabold text-rose-700">٠</div>
+              <div class="text-xs font-bold text-warm-muted mt-1">أخطاء محفوظة</div>
+            </div>
+          </div>
         </div>
 
-        <!-- ==================== القسم الأول: خريطة المحاضرات ==================== -->
-        <section id="section-lectures" class="tab-section space-y-5">
-            
-            <!-- شريط البحث والفلترة -->
-            <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
-                <div class="relative flex-1">
-                    <span class="absolute inset-y-0 right-3.5 flex items-center text-slate-400">🔍</span>
-                    <input type="text" id="search-input" onkeyup="filterLectures()" placeholder="ابحثي عن أي مصطلح (شيك، عقار، مقاول، 100 ألف، سمسار، محل تجاري...)" 
-                           class="w-full pr-10 pl-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-royal-800 focus:bg-white transition">
-                </div>
-                <div class="flex flex-wrap items-center gap-2">
-                    <button onclick="setFilter('all')" id="filter-all" class="filter-chip active px-3.5 py-2 rounded-xl text-xs font-bold bg-navy-900 text-white transition">الكل</button>
-                    <button onclick="setFilter('expected')" id="filter-expected" class="filter-chip px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-100 text-amber-900 hover:bg-amber-200 transition">⭐ المتوقع جداً</button>
-                    <button onclick="setFilter('trap')" id="filter-trap" class="filter-chip px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-100 text-rose-800 hover:bg-rose-200 transition">🔥 التركات فقط</button>
-                    <button onclick="setFilter('unmemorized')" id="filter-unmemorized" class="filter-chip px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">⏳ غير المحفوظ</button>
-                </div>
-            </div>
+        <!-- خطوات المذاكرة السريعة -->
+        <div class="mt-6 pt-6 border-t border-warm-border grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm">
+          <div class="bg-warm-soft/80 rounded-2xl p-3.5 border border-warm-border">
+            <span class="font-extrabold text-warm-accent">١. اقرأ الشرح التفصيلي:</span>
+            <span class="text-warm-ink"> مرّ على كل قسم وتنبيهات الدكتور وملاحظاتك المحفوظة.</span>
+          </div>
+          <div class="bg-warm-soft/80 rounded-2xl p-3.5 border border-warm-border">
+            <span class="font-extrabold text-warm-gold">٢. افتح «شرح إضافي»:</span>
+            <span class="text-warm-ink"> ركّز على الفروقات الدقيقة وتصحيح الأخطاء والتركّات.</span>
+          </div>
+          <div class="bg-warm-soft/80 rounded-2xl p-3.5 border border-warm-border">
+            <span class="font-extrabold text-warm-accent">٣. حل الأسئلة وراجع أخطاءك:</span>
+            <span class="text-warm-ink"> أي إجابة خاطئة تُرحّل تلقائياً إلى «مراجعة أخطائي».</span>
+          </div>
+          <div class="bg-warm-soft/80 rounded-2xl p-3.5 border border-warm-border">
+            <span class="font-extrabold text-rose-800">٤. جرّب الاختبار الشامل:</span>
+            <span class="text-warm-ink"> اختبار عشوائي من جميع الأبواب لتثبيت الحفظ قبل الدخول.</span>
+          </div>
+        </div>
+      </div>
 
-            <!-- أزرار فتح/طي الكل -->
-            <div class="flex justify-end gap-2">
-                <button onclick="toggleAllAccordions(true)" class="text-xs font-bold text-royal-800 hover:underline px-2 py-1">فتح جميع المحاضرات ▾</button>
-                <span class="text-slate-300">|</span>
-                <button onclick="toggleAllAccordions(false)" class="text-xs font-bold text-slate-500 hover:underline px-2 py-1">طي الجميع ▴</button>
-            </div>
+      <!-- بطاقات الأبواب الثلاثة -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="bg-warm-card rounded-3xl border border-warm-border p-6 shadow-sm flex flex-col justify-between space-y-5">
+          <div class="space-y-2.5">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-900">الباب الأول</span>
+            <h2 class="text-xl font-extrabold text-warm-ink">عقد البيع</h2>
+            <p class="text-sm text-warm-muted leading-relaxed">
+              التعريف والمقايضة، خصائص البيع وأركانه (الرضا والغبن، المبيع والعلم به، الثمن، السبب)، انتقال الملكية (المنقول والعقار)، التسليم وتبعة الهلاك، ضمان التعرض والاستحقاق، ضمان العيوب الخفية، التزامات المشتري، والبيوع الخاصة (التجربة، ملك الغير، مرض الموت، البيوع الممنوعة، السلم).
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="switchView('lesson-sale')"
+            class="w-full py-3 rounded-2xl bg-warm-accent hover:bg-warm-accentHover text-white font-extrabold text-sm transition cursor-pointer"
+          >
+            ابدأ مذاكرة عقد البيع
+          </button>
+        </div>
 
-            <!-- حاوية بطاقات المحاضرات -->
-            <div id="lectures-container" class="space-y-4">
-                <!-- يتم توليد البطاقات عبر JavaScript -->
-            </div>
-        </section>
+        <div class="bg-warm-card rounded-3xl border border-warm-border p-6 shadow-sm flex flex-col justify-between space-y-5">
+          <div class="space-y-2.5">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900">الباب الثاني</span>
+            <h2 class="text-xl font-extrabold text-warm-ink">عقد الإيجار</h2>
+            <p class="text-sm text-warm-muted leading-relaxed">
+              التعريف والخصائص والأركان (المأجور، الأجرة، المدة، شكلية الوحدات السكنية والتجارية وعقد الإيجار الموحد)، التزامات المؤجر (التسليم، الصيانة، التعرض، العيوب الخفية)، التزامات المستأجر والرد، التنازل والإيجار من الباطن، التجديد الضمني، الانقضاء، والأنواع الخاصة والمشاركة.
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="switchView('lesson-lease')"
+            class="w-full py-3 rounded-2xl bg-warm-accent hover:bg-warm-accentHover text-white font-extrabold text-sm transition cursor-pointer"
+          >
+            ابدأ مذاكرة عقد الإيجار
+          </button>
+        </div>
 
-        <!-- ==================== القسم الثاني: التركات والفخاخ (بطاقات قلب) ==================== -->
-        <section id="section-traps" class="tab-section hidden space-y-5">
-            <div class="bg-gradient-to-l from-rose-900 to-royal-900 text-white rounded-2xl p-5 shadow-md">
-                <h2 class="font-heading text-xl font-extrabold flex items-center gap-2">
-                    <span>🔥 مصيدة الفخاخ والتركات (أسلوب د. الشريف)</span>
-                </h2>
-                <p class="text-rose-100 text-sm mt-1">
-                    اضغطي على أي بطاقة لقراءة السؤال التطبيقي ثم اقلبيها للتأكد من إجابتك ومعرفة التريك النظامي!
-                </p>
-            </div>
+        <div class="bg-warm-card rounded-3xl border border-warm-border p-6 shadow-sm flex flex-col justify-between space-y-5">
+          <div class="space-y-2.5">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-sky-100 text-sky-900">الباب الثالث</span>
+            <h2 class="text-xl font-extrabold text-warm-ink">عقد الوكالة</h2>
+            <p class="text-sm text-warm-muted leading-relaxed">
+              التعريف والخصائص والأركان (الرضا والفضالة، المحل والوكالة العامة والخاصة والتوابع، السبب)، التزامات الوكيل والموكل، آثار الوكالة تجاه الغير وفق أحكام النيابة، أسباب انتهاء الوكالة العامة والخاصة والعزل والعدول، وتمييز الوكالة عن البيع والإيجار.
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="switchView('lesson-agency')"
+            class="w-full py-3 rounded-2xl bg-warm-accent hover:bg-warm-accentHover text-white font-extrabold text-sm transition cursor-pointer"
+          >
+            ابدأ مذاكرة عقد الوكالة
+          </button>
+        </div>
+      </div>
 
-            <div id="traps-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                <!-- يتم توليد بطاقات القلب عبر JavaScript -->
-            </div>
-        </section>
+      <!-- ملخص سريع لأبرز التعديلات والمحذوفات والمدد -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="bg-warm-card rounded-3xl border border-warm-border p-6 shadow-sm space-y-3">
+          <h3 class="text-lg font-extrabold text-warm-ink">تنبيهات وتعديلات د. ماجد الجطيلي والمحذوف</h3>
+          <ul class="space-y-2 text-sm text-warm-ink leading-relaxed list-disc pr-5">
+            <li><strong>غير المطلوب في الاختبار:</strong> فقرات «كما تجدر الإشارة» ومقارنات الفقه الإسلامي ونصوص مجلة الأحكام الشرعية، وآراء الفقهاء العامة، والتفرقة بين السبب المباشر وغير المباشر، والخصيصة الأولى للتسجيل العيني للعقار، والشرطان الثاني والثالث لنقل الملكية في البيع.</li>
+            <li><strong>السبب والغرض في المحل:</strong> المحل يجاوب عن «بماذا التزم؟» والسبب يجاوب عن «لماذا التزم؟».</li>
+            <li><strong>بيع العقار:</strong> رضائي في انعقاده ويرتب آثاره حتى دون تسجيل، لكن نقل الملكية العقارية لا يتم إلا بالتسجيل (م ٦٥٧).</li>
+            <li><strong>إيجار الوحدات السكنية والتجارية:</strong> عقد شكلي بعد اعتماد العقد الموحد وتسجيله في الشبكة الإلكترونية، ولا أثر قضائياً لغير المسجل بعد ٤ جمادى الأولى ١٤٤٠هـ.</li>
+          </ul>
+        </div>
 
-        <!-- ==================== القسم الثالث: بنك الأرقام والمدد والتواريخ ==================== -->
-        <section id="section-numbers" class="tab-section hidden space-y-5">
-            <div class="bg-gradient-to-l from-sky-900 to-navy-900 text-white rounded-2xl p-5 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                    <h2 class="font-heading text-xl font-extrabold flex items-center gap-2">
-                        <span>🔢 بنك الأرقام والمدد والأنظمة</span>
-                    </h2>
-                    <p class="text-sky-100 text-sm mt-1">
-                        فعّلي وضع الاختبار الذاتي لإخفاء الأرقام، ثم مرري الماوس أو اضغطي على الرقم لإظهاره!
-                    </p>
-                </div>
-                <button onclick="toggleBlurNumbers()" id="blur-toggle-btn" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-navy-900 font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2 shrink-0">
-                    <span>👁️ إخفاء الأرقام للاختبار الذاتي</span>
-                </button>
-            </div>
+        <div class="bg-warm-card rounded-3xl border border-warm-border p-6 shadow-sm space-y-3">
+          <h3 class="text-lg font-extrabold text-warm-ink">أبرز المدد والمدد النظامية</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm border-collapse">
+              <thead>
+                <tr class="bg-warm-soft text-warm-ink">
+                  <th class="border border-warm-border p-2.5 text-right">الموضوع</th>
+                  <th class="border border-warm-border p-2.5 text-right">المدة / القاعدة</th>
+                  <th class="border border-warm-border p-2.5 text-right">السند</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="border border-warm-border p-2.5">دعوى الغبن المصحوب باستغلال</td>
+                  <td class="border border-warm-border p-2.5 font-bold">١٨٠ يوماً من تاريخ التعاقد</td>
+                  <td class="border border-warm-border p-2.5">م ٦٨</td>
+                </tr>
+                <tr>
+                  <td class="border border-warm-border p-2.5">دعوى العجز والزيادة في مقدار المبيع</td>
+                  <td class="border border-warm-border p-2.5 font-bold">سنة من تاريخ تسليم المبيع</td>
+                  <td class="border border-warm-border p-2.5">م ٢/٣٢٣</td>
+                </tr>
+                <tr>
+                  <td class="border border-warm-border p-2.5">دعوى ضمان العيب الخفي في البيع</td>
+                  <td class="border border-warm-border p-2.5 font-bold">١٨٠ يوماً من التسليم (ما لم يُتفق على أطول أو يوجد غش)</td>
+                  <td class="border border-warm-border p-2.5">م ٣٤٤</td>
+                </tr>
+                <tr>
+                  <td class="border border-warm-border p-2.5">صلاحية العمل بالوكالة في السعودية</td>
+                  <td class="border border-warm-border p-2.5 font-bold">٥ سنوات من تاريخ صدورها (ما لم يُقيد بأقل أو يبطل)</td>
+                  <td class="border border-warm-border p-2.5">تعميم وزارة العدل</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            <div id="numbers-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                <!-- يتم توليد بطاقات الأرقام عبر JavaScript -->
-            </div>
-        </section>
+    <!-- صفحة الدرس (البيع / الإيجار / الوكالة) مع طبقة الرسم والتظليل -->
+    <section id="view-lesson" class="hidden relative">
+      <canvas id="drawing-canvas"></canvas>
+      <div id="lesson-content" class="relative z-10 space-y-6"></div>
+    </section>
 
-        <!-- ==================== القسم الرابع: اختبار سريع (Mini Quiz) ==================== -->
-        <section id="section-quiz" class="tab-section hidden space-y-6">
-            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
-                    <div>
-                        <span class="bg-amber-100 text-amber-900 text-xs font-extrabold px-3 py-1 rounded-full">محاكاة الاختبار النهائي</span>
-                        <h2 class="font-heading text-xl font-extrabold text-navy-900 mt-2">
-                            ⚡ اختبار قضايا وتطبيقات د. الشريف (15 سؤالاً)
-                        </h2>
-                    </div>
-                    <div class="flex items-center gap-3">
-                        <div class="bg-slate-100 px-4 py-2 rounded-xl text-center">
-                            <span class="text-xs text-slate-500 block font-bold">النتيجة الحالية</span>
-                            <span id="quiz-score" class="font-heading text-lg font-black text-royal-800">0 / 15</span>
-                        </div>
-                        <button onclick="resetQuiz()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition">
-                            إعادة الاختبار 🔄
-                        </button>
-                    </div>
-                </div>
+    <!-- صفحة مراجعة أخطائي -->
+    <section id="view-mistakes" class="hidden space-y-5">
+      <div class="bg-warm-card rounded-3xl border border-warm-border p-6 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-warm-ink">مراجعة أخطائي</h2>
+          <p class="text-sm text-warm-muted mt-1">
+            أي سؤال تحله خطأ في الدروس أو الاختبار الشامل يظهر هنا تلقائياً، وعندما تجيبه صحيحاً يُحذف من قائمة الأخطاء.
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="clearAllMistakes()"
+          class="px-4 py-2 rounded-xl text-xs font-extrabold border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-800 transition cursor-pointer"
+        >
+          تصفير سجل الأخطاء
+        </button>
+      </div>
+      <div id="mistakes-list" class="space-y-4"></div>
+    </section>
 
-                <div id="quiz-container" class="space-y-6 mt-6">
-                    <!-- يتم توليد الأسئلة عبر JavaScript -->
-                </div>
-            </div>
-        </section>
+    <!-- صفحة الاختبار الشامل -->
+    <section id="view-exam" class="hidden space-y-5">
+      <div class="bg-warm-card rounded-3xl border border-warm-border p-6 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-warm-ink">الاختبار الشامل لمقرر العقود المدنية</h2>
+          <p class="text-sm text-warm-muted mt-1">
+            أسئلة متنوعة (صح وخطأ واختيار من متعدد) من عقد البيع وعقد الإيجار وعقد الوكالة مع شرح فوري لكل إجابة.
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="generateComprehensiveExam(true)"
+          class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-warm-accent hover:bg-warm-accentHover text-white transition cursor-pointer"
+        >
+          توليد اختبار جديد
+        </button>
+      </div>
+      <div id="exam-score-banner" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-emerald-950 font-extrabold text-sm sm:text-base"></div>
+      <div id="exam-questions-list" class="space-y-4"></div>
+    </section>
 
-    </main>
+  </main>
 
-    <!-- فوتر لطيف -->
-    <footer class="max-w-6xl mx-auto px-4 py-8 text-center text-slate-500 text-xs border-t border-slate-200 mt-10 space-y-1.5">
-        <p class="font-bold text-slate-700 text-sm">دعواتنا لكِ بالتوفيق والسداد والدرجة الكاملة في اختبار الغد 🤲🏻💗</p>
-        <p class="font-medium text-slate-500">تم تصميم هذه المنصة التفاعلية خصيصاً لفاينل التجاري عام ١٤٤٨ هـ من قبل Nouf A.</p>
-    </footer>
+  <footer class="bg-warm-card border-t border-warm-border py-4 px-4 text-center text-xs text-warm-muted">
+    منصة مذاكرة العقود المدنية — مبنية على ملخص العقود المدنية وتعديلات د. ماجد الجطيلي وأسئلة الاختبارات
+  </footer>
 
-    <!-- ==================== البيانات والمنطق التفاعلي (JavaScript) ==================== -->
-    <script>
-        // 1. بيانات خريطة المحاضرات الشاملة
-        const lecturesData = [
-            {
-                id: "lec-10-11",
-                badge: "المحاضرات 10 – 11",
-                title: "الأعمال التجارية المنفردة (الشراء لأجل البيع أو التأجير)",
-                subtitle: "شروط الشراء التجاري، أثر تغير النية، والاستثناءات المدنية",
-                cards: [
-                    {
-                        id: "c1",
-                        type: "expected",
-                        tag: "⭐ مهم ومتوقع جداً",
-                        title: "الشروط الأربعة لاعتبار الشراء عملاً تجارياً منفرداً",
-                        content: `
-                            <ul class="list-disc pr-5 space-y-1.5 text-sm leading-relaxed">
-                                <li><strong>1. سبق الشراء:</strong> التملك بمقابل (نقود أو مقايضة). فإذا حصل عليه بـ <em>ميراث أو هبة أو وصية</em> ثم باعه بربح ← <strong>عمل مدني</strong>.</li>
-                                <li><strong>2. أن يرد على منقول:</strong> مادي (سيارات، بضائع) أو معنوي (أسهم، علامات تجارية). شراء <strong>العقار</strong> لبيعه كعمل منفرد ← <strong>مدني</strong>.</li>
-                                <li><strong>3. نية البيع أو التأجير وقت الشراء:</strong> العبرة بلحظة الشراء فقط.</li>
-                                <li><strong>4. قصد تحقيق الربح:</strong> العبرة بقصد الربح وقت الشراء، فلو باع بخسارة يظل العمل تجارياً.</li>
-                            </ul>
-                        `
-                    },
-                    {
-                        id: "c2",
-                        type: "trap",
-                        tag: "🔥 تريك يحبه الدكتور",
-                        title: "فخ تغيّر النية بعد الشراء (العدول vs الاستعمال الشخصي)",
-                        content: `
-                            <div class="space-y-2 text-sm leading-relaxed">
-                                <p class="bg-white/80 p-2.5 rounded-lg border border-rose-200">
-                                    <strong>الحالة الأولى:</strong> اشترى سيارة <u>بنية بيعها</u> بربح، ثم عدل واستعملها لنفسه ← يظل العمل <strong>تجارياً</strong> (لتوافر النية وقت الشراء).
-                                </p>
-                                <p class="bg-white/80 p-2.5 rounded-lg border border-rose-200">
-                                    <strong>الحالة الثانية:</strong> اشترى سيارة <u>لاستعماله الشخصي</u>، ثم احتاج مالاً وباعها بربح ← العمل <strong>مدني</strong> (لانتفاء نية البيع وقت الشراء).
-                                </p>
-                            </div>
-                        `
-                    },
-                    {
-                        id: "c3",
-                        type: "exception",
-                        tag: "🛡️ استثناءات مدنية هامة",
-                        title: "الزراعة، الإنتاج الذهني، والمهن الحرة",
-                        content: `
-                            <ul class="list-disc pr-5 space-y-1.5 text-sm leading-relaxed">
-                                <li><strong>النشاط الزراعي:</strong> بيع المزارع لمحصول أرضه (مملوكة أو مستأجرة) ← <strong>مدني</strong>. (أما إذا اشترى محاصيل غيره ليبيعها مع محصوله ← <strong>تجاري</strong>).</li>
-                                <li><strong>الإنتاج الذهني والفني:</strong> المؤلف والرسام والملحن عندما يبيع إنتاجه لأول مرة ← <strong>مدني</strong>. أما <strong>الناشر</strong> الذي يشتري حق التأليف ليطبعه ويبيعه ← <strong>تجاري</strong>.</li>
-                                <li><strong>المهن الحرة:</strong> الطبيب، المحامي، المهندس، المحاسب ← <strong>أعمال مدنية</strong> (تعتمد على الجهد الذهني والخبرة لا المضاربة).</li>
-                            </ul>
-                        `
-                    }
-                ]
-            },
-            {
-                id: "lec-12-13",
-                badge: "المحاضرات 12 – 13",
-                title: "الأوراق التجارية والعمليات المصرفية",
-                subtitle: "الكمبيالة، السند لأمر، الشيك المؤجل، واختصاص اللجان المصرفية",
-                cards: [
-                    {
-                        id: "c4",
-                        type: "expected",
-                        tag: "⭐ مقارنة ذهبية متوقعة",
-                        title: "الفرق الجوهري بين الأوراق التجارية الثلاث",
-                        content: `
-                            <div class="overflow-x-auto text-xs sm:text-sm">
-                                <table class="w-full text-right border-collapse bg-white rounded-lg overflow-hidden">
-                                    <thead class="bg-amber-100 text-amber-950 font-bold">
-                                        <tr>
-                                            <th class="p-2 border">الورقة</th>
-                                            <th class="p-2 border">الأطراف</th>
-                                            <th class="p-2 border">الطبيعة</th>
-                                            <th class="p-2 border">الوظيفة والاستحقاق</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td class="p-2 border font-bold">الكمبيالة</td>
-                                            <td class="p-2 border">3 أطراف</td>
-                                            <td class="p-2 border">أمر بالدفع</td>
-                                            <td class="p-2 border">وفاء وائتمان (مؤجل أو لدى الاطلاع)</td>
-                                        </tr>
-                                        <tr class="bg-slate-50">
-                                            <td class="p-2 border font-bold">السند لأمر</td>
-                                            <td class="p-2 border">طرفان فقط</td>
-                                            <td class="p-2 border">تعهد بالدفع</td>
-                                            <td class="p-2 border">وفاء وائتمان</td>
-                                        </tr>
-                                        <tr>
-                                            <td class="p-2 border font-bold text-rose-700">الشيك</td>
-                                            <td class="p-2 border">3 (المسحوب عليه <strong>بنك</strong>)</td>
-                                            <td class="p-2 border">أمر بالدفع</td>
-                                            <td class="p-2 border"><strong>أداة وفاء فقط</strong> (مستحق لدى الاطلاع دائماً)</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        `
-                    },
-                    {
-                        id: "c5",
-                        type: "trap",
-                        tag: "🔥 تريك الشيك المؤجل (من الشرائح)",
-                        title: "عبارة «لا يُصرف إلا في تاريخه» على الشيك",
-                        content: `
-                            <p class="text-sm leading-relaxed">
-                                الشيك أداة وفاء تقوم مقام النقود ومستحق بمجرد الاطلاع. إذا كتب الساحب تاريخاً مستقبلياً أو عبارة <strong>«لا يصرف إلا في تاريخه»</strong> ← <strong>تُعتبر العبارة كأن لم تكن ولا أثر لها</strong>، ويحق للمستفيد صرفه فوراً، وإذا لم يوجد رصيد يُعاقب الساحب جنائياً بإصدار شيك بدون رصيد!
-                            </p>
-                        `
-                    },
-                    {
-                        id: "c6",
-                        type: "exception",
-                        tag: "🛡️ اختصاص قضائي دقيق",
-                        title: "العمليات المصرفية والصرافة والجهات المختصة",
-                        content: `
-                            <ul class="list-disc pr-5 space-y-1.5 text-sm leading-relaxed">
-                                <li><strong>الصرافة:</strong> تجارية مطلقة دائماً.</li>
-                                <li><strong>عمليات البنوك:</strong> تجارية دائماً للبنك، وتكون تجارية للعميل فقط إذا كان تاجراً ولشؤون تجارته (وإلا فمدنية).</li>
-                                <li><strong>الاختصاص:</strong> منازعات الأوراق التجارية تختص بها <strong>المحكمة التجارية</strong>، أما المنازعات البنكية والتمويلية فتختص بها <strong>لجنة المنازعات المصرفية</strong> ولجنة الفصل في المنازعات التمويلية.</li>
-                            </ul>
-                        `
-                    }
-                ]
-            },
-            {
-                id: "lec-14-16",
-                badge: "المحاضرات 14 – 16",
-                title: "الأعمال التجارية بطريق المقاولة (المشروع)",
-                subtitle: "التوريد، الصناعة، النقل، الوكالة بالعمولة، مكاتب الخدمات، وإنشاء المباني",
-                cards: [
-                    {
-                        id: "c7",
-                        type: "trap",
-                        tag: "🔥 تريك نظامي خطير (تعديل 1435هـ)",
-                        title: "مقاولة إنشاء المباني: هل يُشترط توريد المؤن والأدوات؟",
-                        content: `
-                            <p class="text-sm leading-relaxed">
-                                <strong>انتبهي لهذا الفخ!</strong> ألغى نظام المرافعات الشرعية (1435هـ) عبارة <em>«متى كان المقاول متعهداً بتوريد المؤن والأدوات اللازمة لها»</em> من نظام المحكمة التجارية.<br>
-                                <strong>النتيجة:</strong> مقاولة إنشاء المباني وترميمها تُعد <strong>عملاً تجارياً مطلقاً</strong> سواء قدم المقاول <strong>العمال فقط</strong>، أو <strong>المواد فقط</strong>، أو <strong>كليهما معاً</strong>!
-                            </p>
-                        `
-                    },
-                    {
-                        id: "c8",
-                        type: "trap",
-                        tag: "🔥 فخ مكاتب الخدمات والتعقيب (تعميم)",
-                        title: "مكاتب الخدمات العامة والاستقدام وخدمات الحجاج",
-                        content: `
-                            <p class="text-sm leading-relaxed">
-                                وفقاً للتعاميم القضائية المرفقة في شرائح الدكتور: <strong>مكاتب الخدمات العامة (التعقيب)، ومكاتب الاستقدام، وخدمات الحجاج</strong> لا تدخل ضمن المكاتب التجارية المنصوص عليها في المادة الثانية، وتُعد <strong>أعمالاً مدنية</strong> لصاحب المكتب (تختص بها المحكمة العامة)، <strong>إلا</strong> إذا تعاقد معها تاجر لخدمة تجارته فتكون <strong>تجارية بالتبعية للتاجر فقط</strong>!
-                            </p>
-                        `
-                    },
-                    {
-                        id: "c9",
-                        type: "expected",
-                        tag: "⭐ فروقات مهمة",
-                        title: "الوكيل بالعمولة vs الوكيل العادي vs السمسار",
-                        content: `
-                            <ul class="list-disc pr-5 space-y-1.5 text-sm leading-relaxed">
-                                <li><strong>الوكيل بالعمولة:</strong> يتعاقد <strong>باسمه الشخصي</strong> لحساب الموكل مقابل عمولة ← <strong>عمل تجاري (تاجر)</strong>.</li>
-                                <li><strong>الوكيل العادي:</strong> يتعاقد <strong>باسم الموكل</strong> ولحسابه ← عمل مدني.</li>
-                                <li><strong>السمسار (الدلال):</strong> يقرّب بين طرفين لإبرام عقد دون أن يكون طرفاً فيه ← <strong>عمل تجاري</strong> متى احترفه (ولو كانت الصفقة الأصلية مدنية كبيع عقار).</li>
-                            </ul>
-                        `
-                    }
-                ]
-            },
-            {
-                id: "lec-17-18",
-                badge: "المحاضرات 17 – 18",
-                title: "الأعمال البحرية، التجارية بالتبعية، والمختلطة",
-                subtitle: "المسؤولية التقصيرية للتاجر، حوادث السير، وتحديد المحكمة المختصة",
-                cards: [
-                    {
-                        id: "c10",
-                        type: "expected",
-                        tag: "⭐ قاعدة جوهرية",
-                        title: "الأعمال التجارية بالتبعية وشروطها",
-                        content: `
-                            <p class="text-sm leading-relaxed mb-2">
-                                هي أعمال <strong>مدنية بطبيعتها</strong> تكتسب الصفة التجارية لصدورها من تاجر لحاجات تجارته. شروطها: <strong>(1) صفة التاجر + (2) الارتباط بالتجارة</strong>.
-                            </p>
-                            <div class="bg-amber-50 p-2.5 rounded-lg border border-amber-200 text-xs sm:text-sm">
-                                <strong>تشمل الالتزامات غير التعاقدية:</strong> مثل التعويض عن تقليد علامة تجارية أو منافسة غير مشروعة. <br>
-                                <span class="text-rose-700 font-bold">⚠️ استثناء:</span> <strong>حوادث السير</strong> تختص بها <strong>المحكمة العامة</strong> دائماً ولو وقعت من شاحنة شركة تجارية أثناء العمل!
-                            </div>
-                        `
-                    },
-                    {
-                        id: "c11",
-                        type: "expected",
-                        tag: "⭐ مهم جداً",
-                        title: "الأعمال المختلطة (الاختصاص والإثبات)",
-                        content: `
-                            <ul class="list-disc pr-5 space-y-1.5 text-sm leading-relaxed">
-                                <li><strong>تعريفها:</strong> عمل تجاري لطرف ومدني للطرف الآخر (مثل شراء مستهلك ثلاجة من معرض).</li>
-                                <li><strong>الاختصاص القضائي:</strong> العبرة بصفة <strong>المدعى عليه</strong> (إذا رُفعت ضد التاجر ← المحكمة التجارية وفق ضوابط القيمة؛ وإذا رُفعت ضد المدني ← المحكمة العامة).</li>
-                                <li><strong>الإثبات:</strong> تُطبق قواعد الإثبات <strong>التجارية</strong> ضد التاجر، و<strong>المدنية</strong> ضد الطرف المدني.</li>
-                            </ul>
-                        `
-                    }
-                ]
-            },
-            {
-                id: "lec-19",
-                badge: "المحاضرة 19",
-                title: "نظام المحاكم التجارية والاختصاص القضائي",
-                subtitle: "نصاب الـ 500 ألف ريال، والدعاوى المستبعدة التي تذهب للمحكمة العامة",
-                cards: [
-                    {
-                        id: "c12",
-                        type: "number",
-                        tag: "🔢 نصاب قضائي مهم",
-                        title: "متى تختص المحكمة التجارية بدعاوى العقود التجارية؟",
-                        content: `
-                            <p class="text-sm leading-relaxed">
-                                تختص المحكمة التجارية بالمنازعات بين التجار، وكذلك بالدعاوى المقامة على التاجر في منازعات العقود التجارية <strong>متى كانت قيمة المطالبة الأصلية تزيد على (500,000) خمسمائة ألف ريال</strong>. كما تختص بمنازعات الشركاء في شركة المضاربة ونظام الشركات والإفلاس والملكية الفكرية.
-                            </p>
-                        `
-                    },
-                    {
-                        id: "c13",
-                        type: "trap",
-                        tag: "🔥 كنز الأسئلة والتعاميم",
-                        title: "قضايا تخرج من المحكمة التجارية للمحكمة العامة (حتى بين تاجرين!)",
-                        content: `
-                            <ul class="list-disc pr-5 space-y-1.5 text-sm leading-relaxed">
-                                <li><strong>الدعاوى العقارية الأصلية:</strong> الملكية، الإخلاء، دفع الأجرة، المساهمة في عقار معين، الحيازة ← <strong>المحكمة العامة</strong> (م/31 مرافعات).</li>
-                                <li><strong>حوادث السير:</strong> ← <strong>المحكمة العامة</strong> دائماً.</li>
-                                <li><strong>الدعاوى العمالية:</strong> ← <strong>المحكمة العمالية</strong>.</li>
-                            </ul>
-                        `
-                    }
-                ]
-            },
-            {
-                id: "lec-22-23",
-                badge: "المحاضرات 22 – 23 (عدا 20 و 21)",
-                title: "التاجر، الأهلية التجارية، والالتزامات (الدفاتر والسجل)",
-                subtitle: "شروط التاجر، التاجر الفعلي، شرط الـ 100 ألف ريال، وحجية الدفاتر",
-                cards: [
-                    {
-                        id: "c14",
-                        type: "trap",
-                        tag: "🔥 فخ الموظف الحكومي ومدير الشركة",
-                        title: "من يكتسب صفة التاجر ومن لا يكتسبها؟",
-                        content: `
-                            <ul class="list-disc pr-5 space-y-1.5 text-sm leading-relaxed">
-                                <li><strong>الشريك المتضامن</strong> في شركة التضامن ← يكتسب صفة التاجر.</li>
-                                <li><strong>مدير الشركة، عضو مجلس الإدارة، والمساهم</strong> ← <strong>لا</strong> يكتسبون صفة التاجر (يعملون باسم الشركة).</li>
-                                <li><strong>الممنوع نظاماً (الموظف العام، القاضي، المحامي):</strong> إذا خالف النظام واحترف التجارة ← <strong>يكتسب صفة التاجر</strong> وتطبق عليه التزامات التاجر وإفلاسه حمايةً للغير، مع معاقبته تأديبياً!</li>
-                                <li><strong>المرأة المتزوجة:</strong> أهليتها التجارية كاملة ومستقلة ولا تحتاج لإذن زوجها.</li>
-                            </ul>
-                        `
-                    },
-                    {
-                        id: "c15",
-                        type: "number",
-                        tag: "🔢 شرط الـ 100,000 ريال",
-                        title: "الالتزام بمسك الدفاتر التجارية وأنواعها",
-                        content: `
-                            <ul class="list-disc pr-5 space-y-1.5 text-sm leading-relaxed">
-                                <li><strong>نصاب الإلزام:</strong> كل تاجر <strong>يزيد رأس ماله على 100,000 ريال</strong>. (إذا كان 100 ألف بالضبط أو أقل ← <strong>معفى</strong>).</li>
-                                <li><strong>تريك مهم:</strong> عدم مسك الدفاتر أو عدم القيد في السجل التجاري <strong>لا ينفي صفة التاجر</strong>.</li>
-                                <li><strong>الدفاتر الإلزامية (3):</strong> دفتر اليومية الأصلي (تقيد فيه المسحوبات الشخصية <em>شهراً بشهر</em>)، دفتر الجرد، دفتر الأستاذ العام.</li>
-                                <li><strong>مدة الحفظ:</strong> <strong>10 سنوات</strong> من تاريخ <em>إقفال</em> الدفتر (وليس فتحه). والغرامة من 5,000 إلى 50,000 ريال.</li>
-                            </ul>
-                        `
-                    },
-                    {
-                        id: "c16",
-                        type: "expected",
-                        tag: "⭐ مهم جداً في الإثبات",
-                        title: "حجية الدفاتر التجارية والفرق بين التقديم والاطلاع",
-                        content: `
-                            <ul class="list-disc pr-5 space-y-1.5 text-sm leading-relaxed">
-                                <li><strong>لمصلحة التاجر:</strong> تُقبل بـ 3 شروط (النزاع بين تاجرين + عمل تجاري لكليهما + دفاتر منتظمة)، والأخذ بها <strong>جوازي للقاضي</strong>.</li>
-                                <li><strong>ضد التاجر:</strong> حجة كاملة حتى لو كان الخصم <strong>مدنياً</strong> أو الدفاتر غير منتظمة (إقرار)، و<strong>لا يجوز تجزئة الإقرار</strong>.</li>
-                                <li><strong>التقديم (جزئي):</strong> استخراج ما يخص النزاع فقط ← جائز في <strong>جميع المنازعات</strong>.</li>
-                                <li><strong>الاطلاع (كلي):</strong> تسليم الدفاتر للخصم ← لا يجوز إلا في <strong>4 حالات حصرية</strong>: (التركات، قسمة الأموال المشتركة، الشركات، الإفلاس).</li>
-                            </ul>
-                        `
-                    }
-                ]
-            },
-            {
-                id: "lec-24-26",
-                badge: "المحاضرات 24 – 26",
-                title: "المحل التجاري (المتجر) وعناصره وحمايته",
-                subtitle: "طبيعته المنقولة، استبعاد العقار، الحق في الإيجار، والملكية الصناعية",
-                cards: [
-                    {
-                        id: "c17",
-                        type: "trap",
-                        tag: "🔥 سؤال متوقع 100%",
-                        title: "هل يدخل العقار المملوك للتاجر ضمن عناصر المحل التجاري؟",
-                        content: `
-                            <p class="text-sm leading-relaxed">
-                                <strong>لا! العقار يخرج تماماً من عناصر المحل التجاري</strong> حتى لو كان مملوكاً للتاجر؛ لأن المحل التجاري <strong>مال منقول معنوي</strong>.<br>
-                                <span class="text-emerald-700 font-bold">✅ انتبهي للفرق:</span> <strong>الحق في الإيجار</strong> (إذا كان المحل مستأجراً) <strong>يدخل</strong> كعنصر معنوي في المحل التجاري!
-                            </p>
-                        `
-                    },
-                    {
-                        id: "c18",
-                        type: "expected",
-                        tag: "⭐ عناصر المتجر والتصرف فيه",
-                        title: "العناصر المادية والمعنوية وأحكام البيع والرهن",
-                        content: `
-                            <ul class="list-disc pr-5 space-y-1.5 text-sm leading-relaxed">
-                                <li><strong>العناصر المادية:</strong> البضائع (متغيرة) + المهمات/الأثاث والآلات.</li>
-                                <li><strong>العناصر المعنوية:</strong> <strong>الاتصال بالعملاء</strong> (أهم عنصر على الإطلاق وبدونه لا ينعقد بيع المحل التجاري)، السمعة التجارية، الاسم التجاري، الحق في الإيجار، وحقوق الملكية الصناعية.</li>
-                                <li><strong>التزام عدم المنافسة:</strong> يلتزم بائع المحل التجاري بعدم فتح محل منافس للمشتري (مقيد بالزمان والمكان والنشاط) ولو لم يُنص عليه في العقد.</li>
-                                <li><strong>رهن المحل التجاري:</strong> رهن <strong>بدون حيازة</strong>، وإذا احترق المحل ينتقل حق الدائن المرتهن إلى <strong>مبلغ التأمين</strong> (حلول عيني).</li>
-                            </ul>
-                        `
-                    }
-                ]
-            }
-        ];
+  <script>
+    /* =========================================================================
+       بيانات المقرر الشاملة: عقد البيع، عقد الإيجار، عقد الوكالة
+       ========================================================================= */
+    const LESSONS = [
+      {
+        id: 'sale',
+        number: 'الأول',
+        title: 'عقد البيع',
+        subtitle: 'التعريف والخصائص والأركان، آثار البيع، وأحكام خاصة ببعض أنواع البيوع (م ٣٠٧–٣٦٠)',
+        badgeColor: 'bg-emerald-100 text-emerald-900',
+        sections: [
+          {
+            id: 'sale-def-prop',
+            heading: 'تعريف عقد البيع وخصائصه والمقايضة والثمن',
+            paragraphs: [
+              'نصت المادة (٣٠٧) على أن البيع عقد يُمكّن بمقتضاه البائع المبيع للمشتري مقابل ثمن نقدي. ويمتاز التعريف بشموله جميع الحقوق المالية (الملكية، الحقوق العينية الأخرى، والحقوق الشخصية) واشتراط أن يكون الثمن نقدياً؛ وهو ما يميز البيع عن المقايضة التي تكون مبادلة مال بمال ليس أحدهما نقوداً.',
+              'من أبرز خصائص عقد البيع: أنه ناقل للملكية أو منشئ لالتزام بنقلها (وسبق الفقه الإسلامي في كون البيع ناقلاً للملكية بمجرد العقد عقاراً كان أو منقولاً)، ومعاوضة بثمن نقدي، وملزم لجانبين، ومحدد القيمة في الأصل (وقد يكون احتمالياً)، وفوري في الأصل (وقد يكون مستمراً كالتوريد)، ولازم لا يستقل أحد الطرفين بفسخه دون رضا الآخر أو سبب نظامي.',
+              'في الثمن النقدي: يشترط أن يكون حقيقياً؛ فالثمن الصوري (المذكور دون قصد دفعه أو مع تنازل البائع عن الثمن في العقد) يجعل العقد هبة لا بيعاً إذا توافرت شروطها، والثمن التافه (الذي لا يتناسب البتة مع قيمة المبيع) في حكم المعدوم فلا ينعقد به بيع ويكون هبة إن توافرت شروط الهبة وركن الرسمية، أما الثمن البخس (الأقل من القيمة دون حد التفاهة) فلا ينفي وصف البيع لوجود الثمن.',
+              'بيع العقار: المستقر فقهاً وقضاءً (وكما أكد الدكتور ماجد الجطيلي) أن بيع العقار لا يزال من العقود الرضائية لا الشكلية؛ فالعقد ينعقد بتطابق الإرادتين ويرتب آثاره، لكن الملكية لا تنتقل إلا بالتسجيل (م ٦٥٧).'
+            ],
+            extraTitle: 'شرح إضافي — تفكيك فخاخ الثمن وبيع العقار والرضائية',
+            extraPoints: [
+              'الفرق بين الثمن الصوري والتافه والبخس: الصوري والتافه لا ينعقد بهما بيع (وإذا توافرت الشروط قد يكيفان هبة)، أما البخس فالعقد معه بيع صحيح لأن الثمن موجود وإن قلّ.',
+              'لماذا يُعد بيع العقار رضائياً رغم اشتراط التسجيل؟ لأن الرضا ينشئ العقد ويلزم البائع بإتمام إجراءات التسجيل (م ٣١٩)، بينما التسجيل هو أداة نقل الحق العيني وحجيته المطلقة أمام الغير.',
+              'الخصائص الفرعية لا تمنع الفسخ عند الإخلال بالتزام أو تحقق شرط نظامي، لأن اللزوم يعني عدم الاستقلال بالفسخ بلا مسوغ.'
+            ]
+          },
+          {
+            id: 'sale-pillars',
+            heading: 'أركان البيع: الرضا والغبن، المحل (المبيع والثمن والعلم به)، والسبب',
+            paragraphs: [
+              'أركان البيع ثلاثة: التراضي، والمحل، والسبب. ويتحقق الرضا (م ٣٢) بتوافق إرادتي متعاقدين ذوي أهلية مع خلو الرضا من عيوب الإرادة (الغلط، التغرير، الإكراه، الاستغلال م ٥٧–٦٩).',
+              'الغبن في البيع: الأصل أن الغبن وحده لا يكفي لطلب إبطال العقد؛ بل يلزم أن يصاحبه استغلال ضعف ظاهر أو حاجة ملحة (م ٦٨)، وترفع الدعوى خلال ١٨٠ يوماً من تاريخ التعاقد. والاستثناء (م ٦٩) أن يؤثر الغبن وحده في الحالات التي نص عليها النظام كالتصرف في مال عديم الأهلية أو ناقصها، ولا يجوز الطعن لمجرد الغبن في عقد أُبرم بطريق المزايدة (م ٣/٦٩).',
+              'المبيع: يشترط فيه أن يكون ممكناً (موجوداً أو قابلاً للوجود ومقدوراً على تسليمه)، ومعيناً أو قابلاً للتعيين، ومشروعاً قابلاً للتعامل فيه، ومعلوماً للمشتري (م ٣٠٨) برؤيته أو ببيان صفاته المميزة في العقد أو بإقرار المشتري في العقد بعلمه به (ولا يبطل لعدم العلم بعد الإقرار إلا بتغرير البائع). وفي البيع بالعينة (م ٣٠٩) يجب مطابقة المبيع للعينة، وعند فقدها أو تلفها والاختلاف في المطابقة فالقول للمتعاقد الآخر ما لم يثبت من تلفت في يده خلاف ذلك.',
+              'تقدير الثمن: يصح الاقتصار على بيان أسس صالحة لتحديده (م ٣١٣)، ولا يبطل البيع بعدم تحديد مقدار الثمن صراحة متى تبين من الظروف توجه الإرادة إلى سعر السوق (م ٣١٤ و ٣١٥) أو السعر الذي جرى عليه التعامل بينهما.',
+              'السبب: يُعد باطلاً كل عقد يكون السبب الباعث عليه غير مشروع إذا صُرّح به أو دلت عليه ظروف التعاقد (م ٧٥)، ويفترض في كل عقد لم يُذكر سببه أن له سبباً مشروعاً ما لم يقم الدليل على خلاف ذلك (م ٧٦).'
+            ],
+            extraTitle: 'شرح إضافي — العلم بالمبيع، تحديد الثمن، والفرق بين المحل والسبب',
+            extraPoints: [
+              'المحل يجيب عن سؤال: «بماذا التزم الأطراف؟» والسبب يجيب عن سؤال: «لماذا التزم؟». وذكر الدكتور أن التفرقة بين السبب المباشر (القصدي) وغير المباشر (الباعث) لا تهمه.',
+              '«العقد» في المادة (٢/٣٠٨) المتعلقة بإقرار المشتري بعلمه بالمبيع لا تعني المحرر المكتوب حصراً، لأن البيع رضائي، بل الكائن النظامي الناشئ عن تطابق الإرادتين.',
+              'إذا اتفقا على سعر السوق ولم يكن في مكان البيع سوق، اعتُبر المكان الذي يقضي العرف بسريان أسعاره (م ٣١٤).'
+            ]
+          },
+          {
+            id: 'sale-ownership-delivery',
+            heading: 'نقل الملكية، التسليم والعجز والزيادة، وتبعة الهلاك قبل التسليم',
+            paragraphs: [
+              'يلتزم البائع بنقل الملكية (أهم التزاماته وفق تنبيه الدكتور). تنتقل ملكية المنقول المعين بالذات والبيع الجزاف بمجرد العقد (م ٣١٨ و ١/٦٥٦) متى كان مملوكاً للبائع (م ٦٥٥)، ولا علاقة لانتقال الملكية بالتسليم. أما المنقول المعين بالنوع فلا تنتقل ملكيته إلا بالإفراز (م ٢/٦٥٦ و ١٦٥)، والعقار لا تنتقل ملكيته إلا بالتسجيل (م ٦٥٧) مع التزام البائع بالقيام بما يلزم لتمامه والامتناع عما يجعله مستحيلاً أو عسيراً (م ٣١٩).',
+              'التسليم: يلتزم البائع بتسليم المبيع بالحال التي كان عليها وقت البيع، مجرداً من كل حق للغير لا يعلمه المشتري، ومع ملحقاته وما اتصل به اتصال قرار أو جرى العرف بأنه من توابعه (م ٣٢١ و ٣٢٢). ويتم التسليم الحقيقي بوضع المبيع تحت تصرف المشتري مع إعلامه بذلك (م ٣٢٤)، ويشترط الإعلام من البائع لا مجرد علم المشتري. ويكون التسليم حكمياً بتراضي المتعاقدين على تغيير صفة الحيازة في الحالات النظامية (م ٣٢٥ و ٣٢٦).',
+              'العجز والزيادة في مقدار المبيع (م ٣٢٣): إذا لم يوجد اتفاق؛ فإذا كان المبيع لا تضره التجزئة والثمن بسعر المجموع فالنقص لا يقابله شيء من الثمن والزيادة للمشتري بلا مقابل، وفيما عدا ذلك فالنقص من حساب البائع والزيادة له (يستردها عيناً إن لم تضره التجزئة أو يستحق ثمنها إن ضرته التجزئة مع حق المشتري في الفسخ إن ألزمته بأكثر بمقدار جسيم). وللمشتري الفسخ إن أخل النقص بغرضه بحيث لو علم به لما أتم العقد، ولا تُسمع الدعوى بعد سنة من تاريخ التسليم.',
+              'تبعة الهلاك قبل التسليم: إذا هلك بسبب أجنبي لا يد لأحد فيه انفسخ البيع واسترد المشتري الثمن، وفي الهلاك الجزئي ينفسخ فيه ويسترد ما يقابله وله فسخ الباقي واسترداد كامل الثمن (م ٣٢٩). وإذا هلك بفعل البائع أو الغير فللمشتري الفسخ أو الإمضاء مع التعويض على المتسبب أو الفسخ في الجزء الهالك (م ٣٢٨). وإذا هلك بفعل المشتري يُعد متسلماً ويلزمه الثمن (م ٣٢٧). وإذا حبس البائع المبيع لاستيفاء الثمن المستحق فهلك في يده فالتبعة على المشتري ما لم يكن بفعل البائع (م ١/٣٤٦).'
+            ],
+            extraTitle: 'شرح إضافي — تصحيح المادة (٣٢٥) وتفاصيل العجز والزيادة وتبعة الهلاك',
+            extraPoints: [
+              'صحح الدكتور ماجد الجطيلي نص المادة (٣٢٥) لتكون: «إذا كان المبيع تحت يد المشتري قبل البيع بأي صفة أو سبب عُدّت هذه الحيازة تسليماً؛ ما لم يتفق على خلاف ذلك».',
+              'نفقات تسليم المبيع على البائع (م ١/٣٢١)، بينما نفقات الوفاء بالثمن وتسلم المبيع وعقد البيع وتسجيله على المشتري (م ٣٥٢)، ما لم يُتفق على خلاف ذلك.',
+              'أهم شرط في التسليم الحكمي (م ٣٢٦) هو تراضي المتعاقدين على تغيير صفة الحيازة، وذكر الدكتور أن اهتمامه يتركز على شرط ملكية البائع للمبيع لنقل الملكية.'
+            ]
+          },
+          {
+            id: 'sale-warranty-buyer',
+            heading: 'ضمان التعرض والاستحقاق، ضمان العيوب الخفية، والتزامات المشتري',
+            paragraphs: [
+              'يضمن البائع عدم تعرضه الشخصي للمشتري مادياً أو قانونياً (م ١/٣٣٠)، كما يضمن تعرض الغير القانوني فقط (المستند إلى حق يدعيه ثابت وقت البيع أو آل من البائع) إذا كان حالاً، ولا يضمن التعرض المادي من الغير (م ٢/٣٣٠ و ٣٣١). وإذا رفعت دعوى استحقاق على المشتري فعليه المبادرة بإعلام البائع ليتدخل؛ فإن استحق المبيع كلياً فللمشتري عناصر التعويض الخمسة في المادة (٣٣٥)، وإن استحق جزئياً فإن أحدث عيباً في الباقي فله الفسخ وإلا فله التعويض عن الجزء المستحق (م ٣٣٦). ويجوز الاتفاق على تعديل الضمان أو الإسقاط ما لم يكن ناشئاً عن فعل البائع أو تعمد إخفاءه، ولا يمنع الإعفاء من استرداد الثمن إلا إن كان المشتري عالماً وقت البيع بسبب الاستحقاق (م ٣٣٧).',
+              'ضمان العيوب الخفية (م ٣٣٨–٣٤٤): يضمن البائع سلامة المبيع من عيب ينقص قيمته أو نفعه بحسب الغاية المقصودة ولو لم يكن عالماً به. ويشترط في العيب الموجب للضمان: أن يكون خفياً (لا يتبين بفحص الرجل العادي)، قديماً (موجوداً وقت التسليم)، مؤثراً، وغير معلوم للمشتري. ويُخيّر المشتري بين الفسخ أو الإمساك مع فرق الثمن (نسبة قيمة السليم إلى المعيب من الثمن) أو إحضار بديل مماثل غير معيب للبائع، مع حق التعويض إن كان له مقتضٍ. ولا يضمن البائع العيب في الحالات الأربع للمادة (٣٣٩) ومنها البيع في المزاد من الجهات القضائية أو الإدارية، ولا تُسمع دعوى الضمان بعد ١٨٠ يوماً من التسليم إلا بمدة أطول متفق عليها أو غش البائع (م ٣٤٤).',
+              'سقوط حق ضمان العيب (م ٣٤١): الرضا بالعيب صراحة أو ضمناً يسقط الفسخ وفرق الثمن معاً، بينما التصرف المخرج عن الملك، أو ترتيب حق للغير تعذر تخليصه، أو الهلاك/التعيب بفعله أو بعد تسلمه، أو الزيادة المتصلة غير المتولدة منه يسقط الفسخ ويبقى فرق الثمن.',
+              'التزامات المشتري: دفع الثمن (معجلاً وقبل التسلم ما لم يُتفق على تأجيل أو تقسيط م ٣١٧ و ٣٤٥، وفي مكان التسليم إن استحق وقته وإلا فمكان العقد م ٣٤٨)، وله حبس الثمن عند دعوى الاستحقاق أو العيب المضمون أو إخلال البائع بالتزاماته (م ٣٤٩ و ١٩١)، وتسلم المبيع في مكانه دون إبطاء (م ٣٥١)، ودفع مصروفات العقد وتسجيله (م ٣٥٢).'
+            ],
+            extraTitle: 'شرح إضافي — حساب فرق الثمن وسقوط الفسخ وحبس الثمن وحبس المبيع',
+            extraPoints: [
+              'معادلة فرق الثمن (م ٢/٣٣٨): نسبة النقص في القيمة (السليمة ناقص المعيبة مقسوماً على السليمة) مضروبة في الثمن؛ فلو كان الثمن ١٠٠ ألف والسليم ١٢٠ ألف والمعيب ٩٠ ألف، فالنقص الربع (٢٥ ألف ريال).',
+              'إذا تصرف المشتري في المبيع تصرفاً يخرجه عن ملكه ثم عاد إلى ملكه قبل طلب فرق الثمن، لم يسقط حقه في الفسخ (م ٢/٣٤١/أ).',
+              'حبس المبيع للبائع (م ٣٤٦) يثبت إذا كان الثمن مستحقاً ولم يُسلم المبيع ولو قدم المشتري رهناً أو كفالة، ويسقط إذا قبل البائع تأجيل الثمن.'
+            ]
+          },
+          {
+            id: 'sale-special-types',
+            heading: 'البيع بشرط التجربة، بيع ملك الغير، بيع مرض الموت، البيوع الممنوعة، والسلم',
+            paragraphs: [
+              'البيع بشرط التجربة (م ٣١٠–٣١٢): الأصل فيه أنه معلق على شرط فاسخ؛ ينعقد البيع وللمشتري فسخه خلال المدة المتفق عليها أو المعتادة (ولو لم يجرب بإعلام البائع خلال المدة)، ويلزم البيع مستنداً لانعقاده بإسقاط الفسخ أو تجاوز حد التجربة أو هلاك المبيع بفعل المشتري أو بعد تسلمه أو مضي المدة دون فسخ. والاستثناء (م ٣١٢) أنه إذا تبين أنه معلق على قبول المشتري فلا ينفذ إلا بقبوله.',
+              'بيع ملك الغير (م ٣٥٩–٣٦٠): إذا باع شخص بلا إذن شيئاً معيناً بالذات لا يملكه فلا ينفذ في حق المالك إلا بإجازته، وللمشتري طلب إبطال البيع ما لم تؤول الملكية للبائع أو يُجز المالك؛ ولا يجوز للبائع التمسك بالبطلان في مواجهة المشتري لأن الإبطال مقرر لمصلحة المشتري وحده. وإذا حُكم بالإبطال والمشتري يجهل عدم الملكية فله التعويض ولو كان البائع حسن النية (م ٣٦٠).',
+              'بيع المريض مرض الموت (م ٣٥٣–٣٥٥): مرض الموت هو المرض الذي يعجز فيه الإنسان عن متابعة أعماله المعتادة ويغلب فيه الهلاك ويتصل به الموت (أو الحالات الملحقة به). المحاباة لغير وارث لا تنفذ في حق الورثة فيما زاد على ثلث التركة عند الموت إلا بإجازتهم أو رد ما يكمل الثلثين؛ أما المحاباة لوارث فلا تنفذ في قدرها في حق باقي الورثة إلا بإجازتهم أياً كان مقدارها (م ٣٥٤). ولا يُحتج بعدم النفاذ على الغير حسن النية الذي كسب حقاً عينياً مقابل عوض (م ٣٥٥).',
+              'البيوع الممنوعة في الفقه الإسلامي: البيوع الربوية (ربا الفضل وربا النسيئة)، وبيع الغرر، وبيع النجش، وبيع الحاضر للبادي وتلقي الركبان والبيع على البيع، والبيع وقت النداء الثاني يوم الجمعة، وبيع الثمر قبل بدو صلاحه.',
+              'بيع السلم: بيع موصوف في الذمة مؤجل بثمن معجل؛ يُشترط في المسلم فيه أن يكون في الذمة موصوفاً مقدراً مؤجلاً لأجل معلوم، وفي رأس المال أن يكون نقداً معلوم الجنس والمقدار.'
+            ],
+            extraTitle: 'شرح إضافي — تركّات مرض الموت، التجربة، وبيع ملك الغير',
+            extraPoints: [
+              'في مرض الموت: الوارث أي محاباة تتوقف على إجازة باقي الورثة (ولو أقل من الثلث)، وغير الوارث يُختبر بمقدار الثلث.',
+              'في بيع ملك الغير: إذا صدر إقرار المالك أو تملك البائع بعد رفع دعوى الإبطال فلا يمنع ذلك الحكم بالإبطال لأن المحكمة تنظر الدعوى بحالتها وقت رفعها وفق الرأي السائد.',
+              'في التجربة المعلقة على شرط فاسخ: إذا هلك المبيع عند المشتري بفعله التزم بالثمن؛ أما المعلقة على شرط واقف فإذا هلك في يد البائع قبل القبول هلك على البائع، وفي يد المشتري فتبعته عليه.'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'lease',
+        number: 'الثاني',
+        title: 'عقد الإيجار',
+        subtitle: 'التعريف والأركان، التزامات المؤجر والمستأجر والرد، الانقضاء، والأنواع الخاصة والمشاركة (م ٤٠٧–٤٥٠، ٥٢٨، ٥٦٦–٥٧٧)',
+        badgeColor: 'bg-amber-100 text-amber-900',
+        sections: [
+          {
+            id: 'lease-def-pillars',
+            heading: 'تعريف الإيجار وخصائصه وأركانه وشكلية الوحدات السكنية والتجارية',
+            paragraphs: [
+              'الإيجار وفق المادة (٤٠٧) عقد يُمكّن بمقتضاه المؤجر المستأجر من الانتفاع مدة معينة بشيء غير قابل للاستهلاك مقابل أجرة. وهو معاوضة، وملزم للجانبين، وعقد مدة زمني، ويرد على المنفعة لا الملكية، وينشئ حقاً شخصياً للمستأجر، ويُعد من أبرز أعمال الإدارة (فتكفي فيه أهلية الإدارة للمؤجر وللمستأجر وفق الرأي الغالب).',
+              'الشيء المؤجر (م ٤٠٨): يصح أن يكون عيناً أو منفعة أو حقاً (معيناً بالذات أو بالنوع، وحصة شائعة)، ويشترط وجوده أو قابليته للوجود، وتعيينه أو قابليته للتعيين، وقابليته للتعامل فيه، وعدم قابليته للاستهلاك بالاستعمال.',
+              'الأجرة والمدة: الأجرة قد تكون نقداً أو غير نقد (كمنفعة أو عمل أو نسبة معلومة من الناتج أو الربح م ٤٠٩)، ويصح تعجيلها أو تأجيلها أو تقسيطها (م ٤١٠). وعدم الاتفاق على المدة لا يبطل الإيجار؛ بل تبدأ من التاريخ المحدد وإلا فمن تاريخ الانعقاد (م ٤١٢)، وإذا لم تُعين وكانت الأجرة عن وحدة زمنية عُد منعقداً إلى نهايتها وإلا عينتها المحكمة (م ٤١٣). ولا يجوز الإيجار المؤبد، ومن صوره غير الجائزة ربطه ببقاء العين المؤجرة.',
+              'تسجيل عقد الإيجار والعقد الموحد: أصبحت عقود إيجار الوحدات السكنية والتجارية عقوداً شكلية بعد اعتماد العقد الموحد وتسجيله في الشبكة الإلكترونية (إيجار)، وما لم يُسجل منها بعد ٤ جمادى الأولى ١٤٤٠هـ لا أثر قضائي له، والعقد المسجل سند تنفيذي.'
+            ],
+            extraTitle: 'شرح إضافي — شكلية الإيجار الموحد والمدة وحق السكنى والاستعمال',
+            extraPoints: [
+              'الأصل في الإيجار الرضائية، لكن إيجار الوحدات السكنية والتجارية صار شكلياً والتسجيل ركناً فيه لترتيب آثاره القضائية.',
+              'ربط الإيجار بحياة المؤجر أو المستأجر أو شخص ثالث مؤقت وليس مؤبداً، بينما ربطه ببقاء العين المؤجرة من صور الإيجار المؤبد غير الجائز.',
+              'حق الاستعمال وحق السكنى قاصران على صاحبهما وما يحتاجه وأسرته، فلا يجوز تأجيرهما أو النزول عنهما للغير إلا بشرط صريح.'
+            ]
+          },
+          {
+            id: 'lease-lessor-obligations',
+            heading: 'التزامات المؤجر: التسليم، الصيانة والترميمات، ضمان التعرض، والعيوب الخفية',
+            paragraphs: [
+              'يلتزم المؤجر بتسليم المأجور وملحقاته في حال يصلح معها لاستيفاء المنفعة المقصودة كاملة، وبتمكين المستأجر من الانتفاع دون مانع واستمرار ذلك طوال المدة (م ٤١٦ و ٤١٨)، وله الامتناع عن التسليم حتى يستوفي الأجرة المعجلة (م ٤١٧).',
+              'الصيانة والترميمات (م ٤١٩ و ٤٣٣ و ٤٣٤): يلتزم المؤجر بالإصلاحات الضرورية اللازمة لبقاء المأجور صالحاً للانتفاع (سواء لحفظ المأجور أو لانتفاع المستأجر)؛ وإذا تأخر بعد إعذاره فللمستأجر الحصول على إذن المحكمة للإصلاح والرجوع بالقدر المتعارف عليه، وله دون إذن في الأمور المستعجلة أو اليسيرة عرفاً مع اقتطاعها من الأجرة وتقديم حساب. أما الترميمات التأجيرية البسيطة فعلى المستأجر وفق العرف، ويجوز الاتفاق على خلاف ذلك.',
+              'ضمان التعرض (م ٤٢٣، ٤٢٤، ٤٢٧، ٤٢٨): يضمن المؤجر تعرضه الشخصي (مادياً أو قانونياً، ومنه تعرض أتباعه) طوال المدة، ويضمن تعرض الغير المبني على سبب نظامي؛ فإن عجز عن دفعه ضمن بالفسخ أو إنقاص الأجرة مع التعويض. ولا يضمن المؤجر التعرض المادي الصادر من الغير بعد التسليم، وعلى المستأجر إخطار المؤجر وله دعاوى الحيازة والتعويض على المتعرض (والفسخ أو إنقاص الأجرة إن حُرم من الانتفاع بسبب لا يد له فيه). ويجوز الاتفاق على التشديد أو التخفيف في ضمان التعرض الشخصي، ويبطل شرط الإعفاء أو الحد من الضمان إذا تعمد المؤجر إخفاء سببه غشاً (م ٤٢٧). وبيع المأجور صحيح ولا يؤثر في حقوق المستأجر (م ٤٢٨).',
+              'ضمان العيوب الخفية (م ٤٢٥ و ٤٢٦): يضمن المؤجر العيوب التي تحول دون الانتفاع أو تنقص منه، ويشترط أن يكون العيب مؤثراً وخفياً وغير معلوم للمستأجر، ولا يُشترط أن يكون قديماً (فالعيب الحادث كالقديم). وللمستأجر الفسخ أو إنقاص الأجرة مع حقه في التعويض إن كان له مقتضٍ.'
+            ],
+            extraTitle: 'شرح إضافي — الفرق الجوهري في العيب المضمون بين البيع والإيجار وأثر بيع المأجور',
+            extraPoints: [
+              'في البيع يُشترط قِدم العيب (وجوده وقت التسليم)، أما في الإيجار فلا يُشترط القِدم لأن المؤجر ملتزم ببقاء العين صالحة للانتفاع وصيانتها طوال المدة.',
+              'إذا باع المؤجر العين المؤجرة، لا يُعد ذلك تعرضاً مبطلاً لحق المستأجر ولا يبيح له المطالبة بإبطال البيع، لأن البيع يصح ولا يؤثر في حقوق المستأجر (م ٤٢٨).',
+              'عند وجود تعرض مادي من الغير يحرم المستأجر من الانتفاع، يجب على المستأجر إخطار المؤجر، وله دفع التعرض بدعاوى الحيازة والرجوع بالتعويض على الغير.'
+            ]
+          },
+          {
+            id: 'lease-lessee-termination',
+            heading: 'التزامات المستأجر والرد، التنازل والإيجار من الباطن، التجديد الضمني، والانقضاء',
+            paragraphs: [
+              'يلتزم المستأجر بدفع الأجرة في المواعيد المتفق عليها، وإلا فعند تسليم المأجور، وفي بداية كل فترة زمنية إن قسمت المدة على فترات (م ٤٢٩). ومجرد اشتراط الفسخ عند عدم السداد يخضع في الغالب لسلطة القاضي التقديرية ما لم يكن شرطاً فاسخاً صريحاً يسلبها.',
+              'يلتزم المستأجر باستعمال المأجور فيما اتُفق عليه أو بحسب ما أُعد له (م ٤٣١)، وعدم إحداث تغيير دون إذن المؤجر إلا إذا استلزمه إصلاح المأجور ولم يلحق به ضرراً (م ٤٣٢)، والمحافظة عليه بعناية الشخص المعتاد (م ٤٣٠)، وإخطار المؤجر بكل أمر يقتضي تدخله، والترميمات التأجيرية البسيطة (م ٤٣٣)، ورد المأجور عند انتهاء العقد بالحالة التي تسلمه بها إلا ما اقتضاه الاستعمال المعتاد أو سبب لا يد له فيه (م ٤٣٥). وإذا أحدث بناءً أو غراساً لمنفعته دون اتفاق على بقائه فله أحكام المادة (٤٣٦).',
+              'التنازل عن الإيجار والإيجار من الباطن (م ٤٣٧–٤٣٩ و ٢٥٥–٢٥٦): لا يجوز للمستأجر التأجير من الباطن أو التنازل عن العقد إلا بإذن المؤجر أو إجازته. التنازل حوالة حق وحوالة دين لحقوق والتزامات المستأجر في عقد واحد يتطلب موافقة المؤجر ويحل فيه المتنازل له محل المستأجر؛ أما الإيجار من الباطن فينشئ عقداً جديداً إلى جانب الأصلي وينقضي حتماً بانقضاء الإيجار الأصلي.',
+              'التجديد الضمني والانقضاء: إذا انتهى الإيجار واستمر المستأجر في الانتفاع برضى المؤجر الصريح أو الضمني عُدّ عقداً جديداً بنفس شروطه وضماناته عدا الضمانات المقدمة من الغير، وتتعين مدته وفق المادة (٤١٣) (م ٢/٤٤٠ و ٣/٤٤٠). ولا ينتهي الإيجار بموت المؤجر أو المستأجر كأصل (م ٤٤١)، وينفسخ تلقائياً بالهلاك الكلي للمأجور فيما بقي من المدة (م ٤٢٠)، ويجوز طلب الفسخ للعذر الطارئ مع التعويض (م ٤٤٢) أو لإعسار المستأجر وفق الفقه الإسلامي.'
+            ],
+            extraTitle: 'شرح إضافي — التنازل مقابل الإيجار من الباطن وآثار التجديد الضمني',
+            extraPoints: [
+              'التنازل حوالة حق وحوالة دين؛ فالأهلية المطلوبة فيه أهلية التصرف، ولا يوجد للمستأجر المتنازل حق امتياز على منقولات المتنازل له.',
+              'الإيجار من الباطن من أعمال الإدارة (فتكفي أهليته)، ويثبت للمستأجر الأصلي حق امتياز على منقولات المستأجر من الباطن، وينقضي العقد الفرعي حتماً بانقضاء الأصلي.',
+              'التجديد الضمني عقد جديد لا امتداد للعقد السابق، ولا ينقل الكفالة أو الضمانات المقدمة من الغير إلا برضاهم.'
+            ]
+          },
+          {
+            id: 'lease-special-sharing',
+            heading: 'إيجار الأراضي الزراعية، الإيجار المقترن بوعد بالبيع، وعقود المشاركة',
+            paragraphs: [
+              'إيجار الأراضي الزراعية (م ٤٤٣–٤٥٠): لا يشمل الأدوات والآلات الزراعية ما لم يُتفق على خلاف ذلك (م ٤٤٦). وإذا هلك الزرع كله قبل حصاده بقوة قاهرة فللمستأجر طلب إسقاط الأجرة، وإن هلك بعضه وترتب عليه نقص كبير فللمستأجر طلب إنقاص الأجرة، ما لم يحصل على تعويض يجبر الضرر (م ٤٥٠). وإذا انقضت المدة قبل بلوغ الزرع حصاده لسبب لا يد للمستأجر فيه فله إبقاؤه بأجرة المثل حتى الحصاد (م ٤٤٨).',
+              'الإيجار المقترن بوعد بالبيع (التمليك): التسمية الأدق هي «الإيجار المقترن بوعد بالبيع» لأن الإيجار ينتهي بانتهاء مدته لا بالتمليك. وتطبق أحكام الإيجار طوال المدة، وعند تحقق الوعد وإبداء الرغبة خلال المدة ينعقد البيع (م ٤٣).',
+              'عقود المشاركة (م ٥٢٨، ٥٦٦–٥٧٧): أخذ النظام بأن عقود المشاركة (ومنها المشاركة في الناتج والمشاركة الزراعية) باب مستقل، ويجب أن تكون مكتوبة وإلا كانت باطلة (م ٥٢٨). وفي المشاركة الزراعية يُشترط الشيوع في نصيب كل متعاقد من الناتج (م ٥٧٣)، وتُعد الأدوات الزراعية من ملحقات الأرض إذا وُجدت وقت العقد ومملوكة لرب المال، ولا ينتهي العقد بموت رب المال (م ٥٧٠).'
+            ],
+            extraTitle: 'شرح إضافي — الفروق الجوهرية بين إيجار الأرض الزراعية والمشاركة الزراعية',
+            extraPoints: [
+              'الشكل: إيجار الأرض الزراعية رضائي في الأصل، بينما المشاركة الزراعية يجب أن تكون مكتوبة وإلا كانت باطلة (م ٥٢٨).',
+              'الأدوات الزراعية: في إيجار الأرض الزراعية ليست من الملحقات إلا باتفاق، أما في المشاركة الزراعية فتُعد من الملحقات إذا وُجدت وقت العقد وكانت مملوكة لرب المال.',
+              'الموت: الإيجار لا ينتهي بموت أحد المتعاقدين كأصل، أما المشاركة الزراعية فلا تنتهي بموت رب المال وتنتهي بموت العامل إن كان مقصوداً لشخصه أو اختار ورثته عدم الإتمام (م ٥٧٠).'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'agency',
+        number: 'الثالث',
+        title: 'عقد الوكالة',
+        subtitle: 'التعريف والخصائص والأركان، الآثار والنيابة، الانتهاء، والتمييز عن البيع والإيجار (م ٤٨٠–٥٠٥، ٨٧–٩٣)',
+        badgeColor: 'bg-sky-100 text-sky-900',
+        sections: [
+          {
+            id: 'agency-def-pillars',
+            heading: 'تعريف الوكالة وخصائصها وأركانها (الرضا والفضالة، المحل والوكالة العامة والخاصة، السبب)',
+            paragraphs: [
+              'الوكالة وفق المادة (٤٨٠) عقد يقيم بمقتضاه الموكل الوكيل مقام نفسه في تصرف نظامي (عمل قانوني لحساب الموكل). ومن خصائصها: أنها رضائية في الأصل (وقد تكون معاوضة بأجر أو شكلية إذا استلزم التصرف شكلاً معيناً)، ومحلها تصرف نظامي لا عمل مادي كما في المقاولة، وتقوم على الاعتبار الشخصي، وهي عقد غير لازم في الأصل.',
+              'الرضا والفضالة: يجب أن يسبق رضا الموكل التصرف الذي يجريه الوكيل؛ أما إذا تصرف شخص لحساب غيره دون وكالة سابقة فذلك تصرف فضولي، وتُعد الإجازة اللاحقة في حكم الوكالة السابقة (م ٤٨٥).',
+              'المحل وأنواع الوكالة (م ٤٨١–٤٨٦): يصح أن تكون الوكالة مطلقة أو مقيدة أو معلقة على شرط أو مضافة إلى أجل (م ٤٨١). لا تصح الوكالة بألفاظ عامة لا تخصيص فيها لنوع التصرف النظامي (م ٤٨٢)، والوكالة العامة في الإدارة تخوّل أعمال الإدارة وحدها دون أعمال التصرف كالبيع والرهن والهبة (م ٤٨٤). والوكالة الخاصة تصح في نوع معين من التصرفات ولو لم يُعين محلها إلا في التبرعات فيجب تعيين نوع التبرع ومحدده معاً (م ٤٨٣). ولا يُتوسع في تفسير الوكالة الخاصة، لكنها تشمل توابعها الضرورية وفق طبيعة التصرف والإرادة والعرف (م ١/٤٨٦).',
+              'السبب: يجب أن يكون سبب التصرف النظامي مشروعاً غير مخالف للشرع أو النظام العام أو الآداب، وإلا كانت الوكالة باطلة.'
+            ],
+            extraTitle: 'شرح إضافي — الوكالة العامة والخاصة وتوابعها ومبادئ الاستلام',
+            extraPoints: [
+              'من المبادئ القضائية المستقرة: «من وكل بالمطالبة ليس له حق الاستلام» و«من وكل بالبيع فليس له استلام القيمة» إلا بنص أو إذن.',
+              'الوكالة الخاصة في التبرعات (كالهبة والإبراء) تستلزم تحديد نوع التبرع وتعيين محله معاً، بخلاف المعاوضات كالبيع التي تصح دون تعيين المحل.',
+              'الوكالة بإبرام عقد الإيجار لا تخوّل قبض الأجرة، والوكالة بقبض الدين لا تخوّل رفع دعوى لتحصيله أو الإبراء منه أو الصلح عليه، لكنها تخوّل إعطاء سند المخالصة.'
+            ]
+          },
+          {
+            id: 'agency-effects',
+            heading: 'التزامات الوكيل والموكل وآثار الوكالة تجاه الغير وفق أحكام النيابة',
+            paragraphs: [
+              'يلتزم الوكيل بتنفيذ الوكالة دون مجاوزة حدودها المرسومة (م ٨٨ و ٤٨٦)، ولا يعد تصرفه بما هو أنفع للموكل تجاوزاً ما لم يكن للموكل غرض في التحديد (م ٣/٤٨٦). وليس للوكيل بالبيع أن يبيع بثمن مؤجل إلا بإذن صريح أو ضمني، فإن باع مؤجلاً بإذنه فله أخذ رهن أو كفيل ولو لم يُفوض فيه (م ٤٩٦). وإذا اشترى بأكثر من الثمن المعين انصرف العقد إليه ما لم يُجزه الموكل (م ١/٤٩٢)، وإذا باع بنقص دون إذن لم ينفذ في حق الموكل ولا يُحتج بعدم النفاذ على المشتري حسن النية (م ٢/٤٩٤).',
+              'العناية الواجبة (م ٤٨٧): في الوكالة بأجر المعيار موضوعي (عناية الشخص المعتاد)، وفي الوكالة بلا أجر المعيار شخصي (عنايته في أعماله الخاصة دون تكليفه أزيد من عناية الشخص المعتاد). ويد الوكيل يد أمانة لا يضمن إلا بالتعدي أو التفريط. ولا يجوز للوكيل التعاقد مع نفسه أو لأصوله أو فروعه أو زوجه أو من يجر معه مغنماً أو يدفع مغرماً إلا بإذن الموكل (م ٤٩١ و ٤٩٥ و ٩٣)، وفي شراء شيء معين بالذات يقع الشراء للموكل ولو صرّح الوكيل بأنه يشتريه لنفسه (م ١/٤٩١). كما يلتزم الوكيل بتقديم الحساب (م ٤٩٧) ورد ما للموكل في يده من مال وأعيان ومستندات.',
+              'تعدد الوكلاء وتوكيل الغير: إذا تعدد الوكلاء في عقد واحد أو اشترط اجتماعهم عملوا مجتمعين ويكونون متضامنين عند عدم قابلية الانقسام أو الخطأ المشترك، ولا يُسأل الباقون عن تجاوز أحدهم أو تعسفه (م ٤٨٨). ولا يوكل الوكيل غيره إلا بإذن الموكل، ويُعد الوكيل الثاني وكيلاً عن الموكل الأصلي (م ٤٨٩).',
+              'التزامات الموكل: دفع الأجر المتفق عليه متى أنجز العمل أو أجر المثل لمن يعمل بأجر على سبيل الاعتياد إن لم يُتفق (م ٤٩٨)، ورد المصروفات التي أنفقها الوكيل في سبيل التنفيذ المعتاد والمشروع (م ٤٩٩ و ٤٩٣)، وتعويض الوكيل عما يصيبه من ضرر بسبب التنفيذ المعتاد ما لم يكن ناشئاً عن خطئه (م ٥٠٠).',
+              'آثار الوكالة تجاه الغير (م ٥٠١ و ٨٧–٩٣): إذا تعاقد الوكيل في حدود نيابته باسم الأصيل أُضيفت الحقوق والالتزامات إلى الأصيل (م ٨٨/٩٠). وإذا جهل النائب والغير معاً انتهاء النيابة وقت التعاقد أُضيف العقد إلى الأصيل (م ٩٢). وإذا لم يُعلم النائب الغير بصفته نائبأً فلا يُضاف أثر العقد إلى الأصيل إلا إذا كان من المفترض علم الغير أو يستوي عنده التعامل مع الأصيل أو النائب (م ٩١).'
+            ],
+            extraTitle: 'شرح إضافي — شراء الوكيل لنفسه، توكيل الغير، وتبعات الجهل بانتهاء الوكالة',
+            extraPoints: [
+              'إذا وُكّل بشراء شيء معين بالذات واشتراه لنفسه وقع الشراء للموكل بقوة النظام ولو صرّح الوكيل؛ أما إذا كان غير معين بالذات وصرّح في حضور الموكل بأنه يشتريه لنفسه كان الشراء للوكيل (م ٢/٤٩٢).',
+              'إذا عُزل الوكيل الأول ترتب على ذلك انعزال الوكيل الثاني الذي عيّنه (م ٣/٤٨٩).',
+              'الأصل أن الموكل لا يُسأل عن خطأ وكيله، لكن يُسأل إذا كان الخطأ تنفيذاً لتعليماته أو بسبب أمر يعلمه الموكل أو يُفترض علمه به ولم يوضحه (م ٨٩).'
+            ]
+          },
+          {
+            id: 'agency-end-distinction',
+            heading: 'انتهاء عقد الوكالة (العزل والعدول والأسباب الأخرى) وتمييزها عن البيع والإيجار',
+            paragraphs: [
+              'تنتهي الوكالة (م ٥٠٢) بإنجاز العمل الموكل فيه، أو بانقضاء الأجل المعين لها (وتُقيد صلاحية العمل بالوكالات في السعودية بخمس سنوات من تاريخ صدورها وفق تعميم وزارة العدل ما لم يُقيدها الموكل بأقل أو يطرأ ما يبطلها)، أو بموت الموكل أو الوكيل، أو بفقد أحدهما أهليته، وكذلك بالفسخ أو باستحالة التنفيذ.',
+              'عزل الموكل للوكيل (م ٥٠٣ و ٥٠٤): للموكل عزل وكيله أو تقييد وكالته متى أراد، ولا ينتج أثره إلا بعلم الوكيل، وهو من النظام العام. ويُقيد بقيدين: في الوكالة بأجر إذا عزل في وقت غير مناسب أو بغير مسوغ مقبول لزمه تعويض الوكيل (م ٥٠٤)، وفي الوكالة الصادرة لصالح الوكيل أو لصالح الغير لا يجوز العزل أو التقييد دون موافقة من صدرت لصالحه (م ٥٠٣).',
+              'عدول الوكيل عن الوكالة (م ٥٠٥): للوكيل التخلي بإرادته المنفردة بشرط إعلام موكله ولا ينتج أثره إلا بعلم الموكل، ويلتزم في جميع الأحوال بمتابعة الأعمال التي بدأها حتى لا يُخشى ضرر على الموكل وإلا لزمه التعويض. وإذا كانت الوكالة بأجر وتخلى في وقت غير مناسب أو بغير مسوغ مقبول لزمه تعويض الموكل ولو عن عمل لم يشرع فيه؛ وإذا تعلقت بها مصلحة للغير فلا يتخلى إلا لأسباب جدية مع إعلام الغير وإمهاله وقتاً كافياً (أما الصادرة لصالح الوكيل نفسه فله العدول دون شرط).',
+              'التمييز بين الوكالة والبيع والإيجار: في الوكالة المحل تصرف نظامي، والوكيل يمثل الموكل ويعمل باسمه، والأصل فيها التبرع، وتنتهي بموت الموكل أو الوكيل، وهي غير لازمة، ويجوز للقاضي تعديل الأجر، وليست من العقود الزمنية؛ بخلاف الإيجار الذي يرد على المنفعة، ولا يمثل فيه المستأجر المؤجر، والأصل فيه الأجر، ولا ينتهي بالموت كأصل، وهو لازم، وعقد زمني.'
+            ],
+            extraTitle: 'شرح إضافي — عزل الوكيل لصالح الغير وحالات التباس الوكالة بالبيع',
+            extraPoints: [
+              'إذا كانت الوكالة لصالح الغير وعزله الموكل دون رضا صاحب المصلحة، فلا يصح العزل وتبقى الوكالة قائمة وينصرف أثر تصرف الوكيل إلى الموكل.',
+              'عند التباس الوكالة بالبيع (كتسليم مصنع منتجاته لتاجر ليبيعها): تكون وكالة إذا باع لحساب المصنع وقدم حساباً وخصم عمولته، وتكون بيعاً إذا دفع التاجر ثمناً مقدماً أو استقل بتحديد سعر البيع للجمهور.',
+              'التوكيل في البيع مع تخويل الوكيل شراء المال لنفسه يُكيّف وكالة معلقة على شرط فاسخ (شراء الوكيل لنفسه) مقترنة بوعد بالبيع.'
+            ]
+          }
+        ]
+      }
+    ];
 
-        // 2. بيانات بطاقات القلب للتركات والفخاخ
-        const trapsData = [
-            {
-                id: "t1",
-                category: "الأعمال المنفردة",
-                question: "اشترى شخص سيارة لاستعماله الشخصي، وبعد شهر باعها بربح كبير. هل يُعد عمله تجارياً؟",
-                answer: "عمل مدني ❌",
-                explanation: "العبرة بتوافر نية البيع وتحقيق الربح وقت الشراء نفسه، وتغيّر النية لاحقاً لا يقلب العمل المدني إلى تجاري."
-            },
-            {
-                id: "t2",
-                category: "المقاولات",
-                question: "تعاقد مقاول على بناء عمارة على أن يقدم العمال فقط دون مواد البناء، فهل عمله تجاري؟",
-                answer: "نعم، عمل تجاري ✅",
-                explanation: "ألغى نظام المرافعات (1435هـ) شرط توريد المؤن والأدوات، فأصبحت مقاولة إنشاء المباني تجارية مطلقاً."
-            },
-            {
-                id: "t3",
-                category: "الأوراق التجارية",
-                question: "حرر تاجر شيكاً وكتب عليه عبارة «لا يُصرف إلا في تاريخه» بعد شهر، فذهب المستفيد للبنك فوراً. ما الحكم؟",
-                answer: "العبارة كأن لم تكن 🚫",
-                explanation: "الشيك أداة وفاء مستحق بمجرد الاطلاع دائماً، ويُعاقب الساحب إذا لم يوجد رصيد وقت التقديم."
-            },
-            {
-                id: "t4",
-                category: "التعاميم والاختصاص",
-                question: "ما تكييف عمل مكاتب الخدمات العامة (التعقيب) ومكاتب الاستقدام؟",
-                answer: "عمل مدني لصاحب المكتب ⚖️",
-                explanation: "وفقاً للتعاميم في شرائح الدكتور: لا تُعد من المكاتب التجارية، وتكون تجارية بالتبعية فقط للطرف المتعاقد معها إذا كان تاجراً لخدمة تجارته."
-            },
-            {
-                id: "t5",
-                category: "الاختصاص القضائي",
-                question: "نشب نزاع بين شركتين تجاريتين حول إخلاء مستودع مؤجر أو حادث سير بين شاحنتيهما. أين تُرفع الدعوى؟",
-                answer: "المحكمة العامة 🏛️",
-                explanation: "الدعاوى العقارية الأصلية (الإخلاء والأجرة والملكية) ودعاوى حوادث السير من اختصاص المحكمة العامة ولو كان الطرفان تاجرين."
-            },
-            {
-                id: "t6",
-                category: "صفة التاجر",
-                question: "موظف حكومي ممنوع نظاماً من التجارة، مارس التجارة سراً باحتراف ثم تعثر. هل يُشهر إفلاسه؟",
-                answer: "نعم، يُعد تاجراً ويُفلس ⚠️",
-                explanation: "يكتسب صفة التاجر الفعلي وتُطبق عليه أحكام الإفلاس والدفاتر حمايةً للغير المتعامل معه، مع معاقبته تأديبياً."
-            },
-            {
-                id: "t7",
-                category: "الدفاتر التجارية",
-                question: "تاجر رأس ماله 100,000 ريال بالضبط، هل يُلزم بمسك الدفاتر التجارية؟",
-                answer: "معفى من المسك ✅",
-                explanation: "النظام يُلزم التاجر الذي (يزيد) رأس ماله على 100,000 ريال؛ فإذا كان 100 ألف أو أقل فهو معفى، لكنه يظل تاجراً."
-            },
-            {
-                id: "t8",
-                category: "المحل التجاري",
-                question: "باع تاجر محله التجاري دون أن يشمل العقد الاتصال بالعملاء والسمعة التجارية. ما تكييف العقد؟",
-                answer: "بيع منقولات عادية 📦",
-                explanation: "الاتصال بالعملاء هو العنصر الجوهري للمحل التجاري، وبدونه لا يُعد العقد بيعاً لمحل تجاري بل بيع بضائع وأثاث فقط."
-            },
-            {
-                id: "t9",
-                category: "المحل التجاري",
-                question: "ما الفرق بين العقار المملوك للتاجر والحق في الإيجار بالنسبة لعناصر المحل التجاري؟",
-                answer: "العقار يخرج / الإيجار يدخل 🔄",
-                explanation: "المحل التجاري مال منقول معنوي فلا يدخل فيه العقار المملوك، بينما يدخل الحق في الإيجار كعنصر معنوي."
-            }
-        ];
+    /* =========================================================================
+       بنك الأسئلة (يشمل أسئلة ميد ١ وميد ٢ وأسئلة تدريبية من الملخص)
+       ========================================================================= */
+    const QUESTIONS = [
+      // عقد البيع (من ميد 1 وتدريبات البيع)
+      {
+        id: 's1',
+        lessonId: 'sale',
+        type: 'tf',
+        question: 'للمتعاقد الذي وقع عليه الغبن في عقد البيع طلب إبطال العقد لمجرد الغبن؟',
+        options: ['صح', 'خطأ'],
+        correctIndex: 1,
+        explanation: 'خطأ؛ الأصل أن الغبن وحده لا يكفي للإبطال بل يلزم أن يصاحبه استغلال ضعف ظاهر أو حاجة ملحة (م ٦٨)، والاستثناء فيما نص عليه النظام كمال عديم الأهلية أو ناقصها (م ٦٩).'
+      },
+      {
+        id: 's2',
+        lessonId: 'sale',
+        type: 'tf',
+        question: 'عدم تحديد مقدار الثمن صراحة في عقد البيع يبطل عقد البيع؟',
+        options: ['صح', 'خطأ'],
+        correctIndex: 1,
+        explanation: 'خطأ؛ لا يبطل البيع متى اتفقا على أسس صالحة يتحدد بمقتضاها الثمن، أو تبين من الظروف توجه إرادتهما إلى سعر السوق أو السعر الذي جرى عليه التعامل بينهما (م ٣١٣–٣١٥).'
+      },
+      {
+        id: 's3',
+        lessonId: 'sale',
+        type: 'tf',
+        question: 'ينتقل حق الملكية للمشتري في المنقول بنوعه عند إفرازه؟',
+        options: ['صح', 'خطأ'],
+        correctIndex: 0,
+        explanation: 'صح؛ المنقول المعين بالنوع لا تنتقل ملكيته بمجرد العقد، بل بإفرازه (م ٢/٦٥٦ و م ١٦٥).'
+      },
+      {
+        id: 's4',
+        lessonId: 'sale',
+        type: 'tf',
+        question: 'يختلف عقد بيع العقار عن البيوع الأخرى بأنه عقد شكلي حيث يتطلب التسجيل لنقل ملكية العقار للمشتري؟',
+        options: ['صح', 'خطأ'],
+        correctIndex: 1,
+        explanation: 'خطأ؛ المستقر فقهاً وقضاءً (وكما أكد الدكتور ماجد الجطيلي) أن بيع العقار لا يزال من العقود الرضائية من حيث انعقاده، أما التسجيل فلازم لنقل الملكية (م ٦٥٧).'
+      },
+      {
+        id: 's5',
+        lessonId: 'sale',
+        type: 'tf',
+        question: 'إذا وضع البائع المبيع تحت تصرف المشتري تماماً مع إعلامه بذلك فإنه يعتبر انتهى التزام البائع بالتسليم؟',
+        options: ['صح', 'خطأ'],
+        correctIndex: 0,
+        explanation: 'صح؛ يتم التسليم بوضع المبيع تحت تصرف المشتري بحيث يتمكن من حيازته والانتفاع به دون مانع مع إعلام البائع له بذلك (م ٣٢٤).'
+      },
+      {
+        id: 's6',
+        lessonId: 'sale',
+        type: 'tf',
+        question: 'إذا هلك المبيع قبل التسليم بسبب خارج عن إرادة البائع والمشتري فإن المشتري ملزم بدفع الثمن ولا يمكن أن يسترده من البائع إذا دفعه؟',
+        options: ['صح', 'خطأ'],
+        correctIndex: 1,
+        explanation: 'خطأ؛ إذا هلك المبيع قبل التسليم بسبب لا يد لأحد المتبايعين أو الغير فيه انفسخ البيع واسترد المشتري الثمن (م ٣٢٩).'
+      },
+      {
+        id: 's7',
+        lessonId: 'sale',
+        type: 'tf',
+        question: 'ضمان البائع لتعرض الغير يضمن فيه تعرض الغير الشخصي والقانوني؟',
+        options: ['صح', 'خطأ'],
+        correctIndex: 1,
+        explanation: 'خطأ؛ يضمن البائع تعرض الغير القانوني فقط المستند إلى حق يدعيه، أما التعرض الشخصي فهو من البائع نفسه ويشمل المادي والقانوني (م ٣٣٠ و ٣٣١).'
+      },
+      {
+        id: 's8',
+        lessonId: 'sale',
+        type: 'tf',
+        question: 'لا يجوز لبائع ملك الغير التمسك ببطلان العقد في مواجهة المشتري الذي يطالبه بتنفيذ التزاماته؟',
+        options: ['صح', 'خطأ'],
+        correctIndex: 0,
+        explanation: 'صح؛ لأن طلب الإبطال مقرر لمصلحة المشتري وحده (م ٢/٣٥٩)، ولا يستفيد البائع من خطئه.'
+      },
+      {
+        id: 's9',
+        lessonId: 'sale',
+        type: 'tf',
+        question: 'العيب الخفي غير المؤثر في المبيع لا يضمنه البائع؟',
+        options: ['صح', 'خطأ'],
+        correctIndex: 0,
+        explanation: 'صح؛ يُشترط لضمان العيب في البيع أن يكون مؤثراً ينقص من قيمة المبيع أو نفعه بحسب الغاية المقصودة (م ٣٣٨).'
+      },
+      {
+        id: 's10',
+        lessonId: 'sale',
+        type: 'tf',
+        question: 'الأصل في عقد البيع بشرط التجربة وفق نظام المعاملات المدنية أنه معلق على شرط واقف؟',
+        options: ['صح', 'خطأ'],
+        correctIndex: 1,
+        explanation: 'خطأ؛ الأصل في البيع بشرط التجربة أنه معلق على شرط فاسخ (م ٣١٠ و ٣١١)، والاستثناء أن يعلق على قبول المشتري كشرط واقف (م ٣١٢).'
+      },
+      {
+        id: 's11',
+        lessonId: 'sale',
+        type: 'mcq',
+        question: 'إذا كان المبيع غير قابل للتجزئة وبيع بسعر الوحدة وتم تسليم المبيع للمشتري بنقص عن المتعاقد عليه فهذا النقص يتحمله:',
+        options: ['المشتري', 'البائع (بإنقاص الثمن بقدر الوحدات الناقصة)', 'بالاتفاق بينهما', 'يبطل البيع'],
+        correctIndex: 1,
+        explanation: 'إذا كان المبيع لا يقبل التجزئة وبيع بسعر الوحدة فالنقص من حساب البائع ويُنقص الثمن بقدر الوحدات الناقصة (م ٣٢٣).'
+      },
+      {
+        id: 's12',
+        lessonId: 'sale',
+        type: 'mcq',
+        question: 'إذا هلك المبيع في يد البائع وهو حابس للمبيع حتى يقوم المشتري بالتزامه فإن تبعة الهلاك تقع على:',
+        options: ['المشتري', 'البائع', 'بالاتفاق بينهما', 'لا شيء مما ذكر'],
+        correctIndex: 0,
+        explanation: 'إذا حبس البائع المبيع لاستيفاء الثمن المستحق فهلك في يده كانت تبعة الهلاك على المشتري ما لم يكن بفعل البائع (م ١/٣٤٦).'
+      },
+      {
+        id: 's13',
+        lessonId: 'sale',
+        type: 'mcq',
+        question: 'في حالة الاستحقاق الجزئي للمبيع ولم يحدث هذا الاستحقاق عيباً في المبيع فإنه يحق للمشتري:',
+        options: ['المطالبة بالفسخ', 'المطالبة بالتعويض عن الجزء المستحق', 'جميع ما ذكر', 'لا شيء مما ذكر'],
+        correctIndex: 1,
+        explanation: 'إذا استحق بعض المبيع ولم يحدث عيباً في الباقي فليس للمشتري إلا الرجوع بالضمان (التعويض) في الجزء المستحق (م ٣٣٦).'
+      },
+      {
+        id: 's14',
+        lessonId: 'sale',
+        type: 'mcq',
+        question: 'في عقد البيع يجوز للمشتري حبس الثمن وعدم تنفيذ التزامه إذا:',
+        options: ['لم يقم البائع بتسليم المبيع', 'إذا رفعت دعوى استحقاق من الغير أو ظهر عيب مضمون', 'جميع ما ذكر'],
+        correctIndex: 2,
+        explanation: 'يجوز للمشتري حبس الثمن عند دعوى الاستحقاق أو ظهور عيب مضمون (م ٣٤٩) أو إخلال البائع بأي من التزاماته (م ١٩١).'
+      },
+      {
+        id: 's15',
+        lessonId: 'sale',
+        type: 'mcq',
+        question: 'بيع المريض مرض الموت للوارث بثمن أقل من قيمة المبيع بما لا يتجاوز ثلث التركة:',
+        options: ['موقوف على إجازة باقي الورثة في قدر المحاباة', 'غير موقوف على إجازة الورثة', 'بيع باطل لأنه لوارث'],
+        correctIndex: 0,
+        explanation: 'بيع المريض مرض الموت لوارث بمحاباة لا ينفذ في قدر المحاباة في حق باقي الورثة إلا بإجازتهم أياً كان مقدارها (م ١/٣٥٤).'
+      },
 
-        // 3. بيانات بنك الأرقام والمدد والتواريخ
-        const numbersData = [
-            { num: "15 سنة", label: "سن القاصر المأذون له بممارسة التجارة (في حدود الإذن فقط)", category: "الأهلية" },
-            { num: "18 سنة", label: "سن الرشد التجاري الكامل في المملكة العربية السعودية", category: "الأهلية" },
-            { num: "100,000 ريال", label: "الحد الأقصى لرأس المال المعفى من مسك الدفاتر (ما زاد عنه يلزم)", category: "الدفاتر" },
-            { num: "500,000 ريال", label: "نصاب اختصاص المحكمة التجارية في الدعاوى المقامة على التاجر بالعقود التجارية", category: "الاختصاص" },
-            { num: "30 يوماً", label: "مهلة القيد في السجل التجاري من افتتاح المحل، ومهلة قيد التعديلات", category: "السجل التجاري" },
-            { num: "90 يوماً", label: "مهلة طلب شطب القيد في السجل التجاري عند اعتزال التجارة", category: "السجل التجاري" },
-            { num: "10 سنوات", label: "مدة حفظ الدفاتر التجارية (تُحسب من تاريخ إقفال الدفتر لا فتحه)", category: "الدفاتر" },
-            { num: "10 سنوات", label: "مدة حماية العلامة التجارية (قابلة للتجديد) وحماية النماذج الصناعية", category: "الملكية الفكرية" },
-            { num: "20 سنة", label: "مدة حماية براءة الاختراع (غير قابلة للتجديد)", category: "الملكية الفكرية" },
-            { num: "6 أشهر", label: "تقادم دعوى حامل الشيك ضد الساحب والمظهرين من انتهاء ميعاد التقديم", category: "الأوراق التجارية" },
-            { num: "3 سنوات", label: "تقادم دعوى ساحب الشيك ضد المسحوب عليه (البنك)", category: "الأوراق التجارية" },
-            { num: "5,000 – 50,000 ريال", label: "الغرامة المالية لمخالفة أحكام نظام الدفاتر التجارية", category: "الجزاءات" },
-            { num: "1350 هـ", label: "سنة صدور نظام المحكمة التجارية السعودي", category: "الأنظمة" },
-            { num: "1383 هـ", label: "سنة صدور نظام الأوراق التجارية السعودي", category: "الأنظمة" },
-            { num: "1441 هـ", label: "سنة صدور نظام المحاكم التجارية السعودي الجديد", category: "الأنظمة" }
-        ];
+      // عقد الإيجار (من ميد 2 وتدريبات الإيجار)
+      {
+        id: 'l1',
+        lessonId: 'lease',
+        type: 'tf',
+        question: 'عقود الإيجار للوحدات السكنية في النظام السعودي هي عقود شكلية؟',
+        options: ['صح', 'خطأ'],
+        correctIndex: 0,
+        explanation: 'صح؛ أصبحت عقود إيجار الوحدات السكنية والتجارية عقوداً شكلية بعد اعتماد العقد الموحد وتسجيله في الشبكة الإلكترونية ولا أثر قضائياً لغير المسجل.'
+      },
+      {
+        id: 'l2',
+        lessonId: 'lease',
+        type: 'tf',
+        question: 'عدم الاتفاق على مدة للإيجار يؤدي إلى بطلان عقد الإيجار؟',
+        options: ['صح', 'خطأ'],
+        correctIndex: 1,
+        explanation: 'خطأ؛ لا يبطل العقد، بل تتحدد المدة بالوحدة الزمنية للأجرة أو تعينها المحكمة بحسب العرف وظروف العقد (م ٤١٣).'
+      },
+      {
+        id: 'l3',
+        lessonId: 'lease',
+        type: 'tf',
+        question: 'الأجرة التي يدفعها المستأجر من الممكن أن تكون نقدية وغير نقدية؟',
+        options: ['صح', 'خطأ'],
+        correctIndex: 0,
+        explanation: 'صح؛ الأصل أن تكون نقوداً ويجوز أن تكون غير نقدية كمنفعة أو عمل أو نسبة معلومة من الناتج أو الربح (م ٤٠٩).'
+      },
+      {
+        id: 'l4',
+        lessonId: 'lease',
+        type: 'tf',
+        question: 'في حال لم يستطع المؤجر دفع التعرض القانوني من الغير فإنه ملزم بضمان الاستحقاق للمستأجر؟',
+        options: ['صح', 'خطأ'],
+        correctIndex: 0,
+        explanation: 'صح؛ إذا عجز المؤجر عن رد التعرض القانوني المستند إلى سبب نظامي ضمن بالفسخ أو إنقاص الأجرة مع التعويض إن كان له مقتضٍ (م ٤٢٣ و ٤٢٤).'
+      },
+      {
+        id: 'l5',
+        lessonId: 'lease',
+        type: 'tf',
+        question: 'في حال قام المؤجر بتسليم الشيء المؤجر معيباً فإنه يحق للمستأجر المتضرر فسخ العقد دون المطالبة بالتعويض؟',
+        options: ['صح', 'خطأ'],
+        correctIndex: 1,
+        explanation: 'خطأ؛ للمستأجر طلب الفسخ أو إنقاص الأجرة دون إخلال بحقه في التعويض إن كان له مقتضٍ (م ٤٢٦).'
+      },
+      {
+        id: 'l6',
+        lessonId: 'lease',
+        type: 'tf',
+        question: 'الترميمات الضرورية لانتفاع المستأجر بالعين المأجورة هي من التزامات المؤجر؟',
+        options: ['صح', 'خطأ'],
+        correctIndex: 0,
+        explanation: 'صح؛ يلتزم المؤجر بالإصلاحات الضرورية اللازمة لبقاء المأجور صالحاً للانتفاع سواء لحفظه أو لانتفاع المستأجر (م ٤١٩).'
+      },
+      {
+        id: 'l7',
+        lessonId: 'lease',
+        type: 'tf',
+        question: 'يجوز الاتفاق بين المؤجر والمستأجر على التخفيف في ضمان التعرض الشخصي من المؤجر؟',
+        options: ['صح', 'خطأ'],
+        correctIndex: 0,
+        explanation: 'صح؛ يجوز الاتفاق على التشديد أو التخفيف في ضمان التعرض الشخصي لأنه من القواعد المكملة، ما لم يتعمد المؤجر إخفاء سببه غشاً (م ٤٢٧).'
+      },
+      {
+        id: 'l8',
+        lessonId: 'lease',
+        type: 'tf',
+        question: 'من شروط ضمان المؤجر للعيب الخفي أن يكون العيب قديماً؟',
+        options: ['صح', 'خطأ'],
+        correctIndex: 1,
+        explanation: 'خطأ؛ في الإيجار لا يُشترط قِدم العيب، فالعيب الحادث أثناء الإيجار مضمون كالقديم لالتزام المؤجر بالصيانة والبقاء على الحالة (م ٤٢٥).'
+      },
+      {
+        id: 'l9',
+        lessonId: 'lease',
+        type: 'mcq',
+        question: 'من صور عقد الإيجار المؤبد غير الجائز طبقاً للقواعد العامة:',
+        options: ['ربطه بحياة المستأجر حياً', 'ربطه بحياة المؤجر حياً', 'ربطه بحياة شخص آخر', 'ربطه ببقاء العين المأجورة'],
+        correctIndex: 3,
+        explanation: 'ربط الإيجار ببقاء العين المأجورة من صور الإيجار المؤبد غير الجائز، بينما ربطه بحياة شخص مؤقت.'
+      },
+      {
+        id: 'l10',
+        lessonId: 'lease',
+        type: 'mcq',
+        question: 'عند قيام المؤجر ببيع العين المأجورة لطرف آخر فإنه يحق للمستأجر:',
+        options: ['المطالبة بضمان التعرض من المؤجر', 'المطالبة بضمان المؤجر التعرض المادي من الغير', 'المطالبة بإبطال البيع لوجود عقد الإيجار', 'لا يحق للمستأجر المطالبة بأي شيء (لأن البيع يصح ولا يؤثر في حقوقه)'],
+        correctIndex: 3,
+        explanation: 'نصت المادة (٤٢٨) على أنه يصح بيع المأجور ولا يؤثر ذلك في حقوق المستأجر.'
+      },
+      {
+        id: 'l11',
+        lessonId: 'lease',
+        type: 'mcq',
+        question: 'في حال كان هناك تعرض مادي من الغير أدى إلى حرمان المستأجر من الانتفاع بالعين المأجورة فإنه يجب عليه:',
+        options: ['مطالبة المؤجر بضمان التعرض', 'وقف التعرض من الغير بنفسه فقط', 'إخطار المؤجر', 'لا يجب عليه شيء لأنه ليس المالك'],
+        correctIndex: 2,
+        explanation: 'يجب على المستأجر إخطار المؤجر بتعرض الغير، وله رفع دعاوى الحيازة والتعويض على المتعرض (والفسخ أو إنقاص الأجرة إن حُرم من الانتفاع بسبب لا يد له فيه).'
+      },
+      {
+        id: 'l12',
+        lessonId: 'lease',
+        type: 'mcq',
+        question: 'دفع الأجرة من قبل المستأجر عند عدم الاتفاق على ميعاد للدفع يكون:',
+        options: ['عند توقيع العقد', 'عند تسليم المأجور', 'بعد الانتهاء من مدة العقد', 'حسب طبيعة العقد'],
+        correctIndex: 1,
+        explanation: 'إذا لم يُتفق على مواعيد دفع الأجرة التزم المستأجر بأدائها عند تسليم المأجور (م ١/٤٢٩).'
+      },
+      {
+        id: 'l13',
+        lessonId: 'lease',
+        type: 'mcq',
+        question: 'التنازل عن الإيجار هو:',
+        options: ['الإيجار من الباطن لمستأجر آخر', 'حوالة حق وحوالة دين لحقوق والتزامات المستأجر في عقد الإيجار', 'إنهاء عقد الإيجار بالتراضي قبل نهايته', 'عقد جديد بجانب عقد الإيجار الأساسي'],
+        correctIndex: 1,
+        explanation: 'التنازل عن الإيجار اتفاق ينقل حقوق المستأجر والتزاماته في العقد فهو حوالة حق وحوالة دين (م ٤٣٩ و ٢٥٥).'
+      },
+      {
+        id: 'l14',
+        lessonId: 'lease',
+        type: 'mcq',
+        question: 'في التجديد الضمني للإيجار يعتبر العقد:',
+        options: ['امتداداً للعقد السابق', 'ناقل لكافة ضمانات العقد الأساسي بما فيها ضمانات الغير', 'عقد جديد بنفس شروط العقد السابق وضماناته عدا الضمانات المقدمة من الغير', 'تجديداً تلقائياً لمدة سنة دائماً'],
+        correctIndex: 2,
+        explanation: 'التجديد الضمني يُعد عقداً جديداً بشروطه وضماناته عدا الضمانات المقدمة من الغير، وتتعين مدته وفق المادة (٤١٣) (م ٢/٤٤٠).'
+      },
 
-        // 4. بيانات الاختبار السريع (15 سؤال على طريقة د. الشريف)
-        const quizData = [
-            {
-                q: "1. ورث خالد مجموعة من الساعات الثمينة عن والده، فقام ببيعها وحقق من ورائها أرباحاً كبيرة. ما تكييف هذا العمل؟",
-                options: ["عمل تجاري منفرد لتحقيق الربح", "عمل مدني لانتفاء ركن الشراء السابق", "عمل تجاري بالتبعية", "عمل مختلط"],
-                correct: 1,
-                rationale: "يشترط لاعتبار البيع عملاً تجارياً أن يكون مسبوقاً بشراء بمقابل، أما التملك بالميراث أو الهبة أو الوصية ثم البيع فيُعد عملاً مدنياً."
-            },
-            {
-                q: "2. اشترى فهد شقة سكنية بقصد إعادة بيعها وتحقيق ربح، ولم يمارس ذلك على وجه الاحتراف في شركة عقارية. ما طبيعة عمله؟",
-                options: ["عمل تجاري منفرد", "عمل مدني لأن الشراء لأجل البيع يقتصر على المنقولات", "عمل تجاري بطريق المقاولة", "عمل تجاري مطلق"],
-                correct: 1,
-                rationale: "الشراء لأجل البيع كعمل تجاري منفرد يشترط أن يرد على منقول، أما العقار فيخرج من الأعمال التجارية المنفردة."
-            },
-            {
-                q: "3. اشترى تاجر أقمشة سيارة بقصد بيعها بربح، ثم عدل عن رأيه وقرر استخدامها لنفسه ولعائلته. ما حكم هذا التصرف؟",
-                options: ["ينقلب العمل إلى مدني بسبب العدول", "يظل العمل تجارياً لتوافر نية البيع وقت الشراء", "يُعد عملاً مختلطاً", "يبطل العقد"],
-                correct: 1,
-                rationale: "العبرة بتوافر نية البيع وتحقيق الربح لحظة الشراء، ولا يؤثر العدول اللاحق على الصفة التجارية للعمل."
-            },
-            {
-                q: "4. تعاقد مقاول مع مواطن على بناء فيلا سكنية على أن يقدم المقاول العمال فقط ويتولى المواطن توفير مواد البناء. ما تكييف عمل المقاول؟",
-                options: ["عمل مدني لعدم توريد المؤن", "عمل تجاري مطلق لإلغاء شرط توريد المؤن والأدوات", "عمل مختلط", "مهنة حرة"],
-                correct: 1,
-                rationale: "ألغى نظام المرافعات الشرعية لعام 1435هـ شرط تعهد المقاول بتوريد المؤن والأدوات، فأصبحت مقاولة إنشاء المباني تجارية مطلقاً."
-            },
-            {
-                q: "5. حرر شخص شيكاً لصالح دائن وكتب في متنه عبارة «لا يُصرف إلا بعد شهرين»، فتوجه الدائن للبنك في نفس اليوم ولم يجد رصيداً. ما الحكم؟",
-                options: ["لا تُقبل الدعوى لعدم حلول الأجل", "تُعتبر العبارة كأن لم تكن ويُعاقب الساحب لإصدار شيك بدون رصيد", "يتحول الشيك إلى كمبيالة", "يتحمل البنك المسؤولية"],
-                correct: 1,
-                rationale: "الشيك أداة وفاء مستحق بمجرد الاطلاع دائماً، وأي عبارة تؤجل استحقاقه تُعتبر كأن لم تكن."
-            },
-            {
-                q: "6. ما المحكمة المختصة بنظر نزاع نشب بين شركتين تجاريتين حول إخلاء مستودع مؤجر ودفع الأجرة المتأخرة؟",
-                options: ["المحكمة التجارية لأن الطرفين تاجران", "المحكمة العامة لأن الدعاوى العقارية من اختصاصها مطلقاً", "لجنة المنازعات المصرفية", "المحكمة العمالية"],
-                correct: 1,
-                rationale: "وفقاً للمادة 31 من نظام المرافعات الشرعية والتعاميم، تختص المحكمة العامة بالدعاوى العقارية (الملكية، الإخلاء، الأجرة) ولو كان الطرفان تاجرين."
-            },
-            {
-                q: "7. اصطدمت شاحنة تابعة لشركة ألبان بسيارة نقل تابعة لشركة أخرى أثناء توزيع البضائع. ما المحكمة المختصة بدعوى التعويض عن الحادث؟",
-                options: ["المحكمة التجارية بالتبعية", "المحكمة العامة لاختصاصها بحوادث السير", "ديوان المظالم", "لجنة الأوراق التجارية"],
-                correct: 1,
-                rationale: "رغم أن الفعل الضار للتاجر أثناء تجارته يُعد تجارياً بالتبعية، إلا أن نظام المرافعات استثنى حوادث السير وجعلها من اختصاص المحكمة العامة."
-            },
-            {
-                q: "8. تعاقد تاجر مع مكتب خدمات عامة (تعقيب) لإنجاز معاملات تخص تجارته. ما تكييف هذا العقد وفقاً للتعاميم القضائية؟",
-                options: ["تجاري للطرفين", "مدني لصاحب مكتب الخدمات وتجاري بالتبعية للتاجر", "مدني للطرفين", "تجاري مطلق"],
-                correct: 1,
-                rationale: "مكاتب الخدمات العامة والاستقدام أعمال مدنية لصاحب المكتب وفق التعاميم، وتكون تجارية بالتبعية للتاجر المتعاقد معها لخدمة تجارته."
-            },
-            {
-                q: "9. رفع مقاول دعوى ضد تاجر يطالبه بمبلغ (400,000) ريال قيمة عقد مقاولة تجارية. ما المحكمة المختصة؟",
-                options: ["المحكمة التجارية مطلقاً", "المحكمة العامة لأن المطالبة الأصلية لا تزيد على 500,000 ريال", "لجنة الفصل في المنازعات التمويلية", "محكمة التنفيذ"],
-                correct: 1,
-                rationale: "تختص المحكمة التجارية بالدعاوى المقامة على التاجر في منازعات العقود التجارية متى زادت قيمة المطالبة الأصلية على (500,000) ريال."
-            },
-            {
-                q: "10. موظف حكومي ممنوع من ممارسة التجارة، خالف النظام وفتح محلاً تجارياً واحترف التجارة ثم توقف عن سداد ديونه. ما الحكم؟",
-                options: ["لا يُعد تاجراً لمخالفته النظام", "يكتسب صفة التاجر الفعلي وتُطبق عليه أحكام الإفلاس مع مساءلته تأديبياً", "تُبطل جميع تصرفاته التجارية", "لا يخضع للدفاتر التجارية"],
-                correct: 1,
-                rationale: "حمايةً للغير المتعامل معه، يكتسب الممنوع نظاماً صفة التاجر الفعلي متى احترف التجارة وتُطبق عليه التزامات التاجر وإفلاسه."
-            },
-            {
-                q: "11. تاجر يبلغ رأس ماله (100,000) ريال بالضبط، ما حكم التزامه بمسك الدفاتر التجارية؟",
-                options: ["يلتزم بمسك جميع الدفاتر", "يُعفى من مسك الدفاتر لأن رأس ماله لا يزيد على 100,000 ريال", "يفقد صفة التاجر", "يلتزم بدفتر اليومية فقط"],
-                correct: 1,
-                rationale: "يشترط نظام الدفاتر التجارية لإلزام التاجر أن (يزيد) رأس ماله على 100,000 ريال، فما كان 100 ألف أو أقل فهو معفى."
-            },
-            {
-                q: "12. من أي تاريخ تُحسب مدة الـ (10 سنوات) الإلزامية لحفظ الدفاتر التجارية؟",
-                options: ["من تاريخ افتتاح الدفتر", "من تاريخ إقفال الدفتر", "من تاريخ قيد التاجر في السجل التجاري", "من تاريخ أول عملية مالية"],
-                correct: 1,
-                rationale: "يلتزم التاجر وورثته بالاحتفاظ بالدفاتر التجارية مدة لا تقل عن 10 سنوات من تاريخ إقفالها."
-            },
-            {
-                q: "13. استند خصم مدني إلى قيد وارد في دفاتر التاجر لإثبات دينه، فوجد في نفس القيد ما يثبت وفاء التاجر بجزء من الدين. هل له أخذ ما ينفعه وترك ما يضره؟",
-                options: ["نعم لأن الدفاتر حجة ضد التاجر", "لا، لأن القاعدة عدم جواز تجزئة الإقرار الوارد في الدفتر", "نعم إذا كانت الدفاتر غير منتظمة", "لا يجوز للمدني الاحتجاج بدفاتر التاجر أصلاً"],
-                correct: 1,
-                rationale: "تُعد دفاتر التاجر حجة كاملة ضده حتى من خصم مدني، ولكن لا يجوز تجزئة الإقرار الوارد فيها."
-            },
-            {
-                q: "14. ما الحالات التي يجوز فيها للقضاء الأمر بـ (الاطلاع الكلي) على دفاتر التاجر وتسليمها للخصم؟",
-                options: ["في جميع المنازعات التجارية", "في 4 حالات حصرية: التركات، قسمة الأموال المشتركة، الشركات، والإفلاس", "عندما يطلب الخصم المدني ذلك", "في منازعات العقود التي تزيد على 500 ألف ريال"],
-                correct: 1,
-                rationale: "التقديم (الجزئي) جائز في جميع المنازعات، أما الاطلاع الكلي فمحصور في التركات وقسمة الأموال المشتركة والشركات والإفلاس."
-            },
-            {
-                q: "15. أيٌّ مما يلي يُعد من عناصر المحل التجاري عند بيعه؟",
-                options: ["العقار المملوك للتاجر الذي يُمارس فيه النشاط", "الحق في الإيجار والاتصال بالعملاء", "ديون التاجر الشخصية", "العقار المملوك والسيارات الشخصية"],
-                correct: 1,
-                rationale: "العقار المملوك يخرج من عناصر المحل التجاري لأنه منقول معنوي، بينما يدخل الحق في الإيجار والاتصال بالعملاء كعناصر معنوية جوهرية."
-            }
-        ];
+      // عقد الوكالة (من ملخص الوكالة وتدريبات النهائي)
+      {
+        id: 'a1',
+        lessonId: 'agency',
+        type: 'tf',
+        question: 'تصح الوكالة بألفاظ عامة لا تخصيص فيها لنوع التصرف النظامي محل الوكالة؟',
+        options: ['صح', 'خطأ'],
+        correctIndex: 1,
+        explanation: 'خطأ؛ نصت المادة (٤٨٢) على أنه لا تصح الوكالة بألفاظ عامة لا تخصيص فيها لنوع التصرف النظامي محل الوكالة.'
+      },
+      {
+        id: 'a2',
+        lessonId: 'agency',
+        type: 'tf',
+        question: 'عزل الموكل لوكيله أو عدول الوكيل عن الوكالة لا ينتج أثره إلا بعلم الطرف الآخر؟',
+        options: ['صح', 'خطأ'],
+        correctIndex: 0,
+        explanation: 'صح؛ العزل والعدول من النظام العام ولا ينتجان أثرهما إلا بوصولهما إلى علم الطرف الآخر (م ٥٠٣–٥٠٥).'
+      },
+      {
+        id: 'a3',
+        lessonId: 'agency',
+        type: 'tf',
+        question: 'في الوكالة غير المأجورة يكون معيار العناية الواجبة على الوكيل معياراً موضوعياً؟',
+        options: ['صح', 'خطأ'],
+        correctIndex: 1,
+        explanation: 'خطأ؛ في الوكالة بلا أجر المعيار شخصي وهو العناية التي يبذلها في أعماله الخاصة دون تكليفه أزيد من عناية الشخص المعتاد (م ١/٤٨٧)، أما المأجورة فمعيارها موضوعي (م ٢/٤٨٧).'
+      },
+      {
+        id: 'a4',
+        lessonId: 'agency',
+        type: 'tf',
+        question: 'إذا وُكّل شخص بشراء شيء معين بالذات واشتراه لنفسه وقع الشراء للموكل ولو صرّح الوكيل بأنه يشتريه لنفسه؟',
+        options: ['صح', 'خطأ'],
+        correctIndex: 0,
+        explanation: 'صح؛ نصت المادة (١/٤٩١) على أنه لا يجوز لمن وُكّل في شراء شيء معين بالذات أن يشتريه لنفسه، ويكون الشراء للموكل ولو صرّح الوكيل بأنه يشتريه لنفسه.'
+      },
+      {
+        id: 'a5',
+        lessonId: 'agency',
+        type: 'mcq',
+        question: 'إذا صدرت الوكالة لصالح الوكيل أو لصالح الغير، فإن حكم عزل الموكل للوكيل أو تقييد الوكالة هو:',
+        options: ['يجوز للموكل عزله في أي وقت دون قيد', 'لا يجوز للموكل عزله أو تقييد الوكالة دون موافقة من صدرت لصالحه', 'ينفسخ العقد تلقائياً', 'يصح العزل مع التعويض فقط'],
+        correctIndex: 1,
+        explanation: 'إذا كانت الوكالة صادرة لصالح الوكيل أو لصالح الغير فلا يجوز للموكل أن يعزله أو يقيد الوكالة دون موافقة من صدرت لصالحه (م ٥٠٣).'
+      },
+      {
+        id: 'a6',
+        lessonId: 'agency',
+        type: 'mcq',
+        question: 'أحد الفروق الجوهرية بين عقد الوكالة وعقد الإيجار هو أن عقد الوكالة:',
+        options: ['من العقود الزمنية التي تُعد المدة عنصراً جوهرياً فيها', 'عقد لازم لا يجوز الرجوع فيه', 'غير لازم في الأصل، ومحلها تصرف نظامي، وتنتهي بموت الموكل أو الوكيل', 'ينشئ حقاً عينياً على المأجور'],
+        correctIndex: 2,
+        explanation: 'الوكالة غير لازمة في الأصل، ومحلها تصرف نظامي، وتقوم على الاعتبار الشخصي فتنتهي بموت الموكل أو الوكيل، وليست من العقود الزمنية.'
+      },
+      {
+        id: 'a7',
+        lessonId: 'agency',
+        type: 'mcq',
+        question: 'إذا كان النائب والمتعاقد معه يجهلان معاً عند التعاقد انتهاء النيابة، فإن العقد:',
+        options: ['يقع باطلاً بطلاناً مطلقاً', 'يُضاف إلى الأصيل', 'ينصرف إلى النائب شخصياً دائماً', 'موقوف على إجازة القاضي'],
+        correctIndex: 1,
+        explanation: 'نصت المادة (٩٢) على أنه إذا كان النائب والمتعاقد معه يجهلان معاً عند التعاقد انتهاء النيابة؛ فإن العقد يُضاف إلى الأصيل (وتحيل م ٥٠١ إلى أحكام النيابة).'
+      }
+    ];
 
-        // ==================== إدارة الحالة والتخزين المحلي ====================
-        let memorizedCards = JSON.parse(localStorage.getItem('commercial_law_memorized') || '[]');
-        let currentFilter = 'all';
-        let isNumbersBlurred = false;
-        let quizAnswers = {};
+    /* =========================================================================
+       إدارة الحالة والحفظ التلقائي في localStorage
+       ========================================================================= */
+    const STORAGE_KEY = 'civil_contracts_final_studio_v1';
 
-        // تحديث شريط التقدم
-        function updateProgress() {
-            const totalCards = lecturesData.reduce((sum, lec) => sum + lec.cards.length, 0);
-            const count = memorizedCards.length;
-            const percent = totalCards === 0 ? 0 : Math.round((count / totalCards) * 100);
-            
-            document.getElementById('progress-bar').style.width = `${percent}%`;
-            document.getElementById('progress-text').textContent = `${percent}% (${count} / ${totalCards})`;
-        }
+    const defaultState = {
+      currentView: 'home',
+      currentLessonId: 'sale',
+      notes: {},
+      highlights: {},
+      drawings: {},
+      openExtra: {},
+      mistakes: [],
+      questionAnswers: {},
+      examQuestions: [],
+      examAnswers: {}
+    };
 
-        // تبديل حالة الحفظ للبطاقة
-        function toggleMemorize(cardId) {
-            if (memorizedCards.includes(cardId)) {
-                memorizedCards = memorizedCards.filter(id => id !== cardId);
-            } else {
-                memorizedCards.push(cardId);
-            }
-            localStorage.setItem('commercial_law_memorized', JSON.stringify(memorizedCards));
-            updateProgress();
-            renderLectures();
-        }
+    let appState = loadState();
+    let activeTool = 'read'; // 'read' | 'highlighter' | 'pen' | 'eraser'
+    let highlighterColor = 'hl-yellow';
+    let penColor = '#1f4a3c';
+    let isDrawing = false;
+    let pendingRange = null;
 
-        // الحصول على ألوان البطاقة حسب النوع
-        function getCardStyles(type) {
-            switch (type) {
-                case 'trap':
-                    return {
-                        wrapper: 'bg-rose-50/70 border-rose-200 hover:border-rose-300',
-                        badge: 'bg-rose-600 text-white',
-                        title: 'text-rose-950'
-                    };
-                case 'expected':
-                    return {
-                        wrapper: 'bg-amber-50/70 border-amber-300 hover:border-amber-400',
-                        badge: 'bg-amber-500 text-royal-950',
-                        title: 'text-amber-950'
-                    };
-                case 'exception':
-                    return {
-                        wrapper: 'bg-emerald-50/70 border-emerald-200 hover:border-emerald-300',
-                        badge: 'bg-emerald-600 text-white',
-                        title: 'text-emerald-950'
-                    };
-                case 'number':
-                    return {
-                        wrapper: 'bg-sky-50/70 border-sky-200 hover:border-sky-300',
-                        badge: 'bg-sky-600 text-white',
-                        title: 'text-sky-950'
-                    };
-                default:
-                    return {
-                        wrapper: 'bg-white border-slate-200',
-                        badge: 'bg-slate-700 text-white',
-                        title: 'text-slate-900'
-                    };
-            }
-        }
-
-        // عرض خريطة المحاضرات
-        function renderLectures() {
-            const container = document.getElementById('lectures-container');
-            const searchQuery = document.getElementById('search-input').value.trim().toLowerCase();
-            container.innerHTML = '';
-
-            let hasAnyMatch = false;
-
-            lecturesData.forEach((lec) => {
-                // فلترة البطاقات داخل المحاضرة
-                const filteredCards = lec.cards.filter(card => {
-                    const isMem = memorizedCards.includes(card.id);
-                    const matchesFilter = 
-                        currentFilter === 'all' ||
-                        (currentFilter === 'expected' && card.type === 'expected') ||
-                        (currentFilter === 'trap' && card.type === 'trap') ||
-                        (currentFilter === 'unmemorized' && !isMem);
-
-                    const textBlob = `${lec.title} ${lec.subtitle} ${card.title} ${card.content}`.toLowerCase();
-                    const matchesSearch = !searchQuery || textBlob.includes(searchQuery);
-
-                    return matchesFilter && matchesSearch;
-                });
-
-                if (filteredCards.length === 0) return;
-                hasAnyMatch = true;
-
-                const lecMemorizedCount = lec.cards.filter(c => memorizedCards.includes(c.id)).length;
-                const isAllLecDone = lecMemorizedCount === lec.cards.length;
-
-                const cardsHTML = filteredCards.map(card => {
-                    const styles = getCardStyles(card.type);
-                    const isMem = memorizedCards.includes(card.id);
-
-                    return `
-                        <div class="rounded-2xl p-4 sm:p-5 border-2 transition-all ${styles.wrapper} ${isMem ? 'opacity-75 ring-2 ring-emerald-400/50' : ''}">
-                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                                <span class="text-xs font-extrabold px-3 py-1 rounded-full ${styles.badge}">
-                                    ${card.tag}
-                                </span>
-                                <button onclick="toggleMemorize('${card.id}')" 
-                                        class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 shadow-sm ${isMem ? 'bg-emerald-600 text-white' : 'bg-white text-slate-700 border border-slate-300 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-300'}">
-                                    <span>${isMem ? '✓ تم الحفظ' : '○ تحديد كمحفوظ'}</span>
-                                </button>
-                            </div>
-                            <h4 class="font-heading font-extrabold text-base sm:text-lg mb-2.5 ${styles.title}">
-                                ${card.title}
-                            </h4>
-                            <div class="text-slate-700">
-                                ${card.content}
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-
-                const lecHTML = `
-                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden transition-all">
-                        <button onclick="toggleAccordion('${lec.id}')" class="w-full text-right p-4 sm:p-5 flex items-center justify-between gap-4 hover:bg-slate-50/80 transition">
-                            <div>
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <span class="bg-royal-900 text-amber-300 text-xs font-extrabold px-3 py-1 rounded-lg">
-                                        ${lec.badge}
-                                    </span>
-                                    <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${isAllLecDone ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}">
-                                        ${isAllLecDone ? '🎉 مكتملة الحفظ' : `محفوظ: ${lecMemorizedCount} من ${lec.cards.length}`}
-                                    </span>
-                                </div>
-                                <h3 class="font-heading text-lg sm:text-xl font-extrabold text-navy-900 mt-2">
-                                    ${lec.title}
-                                </h3>
-                                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">${lec.subtitle}</p>
-                            </div>
-                            <span id="icon-${lec.id}" class="text-slate-400 text-xl font-bold transform transition-transform duration-300 rotate-180">▾</span>
-                        </button>
-                        <div id="body-${lec.id}" class="p-4 sm:p-5 pt-0 border-t border-slate-100 space-y-4 bg-slate-50/40">
-                            ${cardsHTML}
-                        </div>
-                    </div>
-                `;
-                container.insertAdjacentHTML('beforeend', lecHTML);
-            });
-
-            if (!hasAnyMatch) {
-                container.innerHTML = `
-                    <div class="bg-white rounded-2xl p-10 text-center border border-slate-200">
-                        <p class="text-3xl mb-2">🔎</p>
-                        <p class="font-heading font-bold text-slate-700">لا توجد نتائج مطابقة لبحثك أو الفلتر المختار</p>
-                        <button onclick="resetFilters()" class="mt-3 px-4 py-2 bg-royal-900 text-white rounded-xl text-xs font-bold">إعادة ضبط الفلتر</button>
-                    </div>
-                `;
-            }
-        }
-
-        // فتح وطي البطاقات
-        function toggleAccordion(lecId) {
-            const body = document.getElementById(`body-${lecId}`);
-            const icon = document.getElementById(`icon-${lecId}`);
-            body.classList.toggle('hidden');
-            icon.classList.toggle('rotate-180');
-        }
-
-        function toggleAllAccordions(open) {
-            lecturesData.forEach(lec => {
-                const body = document.getElementById(`body-${lec.id}`);
-                const icon = document.getElementById(`icon-${lec.id}`);
-                if (body && icon) {
-                    if (open) {
-                        body.classList.remove('hidden');
-                        icon.classList.add('rotate-180');
-                    } else {
-                        body.classList.add('hidden');
-                        icon.classList.remove('rotate-180');
-                    }
-                }
-            });
-        }
-
-        // الفلترة والبحث
-        function setFilter(filterType) {
-            currentFilter = filterType;
-            document.querySelectorAll('.filter-chip').forEach(btn => {
-                btn.classList.remove('ring-2', 'ring-offset-1', 'ring-navy-900');
-            });
-            document.getElementById(`filter-${filterType}`).classList.add('ring-2', 'ring-offset-1', 'ring-navy-900');
-            renderLectures();
-        }
-
-        function filterLectures() {
-            renderLectures();
-        }
-
-        function resetFilters() {
-            document.getElementById('search-input').value = '';
-            setFilter('all');
-        }
-
-        // عرض بطاقات القلب (التركات والفخاخ)
-        function renderTraps() {
-            const container = document.getElementById('traps-container');
-            container.innerHTML = trapsData.map(trap => `
-                <div class="flip-card cursor-pointer" onclick="this.classList.toggle('flipped')">
-                    <div class="flip-card-inner shadow-md rounded-2xl">
-                        <!-- الوجه الأمامي (السؤال / الفخ) -->
-                        <div class="flip-card-front bg-white border-2 border-rose-200 p-5 flex flex-col justify-between">
-                            <div>
-                                <div class="flex items-center justify-between mb-3">
-                                    <span class="bg-rose-100 text-rose-800 text-xs font-extrabold px-2.5 py-1 rounded-lg">${trap.category}</span>
-                                    <span class="text-xs font-bold text-slate-400">اضغطي لقلب البطاقة ↻</span>
-                                </div>
-                                <p class="font-heading font-bold text-base text-navy-900 leading-relaxed">
-                                    ${trap.question}
-                                </p>
-                            </div>
-                            <div class="text-center pt-3 border-t border-slate-100">
-                                <span class="text-xs font-extrabold text-rose-600">اختبري نفسك ثم اقلبي البطاقة 🔥</span>
-                            </div>
-                        </div>
-
-                        <!-- الوجه الخلفي (الحكم والتعليل) -->
-                        <div class="flip-card-back bg-gradient-to-br from-royal-900 to-navy-900 text-white p-5 flex flex-col justify-between border-2 border-amber-400">
-                            <div>
-                                <div class="flex items-center justify-between mb-2">
-                                    <span class="bg-amber-400 text-royal-950 text-xs font-black px-3 py-1 rounded-lg">${trap.answer}</span>
-                                    <span class="text-xs text-amber-200/70">للعودة ↺</span>
-                                </div>
-                                <p class="text-sm text-slate-100 leading-relaxed mt-3">
-                                    ${trap.explanation}
-                                </p>
-                            </div>
-                            <div class="text-left">
-                                <span class="text-[11px] text-amber-300 font-bold">⚖️ قاعدة د. الشريف</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        // عرض بنك الأرقام والمدد
-        function renderNumbers() {
-            const container = document.getElementById('numbers-container');
-            container.innerHTML = numbersData.map(item => `
-                <div class="bg-white rounded-2xl p-4 border-2 border-sky-100 hover:border-sky-300 shadow-sm transition flex flex-col justify-between">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="text-xs font-bold bg-sky-100 text-sky-800 px-2.5 py-0.5 rounded-full">${item.category}</span>
-                    </div>
-                    <div onclick="this.classList.toggle('revealed')" class="num-value font-heading text-2xl font-black text-royal-800 my-2 ${isNumbersBlurred ? 'blur-number' : ''}">
-                        ${item.num}
-                    </div>
-                    <p class="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed">
-                        ${item.label}
-                    </p>
-                </div>
-            `).join('');
-        }
-
-        function toggleBlurNumbers() {
-            isNumbersBlurred = !isNumbersBlurred;
-            const btn = document.getElementById('blur-toggle-btn');
-            if (isNumbersBlurred) {
-                btn.innerHTML = '<span>🔓 إظهار جميع الأرقام</span>';
-                btn.classList.replace('bg-amber-400', 'bg-emerald-400');
-            } else {
-                btn.innerHTML = '<span>👁️ إخفاء الأرقام للاختبار الذاتي</span>';
-                btn.classList.replace('bg-emerald-400', 'bg-amber-400');
-            }
-            renderNumbers();
-        }
-
-        // عرض الاختبار السريع
-        function renderQuiz() {
-            const container = document.getElementById('quiz-container');
-            container.innerHTML = quizData.map((item, qIdx) => {
-                const userChoice = quizAnswers[qIdx];
-                const isAnswered = userChoice !== undefined;
-
-                const optionsHTML = item.options.map((opt, oIdx) => {
-                    let btnStyle = 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-800';
-                    if (isAnswered) {
-                        if (oIdx === item.correct) {
-                            btnStyle = 'bg-emerald-100 border-emerald-500 text-emerald-950 font-bold ring-2 ring-emerald-400/40';
-                        } else if (oIdx === userChoice) {
-                            btnStyle = 'bg-rose-100 border-rose-500 text-rose-950 font-bold';
-                        } else {
-                            btnStyle = 'bg-slate-50 border-slate-200 text-slate-400 opacity-70';
-                        }
-                    }
-
-                    return `
-                        <button onclick="answerQuiz(${qIdx}, ${oIdx})" ${isAnswered ? 'disabled' : ''} 
-                                class="w-full text-right p-3.5 rounded-xl border-2 text-sm transition flex items-center justify-between gap-2 ${btnStyle}">
-                            <span>${opt}</span>
-                            ${isAnswered && oIdx === item.correct ? '<span class="text-emerald-700 font-black">✓</span>' : ''}
-                            ${isAnswered && oIdx === userChoice && oIdx !== item.correct ? '<span class="text-rose-700 font-black">✕</span>' : ''}
-                        </button>
-                    `;
-                }).join('');
-
-                return `
-                    <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/60 border border-slate-200">
-                        <p class="font-heading font-extrabold text-base text-navy-900 mb-3 leading-relaxed">
-                            ${item.q}
-                        </p>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-                            ${optionsHTML}
-                        </div>
-                        ${isAnswered ? `
-                            <div class="mt-3 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed ${userChoice === item.correct ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-amber-50 text-amber-950 border border-amber-300'}">
-                                <strong>💡 التعليل النظامي:</strong> ${item.rationale}
-                            </div>
-                        ` : ''}
-                    </div>
-                `;
-            }).join('');
-
-            // تحديث النتيجة
-            let score = 0;
-            Object.keys(quizAnswers).forEach(k => {
-                if (quizAnswers[k] === quizData[k].correct) score++;
-            });
-            document.getElementById('quiz-score').textContent = `${score} / ${quizData.length}`;
-        }
-
-        function answerQuiz(qIdx, oIdx) {
-            if (quizAnswers[qIdx] !== undefined) return;
-            quizAnswers[qIdx] = oIdx;
-            renderQuiz();
-        }
-
-        function resetQuiz() {
-            quizAnswers = {};
-            renderQuiz();
-        }
-
-        // التنقل بين التبويبات
-        function switchTab(tabName) {
-            document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
-            document.getElementById(`section-${tabName}`).classList.remove('hidden');
-
-            document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.classList.remove('bg-amber-500', 'text-royal-950', 'shadow-md');
-                btn.classList.add('bg-white/10', 'text-white');
-            });
-
-            const activeBtn = document.getElementById(`tab-${tabName}`);
-            activeBtn.classList.remove('bg-white/10', 'text-white');
-            activeBtn.classList.add('bg-amber-500', 'text-royal-950', 'shadow-md');
-        }
-
-        // التشغيل الأولي عند تحميل الصفحة
-        window.onload = function() {
-            updateProgress();
-            renderLectures();
-            renderTraps();
-            renderNumbers();
-            renderQuiz();
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(defaultState),
+          ...parsed,
+          notes: parsed.notes || {},
+          highlights: parsed.highlights || {},
+          drawings: parsed.drawings || {},
+          openExtra: parsed.openExtra || {},
+          mistakes: Array.isArray(parsed.mistakes) ? parsed.mistakes : [],
+          questionAnswers: parsed.questionAnswers || {},
+          examQuestions: Array.isArray(parsed.examQuestions) ? parsed.examQuestions : [],
+          examAnswers: parsed.examAnswers || {}
         };
-    </script>
+      } catch (_) {
+        return structuredClone(defaultState);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (_) {}
+      updateBadges();
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 2200);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /* =========================================================================
+       التنقل بين الصفحات وتقسيم الدرس
+       ========================================================================= */
+    function switchView(viewName) {
+      appState.currentView = viewName;
+      saveState();
+
+      document.querySelectorAll('.nav-pill').forEach(el => {
+        el.classList.remove('ring-2', 'ring-warm-accent');
+      });
+
+      const homeEl = document.getElementById('view-home');
+      const lessonEl = document.getElementById('view-lesson');
+      const mistakesEl = document.getElementById('view-mistakes');
+      const examEl = document.getElementById('view-exam');
+
+      homeEl.classList.add('hidden');
+      lessonEl.classList.add('hidden');
+      mistakesEl.classList.add('hidden');
+      examEl.classList.add('hidden');
+
+      if (viewName === 'home') {
+        setStudyTool('read');
+        homeEl.classList.remove('hidden');
+        renderHome();
+      } else if (viewName.startsWith('lesson-')) {
+        const lid = viewName.replace('lesson-', '');
+        appState.currentLessonId = lid;
+        document.getElementById(`nav-lesson-${lid}`)?.classList.add('ring-2', 'ring-warm-accent');
+        lessonEl.classList.remove('hidden');
+        renderLesson(lid);
+        setTimeout(resizeAndRestoreCanvas, 60);
+      } else if (viewName === 'mistakes') {
+        setStudyTool('read');
+        document.getElementById('nav-mistakes')?.classList.add('ring-2', 'ring-warm-accent');
+        mistakesEl.classList.remove('hidden');
+        renderMistakes();
+      } else if (viewName === 'exam') {
+        setStudyTool('read');
+        document.getElementById('nav-exam')?.classList.add('ring-2', 'ring-warm-accent');
+        examEl.classList.remove('hidden');
+        if (appState.examQuestions.length === 0) {
+          generateComprehensiveExam(false);
+        } else {
+          renderExam();
+        }
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateBadges() {
+      const badge = document.getElementById('mistakes-badge');
+      if (badge) badge.textContent = String(appState.mistakes.length);
+      const homeCount = document.getElementById('home-mistakes-count');
+      if (homeCount) homeCount.textContent = String(appState.mistakes.length);
+      const totalQ = document.getElementById('home-total-q');
+      if (totalQ) totalQ.textContent = String(QUESTIONS.length);
+    }
+
+    function renderHome() {
+      updateBadges();
+    }
+
+    /* =========================================================================
+       أدوات القراءة والتظليل والقلم والممحاة والمسح
+       ========================================================================= */
+    function handleHighlighterClick() {
+      const menu = document.getElementById('hl-color-menu');
+      setStudyTool('highlighter');
+      if (menu) menu.classList.toggle('hidden');
+    }
+
+    function chooseHighlighterColor(colorClass, hexColor) {
+      highlighterColor = colorClass;
+      const dot = document.getElementById('hl-color-dot');
+      if (dot) dot.style.backgroundColor = hexColor;
+      document.getElementById('hl-color-menu')?.classList.add('hidden');
+      setStudyTool('highlighter');
+      if (pendingRange) {
+        applyHighlightSpan(pendingRange, highlighterColor);
+        pendingRange = null;
+      }
+    }
+
+    function setStudyTool(tool) {
+      activeTool = tool;
+      if (tool !== 'highlighter') {
+        document.getElementById('hl-color-menu')?.classList.add('hidden');
+      }
+
+      const readBtn = document.getElementById('tool-read-btn');
+      const hlBtn = document.getElementById('tool-highlighter-btn');
+      const penBtn = document.getElementById('tool-pen-btn');
+      const eraserBtn = document.getElementById('tool-eraser-btn');
+      const canvas = document.getElementById('drawing-canvas');
+
+      [readBtn, hlBtn, penBtn, eraserBtn].forEach(btn => {
+        if (!btn) return;
+        btn.classList.remove('bg-warm-accent', 'text-white', 'border-warm-accent');
+        btn.classList.add('bg-warm-soft', 'text-warm-ink', 'border-warm-border');
+      });
+
+      if (tool === 'read') {
+        readBtn?.classList.remove('bg-warm-soft', 'text-warm-ink', 'border-warm-border');
+        readBtn?.classList.add('bg-warm-accent', 'text-white', 'border-warm-accent');
+        canvas?.classList.remove('drawing-active');
+      } else if (tool === 'highlighter') {
+        if (!appState.currentView.startsWith('lesson-')) {
+          switchView(`lesson-${appState.currentLessonId}`);
+        }
+        hlBtn?.classList.remove('bg-warm-soft', 'text-warm-ink', 'border-warm-border');
+        hlBtn?.classList.add('bg-warm-accent', 'text-white', 'border-warm-accent');
+        canvas?.classList.remove('drawing-active');
+      } else if (tool === 'pen') {
+        if (!appState.currentView.startsWith('lesson-')) {
+          switchView(`lesson-${appState.currentLessonId}`);
+        }
+        penBtn?.classList.remove('bg-warm-soft', 'text-warm-ink', 'border-warm-border');
+        penBtn?.classList.add('bg-warm-accent', 'text-white', 'border-warm-accent');
+        canvas?.classList.add('drawing-active');
+      } else if (tool === 'eraser') {
+        if (!appState.currentView.startsWith('lesson-')) {
+          switchView(`lesson-${appState.currentLessonId}`);
+        }
+        eraserBtn?.classList.remove('bg-warm-soft', 'text-warm-ink', 'border-warm-border');
+        eraserBtn?.classList.add('bg-warm-accent', 'text-white', 'border-warm-accent');
+        canvas?.classList.add('drawing-active');
+      }
+    }
+
+    function renderHighlightedParagraph(pKey, text) {
+      const spans = (appState.highlights[pKey] || []).slice().sort((a, b) => a.start - b.start);
+      if (spans.length === 0) return escapeHtml(text);
+
+      let cursor = 0;
+      let html = '';
+      spans.forEach(sp => {
+        const s = Math.max(0, Math.min(text.length, sp.start));
+        const e = Math.max(s, Math.min(text.length, sp.end));
+        if (s > cursor) {
+          html += escapeHtml(text.slice(cursor, s));
+        }
+        if (e > s) {
+          html += `<mark class="${escapeHtml(sp.color)}">${escapeHtml(text.slice(s, e))}</mark>`;
+        }
+        cursor = Math.max(cursor, e);
+      });
+      if (cursor < text.length) {
+        html += escapeHtml(text.slice(cursor));
+      }
+      return html;
+    }
+
+    function applyHighlightSpan(info, colorClass) {
+      const { pKey, start, end } = info;
+      if (!pKey || end <= start) return;
+      const list = appState.highlights[pKey] || [];
+      if (colorClass === 'remove') {
+        appState.highlights[pKey] = list.filter(item => item.end <= start || item.start >= end);
+      } else {
+        list.push({ start, end, color: colorClass });
+        appState.highlights[pKey] = list;
+      }
+      saveState();
+      renderLesson(appState.currentLessonId);
+    }
+
+    function handleTextSelectionEnd() {
+      if (activeTool !== 'highlighter') return;
+      const sel = window.getSelection();
+      if (!sel || sel.isCollapsed || sel.rangeCount === 0) return;
+
+      const range = sel.getRangeAt(0);
+      const container = range.commonAncestorContainer.nodeType === 1
+        ? range.commonAncestorContainer
+        : range.commonAncestorContainer.parentElement;
+      const pEl = container ? container.closest('p[data-p-key]') : null;
+      if (!pEl) return;
+
+      const selectedStr = sel.toString();
+      if (!selectedStr.trim()) return;
+
+      const pre = document.createRange();
+      pre.selectNodeContents(pEl);
+      pre.setEnd(range.startContainer, range.startOffset);
+      const start = pre.toString().length;
+      const end = start + selectedStr.length;
+
+      pendingRange = { pKey: pEl.dataset.pKey, start, end };
+      applyHighlightSpan(pendingRange, highlighterColor);
+      pendingRange = null;
+      sel.removeAllRanges();
+    }
+
+    function clearAllMarksInCurrentView() {
+      if (appState.currentView.startsWith('lesson-')) {
+        const lid = appState.currentLessonId;
+        const lesson = LESSONS.find(l => l.id === lid);
+        const canvas = document.getElementById('drawing-canvas');
+        if (canvas) {
+          const ctx = canvas.getContext('2d');
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+        delete appState.drawings[lid];
+        if (lesson) {
+          lesson.sections.forEach(sec => {
+            Object.keys(appState.highlights).forEach(k => {
+              if (k.startsWith(`${sec.id}-p`)) delete appState.highlights[k];
+            });
+          });
+        }
+        saveState();
+        renderLesson(lid);
+        showToast('تم مسح التظليل والرسم في هذا الدرس');
+      } else {
+        showToast('أداة مسح الكل تعمل داخل صفحات الدروس');
+      }
+    }
+
+    /* =========================================================================
+       طبقة الرسم الحر والممحاة (Canvas)
+       ========================================================================= */
+    function initDrawingCanvas() {
+      const canvas = document.getElementById('drawing-canvas');
+      if (!canvas) return;
+
+      const getPoint = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const touch = e.touches && e.touches[0] ? e.touches[0] : null;
+        const clientX = touch ? touch.clientX : e.clientX;
+        const clientY = touch ? touch.clientY : e.clientY;
+        return { x: clientX - rect.left, y: clientY - rect.top };
+      };
+
+      const startDraw = (e) => {
+        if ((activeTool !== 'pen' && activeTool !== 'eraser') || !appState.currentView.startsWith('lesson-')) return;
+        e.preventDefault();
+        isDrawing = true;
+        const ctx = canvas.getContext('2d');
+        const pt = getPoint(e);
+        ctx.beginPath();
+        ctx.moveTo(pt.x, pt.y);
+      };
+
+      const moveDraw = (e) => {
+        if (!isDrawing || (activeTool !== 'pen' && activeTool !== 'eraser')) return;
+        e.preventDefault();
+        const ctx = canvas.getContext('2d');
+        const pt = getPoint(e);
+        if (activeTool === 'eraser') {
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.lineWidth = 28;
+        } else {
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.strokeStyle = penColor;
+          ctx.lineWidth = 3;
+        }
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.lineTo(pt.x, pt.y);
+        ctx.stroke();
+      };
+
+      const stopDraw = () => {
+        if (!isDrawing) return;
+        isDrawing = false;
+        const ctx = canvas.getContext('2d');
+        ctx.closePath();
+        ctx.globalCompositeOperation = 'source-over';
+        saveCanvasDrawing();
+      };
+
+      canvas.addEventListener('mousedown', startDraw);
+      canvas.addEventListener('mousemove', moveDraw);
+      window.addEventListener('mouseup', stopDraw);
+
+      canvas.addEventListener('touchstart', startDraw, { passive: false });
+      canvas.addEventListener('touchmove', moveDraw, { passive: false });
+      window.addEventListener('touchend', stopDraw);
+
+      window.addEventListener('resize', () => {
+        if (appState.currentView.startsWith('lesson-')) resizeAndRestoreCanvas();
+      });
+    }
+
+    function saveCanvasDrawing() {
+      const canvas = document.getElementById('drawing-canvas');
+      if (!canvas) return;
+      try {
+        appState.drawings[appState.currentLessonId] = canvas.toDataURL('image/png');
+        saveState();
+      } catch (_) {}
+    }
+
+    function resizeAndRestoreCanvas() {
+      const sectionEl = document.getElementById('view-lesson');
+      const canvas = document.getElementById('drawing-canvas');
+      if (!sectionEl || !canvas) return;
+
+      const w = sectionEl.scrollWidth;
+      const h = sectionEl.scrollHeight;
+      if (w <= 0 || h <= 0) return;
+
+      const prevData = appState.drawings[appState.currentLessonId];
+      canvas.width = w;
+      canvas.height = h;
+
+      if (prevData) {
+        const img = new Image();
+        img.onload = () => {
+          const ctx = canvas.getContext('2d');
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        };
+        img.src = prevData;
+      }
+    }
+
+    /* =========================================================================
+       عرض الدروس والملاحظات وصناديق الشرح الإضافي
+       ========================================================================= */
+    function toggleExtraBox(secId) {
+      appState.openExtra[secId] = !appState.openExtra[secId];
+      saveState();
+      const body = document.getElementById(`extra-body-${secId}`);
+      const icon = document.getElementById(`extra-icon-${secId}`);
+      const isOpen = !!appState.openExtra[secId];
+      if (body) body.classList.toggle('hidden', !isOpen);
+      if (icon) icon.textContent = isOpen ? 'إغلاق ▲' : 'شرح إضافي ▼';
+    }
+
+    function saveSectionNote(secId, val) {
+      appState.notes[secId] = val;
+      saveState();
+    }
+
+    function jumpToSection(secId) {
+      if (!secId) return;
+      const el = document.getElementById(`sec-card-${secId}`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderLesson(lessonId) {
+      const lesson = LESSONS.find(l => l.id === lessonId) || LESSONS[0];
+      const container = document.getElementById('lesson-content');
+      if (!container) return;
+
+      const divisionOptions = lesson.sections.map((s, i) => `
+        <option value="${s.id}">القسم ${i + 1}: ${escapeHtml(s.heading)}</option>
+      `).join('');
+
+      const sectionsHtml = lesson.sections.map((sec, idx) => {
+        const isExtraOpen = !!appState.openExtra[sec.id];
+        const noteValue = appState.notes[sec.id] || '';
+
+        const parasHtml = sec.paragraphs.map((pText, pIdx) => {
+          const pKey = `${sec.id}-p${pIdx}`;
+          return `
+            <p data-p-key="${pKey}" class="selectable-text text-sm sm:text-base text-warm-ink leading-8">
+              ${renderHighlightedParagraph(pKey, pText)}
+            </p>
+          `;
+        }).join('');
+
+        const extraItemsHtml = (sec.extraPoints || []).map(pt => `
+          <li class="flex items-start gap-2 text-xs sm:text-sm text-amber-950 leading-relaxed">
+            <span class="font-extrabold text-warm-gold mt-0.5">•</span>
+            <span>${escapeHtml(pt)}</span>
+          </li>
+        `).join('');
+
+        return `
+          <article id="sec-card-${sec.id}" class="bg-warm-card rounded-3xl border border-warm-border p-5 sm:p-7 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-warm-border pb-3">
+              <div class="rounded-xl border border-warm-border bg-warm-soft px-3.5 py-2">
+                <span class="block text-[11px] font-extrabold text-warm-muted">التقسيم</span>
+                <h3 class="text-base sm:text-lg font-extrabold text-warm-ink">
+                  ${idx + 1}. ${escapeHtml(sec.heading)}
+                </h3>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              ${parasHtml}
+            </div>
+
+            <!-- صندوق شرح إضافي قابل للفتح والإغلاق -->
+            <div class="rounded-2xl border border-warm-goldBorder bg-warm-goldBg overflow-hidden">
+              <button
+                type="button"
+                onclick="toggleExtraBox('${sec.id}')"
+                aria-expanded="${isExtraOpen}"
+                class="w-full px-4 py-3 text-right flex items-center justify-between gap-3 hover:bg-[#faecc8] transition cursor-pointer"
+              >
+                <span class="text-xs sm:text-sm font-extrabold text-warm-gold">
+                  ${escapeHtml(sec.extraTitle || 'شرح إضافي')}
+                </span>
+                <span id="extra-icon-${sec.id}" class="text-xs font-extrabold text-warm-gold bg-white/90 px-3 py-1 rounded-lg border border-warm-goldBorder shrink-0">
+                  ${isExtraOpen ? 'إغلاق ▲' : 'شرح إضافي ▼'}
+                </span>
+              </button>
+              <div id="extra-body-${sec.id}" class="${isExtraOpen ? '' : 'hidden'} px-4 pb-4 pt-2 border-t border-warm-goldBorder/70">
+                <ul class="space-y-2">
+                  ${extraItemsHtml}
+                </ul>
+              </div>
+            </div>
+
+            <!-- ملاحظاتي المحفوظة تلقائياً -->
+            <div class="pt-1">
+              <label for="note-${sec.id}" class="block text-xs font-extrabold text-warm-muted mb-1.5">
+                ملاحظاتي على هذا القسم (تُحفظ تلقائياً):
+              </label>
+              <textarea
+                id="note-${sec.id}"
+                rows="2"
+                oninput="saveSectionNote('${sec.id}', this.value)"
+                placeholder="اكتب ملاحظاتك أو ملخصك هنا..."
+                class="w-full rounded-xl border border-warm-border bg-warm-soft/60 focus:bg-white focus:border-warm-accent text-sm p-3 text-warm-ink outline-none transition"
+              >${escapeHtml(noteValue)}</textarea>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      const lessonQs = QUESTIONS.filter(q => q.lessonId === lesson.id);
+      const qsHtml = lessonQs.map((q, idx) => renderQuestionCard(q, idx + 1, 'lesson')).join('');
+
+      container.innerHTML = `
+        <div class="bg-warm-card rounded-3xl border border-warm-border p-5 sm:p-7 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold ${lesson.badgeColor}">
+              الباب ${lesson.number}
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-warm-ink">${escapeHtml(lesson.title)}</h2>
+            <p class="text-xs sm:text-sm text-warm-muted">${escapeHtml(lesson.subtitle)}</p>
+          </div>
+
+          <!-- التقسيم داخل مربع إطار واضح -->
+          <div class="rounded-2xl border-2 border-warm-border bg-warm-soft p-3 min-w-[240px]">
+            <label for="division-select" class="block text-xs font-extrabold text-warm-ink mb-1.5">
+              التقسيم
+            </label>
+            <select
+              id="division-select"
+              onchange="jumpToSection(this.value)"
+              class="w-full rounded-xl border border-warm-border bg-white px-3 py-2 text-xs sm:text-sm font-bold text-warm-ink outline-none cursor-pointer"
+            >
+              <option value="">اختر قسماً للانتقال...</option>
+              ${divisionOptions}
+            </select>
+          </div>
+        </div>
+
+        <div class="space-y-5">
+          ${sectionsHtml}
+        </div>
+
+        <div class="bg-warm-card rounded-3xl border border-warm-border p-5 sm:p-7 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-warm-border pb-3">
+            <div>
+              <h3 class="text-lg sm:text-xl font-extrabold text-warm-ink">أسئلة وتدريبات ${escapeHtml(lesson.title)}</h3>
+              <p class="text-xs sm:text-sm text-warm-muted">أي سؤال تجيبه خطأ يُحفظ تلقائياً في «مراجعة أخطائي».</p>
+            </div>
+            <span class="text-xs font-extrabold bg-warm-soft px-3 py-1.5 rounded-xl border border-warm-border">
+              ${lessonQs.length} سؤالاً
+            </span>
+          </div>
+          <div class="space-y-4">
+            ${qsHtml}
+          </div>
+        </div>
+      `;
+
+      setTimeout(resizeAndRestoreCanvas, 60);
+    }
+
+    /* =========================================================================
+       الأسئلة التفاعلية ومراجعة الأخطاء والاختبار الشامل
+       ========================================================================= */
+    function renderQuestionCard(q, numLabel, context) {
+      const selectedIdx = context === 'exam'
+        ? appState.examAnswers[q.id]
+        : appState.questionAnswers[q.id];
+
+      const hasAnswered = typeof selectedIdx === 'number';
+      const isCorrect = hasAnswered && selectedIdx === q.correctIndex;
+
+      const optionsHtml = q.options.map((opt, idx) => {
+        let btnClass = 'bg-warm-soft hover:bg-[#e5dfd2] text-warm-ink border-warm-border';
+        if (hasAnswered) {
+          if (idx === q.correctIndex) {
+            btnClass = 'bg-emerald-100 text-emerald-950 border-emerald-500 font-extrabold';
+          } else if (idx === selectedIdx) {
+            btnClass = 'bg-rose-100 text-rose-950 border-rose-500 font-extrabold';
+          } else {
+            btnClass = 'bg-warm-soft/50 text-warm-muted border-warm-border opacity-75';
+          }
+        }
+        return `
+          <button
+            type="button"
+            onclick="submitAnswer('${q.id}', ${idx}, '${context}')"
+            class="w-full text-right px-4 py-2.5 rounded-xl border text-xs sm:text-sm transition cursor-pointer ${btnClass}"
+          >
+            ${escapeHtml(opt)}
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <div class="rounded-2xl border border-warm-border bg-warm-card p-4 sm:p-5 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <p class="text-sm sm:text-base font-extrabold text-warm-ink leading-relaxed">
+              ${numLabel}. ${escapeHtml(q.question)}
+            </p>
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-warm-soft text-warm-muted shrink-0">
+              ${q.type === 'tf' ? 'صح / خطأ' : 'اختيار من متعدد'}
+            </span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${optionsHtml}
+          </div>
+          ${hasAnswered ? `
+            <div class="rounded-xl p-3 text-xs sm:text-sm leading-relaxed ${isCorrect ? 'bg-emerald-50 text-emerald-950 border border-emerald-200' : 'bg-rose-50 text-rose-950 border border-rose-200'}">
+              <div class="font-extrabold mb-1">${isCorrect ? 'إجابة صحيحة' : 'إجابة غير صحيحة'}</div>
+              <div>${escapeHtml(q.explanation)}</div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function submitAnswer(qId, chosenIdx, context) {
+      const q = QUESTIONS.find(item => item.id === qId);
+      if (!q) return;
+
+      if (context === 'exam') {
+        appState.examAnswers[qId] = chosenIdx;
+      } else {
+        appState.questionAnswers[qId] = chosenIdx;
+      }
+
+      if (chosenIdx === q.correctIndex) {
+        appState.mistakes = appState.mistakes.filter(id => id !== qId);
+      } else {
+        if (!appState.mistakes.includes(qId)) {
+          appState.mistakes.push(qId);
+        }
+      }
+
+      saveState();
+
+      if (appState.currentView.startsWith('lesson-')) {
+        renderLesson(appState.currentLessonId);
+      } else if (appState.currentView === 'mistakes') {
+        renderMistakes();
+      } else if (appState.currentView === 'exam') {
+        renderExam();
+      }
+    }
+
+    function renderMistakes() {
+      const listEl = document.getElementById('mistakes-list');
+      if (!listEl) return;
+
+      const items = QUESTIONS.filter(q => appState.mistakes.includes(q.id));
+      if (items.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-warm-card rounded-3xl border border-warm-border p-8 text-center space-y-2">
+            <div class="text-lg font-extrabold text-warm-accent">لا توجد أخطاء مسجلة حالياً</div>
+            <p class="text-sm text-warm-muted">أي سؤال تخطئ فيه في الدروس أو الاختبار الشامل سيظهر هنا تلقائياً.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = items.map((q, i) => renderQuestionCard(q, i + 1, 'mistakes')).join('');
+    }
+
+    function clearAllMistakes() {
+      appState.mistakes = [];
+      saveState();
+      renderMistakes();
+      showToast('تم تصفير سجل الأخطاء');
+    }
+
+    function generateComprehensiveExam(forceNew) {
+      if (forceNew || appState.examQuestions.length === 0) {
+        const shuffled = QUESTIONS.slice().sort(() => Math.random() - 0.5);
+        appState.examQuestions = shuffled.map(q => q.id);
+        appState.examAnswers = {};
+        saveState();
+      }
+      renderExam();
+    }
+
+    function renderExam() {
+      const listEl = document.getElementById('exam-questions-list');
+      const bannerEl = document.getElementById('exam-score-banner');
+      if (!listEl || !bannerEl) return;
+
+      const qs = appState.examQuestions
+        .map(id => QUESTIONS.find(q => q.id === id))
+        .filter(Boolean);
+
+      let answeredCount = 0;
+      let correctCount = 0;
+      qs.forEach(q => {
+        if (typeof appState.examAnswers[q.id] === 'number') {
+          answeredCount += 1;
+          if (appState.examAnswers[q.id] === q.correctIndex) correctCount += 1;
+        }
+      });
+
+      if (answeredCount > 0) {
+        bannerEl.classList.remove('hidden');
+        bannerEl.textContent = `نتيجتك الحالية: ${correctCount} من ${qs.length} (تمت إجابة ${answeredCount} سؤالاً)`;
+      } else {
+        bannerEl.classList.add('hidden');
+      }
+
+      listEl.innerHTML = qs.map((q, i) => renderQuestionCard(q, i + 1, 'exam')).join('');
+    }
+
+    /* =========================================================================
+       تهيئة التطبيق عند التحميل
+       ========================================================================= */
+    document.addEventListener('DOMContentLoaded', () => {
+      initDrawingCanvas();
+      document.addEventListener('mouseup', handleTextSelectionEnd);
+      document.addEventListener('touchend', () => {
+        setTimeout(handleTextSelectionEnd, 40);
+      });
+
+      updateBadges();
+      const initialView = appState.currentView || 'home';
+      switchView(initialView);
+    });
+  </script>
 </body>
 </html>
